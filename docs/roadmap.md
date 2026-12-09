@@ -29,7 +29,8 @@ Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yam
 - Na camada Preços o mapa fica neutro. Ideia: destacar os mercados de referência (LME, Nova York…).
 - Países não são focáveis pelo teclado no mapa. Resolver com a busca de país/produto (Fase 1).
 - Escrever a comtrade@un.org descrevendo o uso (ADR 0009: página da licença estava fora do ar).
-- Nomes de países vêm de `i18n-iso-countries`. Migrar para um `registry/countries.yaml` gerado de fonte oficial (M49 da UNSD).
+- Nomes de países: CLDR (`Intl.DisplayNames`, pt-BR/en) com exceções em `countryNames` no i18n. O `i18n-iso-countries`
+  ficou só para códigos (ele trocava os dois Congos em PT). A UNSD não publica nomes em português.
 
 ## Fase 2: Amplitude
 - [ ] Todos os capítulos HS2, depois HS4

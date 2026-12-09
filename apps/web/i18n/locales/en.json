@@ -127,5 +127,11 @@
     "units": {
       "bbld": "bbl/d"
     }
+  },
+  "countryNames": {
+    "COD": "DR Congo",
+    "COG": "Republic of the Congo",
+    "HKG": "Hong Kong",
+    "MAC": "Macao"
   }
 }
