@@ -18,6 +18,8 @@ Decisão de base: [ADR 0008](decisions/0008-app-shell-motion-dark-design.md).
 | `--surface-2` | `#151a24` | painéis, cards |
 | `--surface-glass` | `rgb(15 19 27 / .72)` + blur 16px | barras flutuantes sobre o mapa |
 | `--land` | `#1f2737` | país sem dado |
+| `--land-hover` | `#2f3a50` | país sob o cursor |
+| `--land-selected` | `#2b3448` | país selecionado (com contorno `--accent`) |
 | `--border` | `#252c3a` | divisórias, fronteiras |
 
 ## Texto
