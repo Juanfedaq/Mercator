@@ -108,3 +108,21 @@ Com `prefers-reduced-motion: reduce`, as durações caem para ~1ms (fade apenas)
 - **Clique**: câmera suave até o país (600 ms) e o painel desliza.
 - **Esc** fecha o painel. Foco preso no painel aberto. Navegação completa por teclado.
 - **Troca de ano/produto**: o mapa recolore interpolando; os números contam até o novo valor.
+
+## Desempenho do mapa
+
+Medido com Playwright e CPU 4× mais lenta (`Emulation.setCPUThrottlingRate`), quadros > 50 ms em 2 s de interação:
+
+| Situação | Antes (2026-12-09) | Depois |
+|---|---|---|
+| Passar o mouse pelo mapa | 7 quadros longos (até 83 ms) | 0 |
+| Trocar de ano | 4 (até 100 ms) | 1 (≈ 80 ms: leitura do JSON do ano) |
+| Câmera (selecionar país) | 0 | 0 |
+
+O que pesava e as regras que ficaram:
+- **Geometria**: 1:50m completo = 1,5 MB de texto nos `<path>`. Agora `scripts/copy-geo.mjs` simplifica
+  (topojson-simplify, ~35% dos pontos) e o `geoPath` usa `.digits(1)`: 0,4 MB. Nada de geometria mais detalhada
+  sem medir de novo.
+- **Nunca `filter` em `.country`** (o `brightness` do hover repintava o país inteiro; Rússia e Canadá são enormes).
+  Hover = contorno desenhado por cima (halo escuro + traço claro), visível em país claro e escuro.
+- O `backdrop-filter` dos painéis foi medido e não pesa aqui.

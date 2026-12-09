@@ -26,7 +26,8 @@ interface Shape { key: string; iso3?: string; name: string; d: string; bounds: B
 
 const W = 1000
 const projection = geoEqualEarth().fitWidth(W, { type: 'Sphere' })
-const path = geoPath(projection)
+// 1 casa decimal (0,1 de 1000 unidades): ~30% menos texto no SVG, invisível mesmo no zoom máximo (W/9)
+const path = geoPath(projection).digits(1)
 const H = Math.ceil(path.bounds({ type: 'Sphere' })[1][1])
 const spherePath = path({ type: 'Sphere' }) ?? ''
 const graticulePath = path(geoGraticule10()) ?? ''
@@ -188,7 +189,10 @@ function onClick(e: MouseEvent) {
         />
       </g>
 
-      <path v-if="hovered && hovered !== selectedShape" class="outline outline-hover" :d="hovered.d" />
+      <template v-if="hovered && hovered !== selectedShape">
+        <path class="outline outline-hover-halo" :d="hovered.d" />
+        <path class="outline outline-hover" :d="hovered.d" />
+      </template>
       <path v-if="selectedShape" class="outline outline-selected" :d="selectedShape.d" />
     </svg>
 
@@ -245,11 +249,10 @@ svg {
   transition: fill var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out),
     filter var(--dur-fast) var(--ease-out);
 }
-.country:hover { filter: brightness(1.35); }
+/* hover = contorno (abaixo), nunca filter: filtro em <path> grande (Rússia, Canadá) força repintura cara */
 /* coroplético: sem dado/zero = quase branco; a cor cresce com o valor (pedido do usuário, docs/design.md) */
 .choropleth .country { fill: var(--land-empty); }
 .choropleth .country.antarctica { fill: var(--land); } /* nunca tem dado: branca, viraria uma faixa enorme */
-.choropleth .country:hover { filter: brightness(0.88); }
 .country.no-data { cursor: default; }
 .focused .country:not(.is-selected) { opacity: 0.45; }
 
@@ -258,9 +261,14 @@ svg {
   pointer-events: none;
   vector-effect: non-scaling-stroke;
 }
+.outline-hover-halo {
+  stroke: var(--bg);
+  stroke-width: 3.5;
+  stroke-opacity: 0.85;
+}
 .outline-hover {
-  stroke: var(--text-secondary);
-  stroke-width: 1;
+  stroke: var(--text-primary);
+  stroke-width: 1.5;
 }
 .outline-selected {
   stroke: var(--accent);
