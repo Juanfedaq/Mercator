@@ -167,7 +167,7 @@ function partnerName(code: string) {
             </div>
           </dl>
         </template>
-        <p v-else-if="prod.others.value" class="empty">{{ t('production.notListedIn', { year: prod.year.value }) }}</p>
+        <p v-else-if="prod.partialList.value" class="empty">{{ t('production.notListedIn', { year: prod.year.value }) }}</p>
         <p v-else class="empty">{{ t('production.noneIn', { product: prod.commodityName.value, year: prod.year.value }) }}</p>
         <YearBars
           v-if="pc"

@@ -105,6 +105,7 @@ def test_usgs_name_cleaning_keeps_congo_distinct():
     assert usgs.name_to_iso3("Congo (Brazzaville)") == "COG"
     assert usgs.name_to_iso3("United\xa0States (includes Puerto Rico)") == "USA"
     assert usgs.name_to_iso3("Côte d’Ivoire") == "CIV"
+    assert usgs.name_to_iso3("New Caledonia9") == "NCL"  # nota de rodapé colada (MCS antigos)
 
 
 def test_usgs_legacy_wide_format_and_edition_merge():

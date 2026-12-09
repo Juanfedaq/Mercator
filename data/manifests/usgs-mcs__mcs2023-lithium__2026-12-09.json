@@ -1,0 +1,22 @@
+{
+  "dataset_id": "usgs-mcs:mcs2023-lithium:2026-12-09",
+  "source_id": "usgs-mcs",
+  "title": "Mineral Commodity Summaries 2023 - LITHIUM Data Release",
+  "public_url": "https://doi.org/10.5066/P9WCYUI6",
+  "retrieved_at": "2026-12-09T18:29:57+00:00",
+  "query": {
+    "edition": 2023,
+    "chapter": "LITHIUM",
+    "item": "63d1a467d34e06fef150071d",
+    "file": "mcs2023-lithi_world.csv",
+    "file_url": "https://www.sciencebase.gov/catalog/file/get/63d1a467d34e06fef150071d?f=__disk__05%2F9e%2F04%2F059e04e0c5fbf232f947e9a06da1f5ef770ba73a",
+    "citation": "National Minerals Information Center, 2023, U.S. Geological Survey Mineral Commodity Summaries 2023 Data Release: U.S. Geological Survey data release, https://doi.org/10.5066/P9WCYUI6."
+  },
+  "files": [
+    {
+      "path": "data/raw/usgs-mcs/mcs2023-lithium__2026-12-09.csv",
+      "sha256": "481fe02366a1d71d14888a31f1bd1fa32e36cb91917ef617b34f300ccb9aae5a",
+      "bytes": 1944
+    }
+  ]
+}

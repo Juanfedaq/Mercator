@@ -185,3 +185,30 @@ commodities:
       - id: aluminium
         usgs-mcs: { commodity: Aluminum, detail: "Smelter production", chapter: ALUMINUM, legacy_type: smelter production }
     prices: { wb-pinksheet: ["Aluminum"] }
+
+  - id: nickel
+    group: metals
+    name: { pt: Níquel, en: Nickel }
+    trade:
+      - hs: "2604"
+        name: { pt: Minério de níquel, en: Nickel ore }
+      - hs: "7502"
+        name: { pt: Níquel em bruto, en: Unwrought nickel }
+    production:
+      - id: nickel-mine
+        name: { pt: Níquel de mina, en: Mine nickel }
+        usgs-mcs: { commodity: Nickel, detail: "Mine production", chapter: NICKEL, legacy_type: mine production }
+    prices: { wb-pinksheet: ["Nickel"] }
+
+  - id: lithium
+    group: metals
+    name: { pt: Lítio, en: Lithium }
+    trade:
+      - hs: "283691"
+        name: { pt: Carbonato de lítio, en: Lithium carbonate }
+      - hs: "282520"
+        name: { pt: Óxido e hidróxido de lítio, en: Lithium oxide and hydroxide }
+    production:
+      - id: lithium-mine
+        name: { pt: Lítio de mina, en: Mine lithium }
+        usgs-mcs: { commodity: Lithium, detail: "Mine production", chapter: LITHIUM, legacy_type: mine production }

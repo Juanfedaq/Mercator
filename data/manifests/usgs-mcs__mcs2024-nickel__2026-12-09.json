@@ -1,0 +1,22 @@
+{
+  "dataset_id": "usgs-mcs:mcs2024-nickel:2026-12-09",
+  "source_id": "usgs-mcs",
+  "title": "Mineral Commodity Summaries 2024 - NICKEL Data Release",
+  "public_url": "https://doi.org/10.5066/P144BA54",
+  "retrieved_at": "2026-12-09T18:30:01+00:00",
+  "query": {
+    "edition": 2024,
+    "chapter": "NICKEL",
+    "item": "65b7d826d34e36a39045b4f6",
+    "file": "mcs2024-nicke_world.csv",
+    "file_url": "https://www.sciencebase.gov/catalog/file/get/65b7d826d34e36a39045b4f6?f=__disk__43%2F1c%2Fad%2F431cad0cd5729a4590aec91210d8b7f06acca5c1",
+    "citation": "National Minerals Information Center, 2024, U.S. Geological Survey Mineral Commodity Summaries 2024 Data Release: U.S. Geological Survey data release, https://doi.org/10.5066/P144BA54."
+  },
+  "files": [
+    {
+      "path": "data/raw/usgs-mcs/mcs2024-nickel__2026-12-09.csv",
+      "sha256": "67e17df59d05a5412f0d851d929a879984e3903e8623e7b9ac46dd9396cd6f62",
+      "bytes": 3942
+    }
+  ]
+}

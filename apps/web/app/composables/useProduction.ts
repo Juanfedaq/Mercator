@@ -52,6 +52,8 @@ export function useProduction() {
   /** Proveniência do ano exibido (cada edição do USGS é um dataset). */
   const datasetId = computed(() => (yi.value >= 0 ? (current.value?.ds?.[yi.value] ?? current.value?.dataset_id) : current.value?.dataset_id))
   const others = computed(() => (yi.value >= 0 ? (current.value!.others?.[yi.value] ?? undefined) : undefined))
+  /** A fonte só nomeia os maiores produtores: país ausente ≠ produção zero (USGS lista só os principais). */
+  const partialList = computed(() => !!others.value || current.value?.source === 'usgs-mcs')
 
   const ranking = computed(() => {
     const d = current.value
@@ -102,5 +104,5 @@ export function useProduction() {
     return undefined
   }
 
-  return { commodityName, datasetId, entry, years, year, data: current, yi, world, others, ranking, format, startLoader, verifyUrl }
+  return { commodityName, datasetId, entry, years, year, data: current, yi, world, others, partialList, ranking, format, startLoader, verifyUrl }
 }

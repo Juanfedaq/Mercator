@@ -42,9 +42,10 @@ NAMES = {
 
 
 def clean_name(name: str) -> str:
-    """'United\xa0States (includes Puerto Rico)' → 'United States'; ’ → '."""
+    """'United\xa0States (includes Puerto Rico)' → 'United States'; ’ → '; 'New Caledonia9' → sem a nota."""
     name = name.replace("\xa0", " ").replace("’", "'").strip()
-    return re.sub(r"\s*\(.*\)$", "", name).strip()
+    name = re.sub(r"\s*\(.*\)$", "", name).strip()
+    return re.sub(r"(?<=[a-z])\d+$", "", name)  # chamada de nota de rodapé colada ao nome
 
 
 def name_to_iso3(name: str) -> str:

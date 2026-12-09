@@ -49,6 +49,8 @@ Release: U.S. Geological Survey data release, https://doi.org/10.5066/P1WKQ63T."
   case também ("Other Countries"). Codificação varia (UTF-8 com BOM ou cp1252). Colunas com espaço ("PROD_EST_ 2024").
 - Qualificadores no nome do país: "United States (includes Puerto Rico)", "Other countries (rounded)",
   espaço não separável ("United\xa0States") e apóstrofo tipográfico ("Côte d’Ivoire").
+- Lítio: produção dos EUA é "W" (sigilosa) em todas as edições; o total mundial do USGS a exclui.
+- Notas de rodapé coladas ao nome do país nos CSVs antigos ("New Caledonia9").
 - Revisões fortes entre edições: China, minério de ferro 2022 (380 Mt estimado no MCS2023 → 272 Mt no MCS2024).
 
 ## Histórico

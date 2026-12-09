@@ -24,7 +24,8 @@ Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yam
 - [ ] Página `/metodologia` gerada do registry e dos manifestos (a citação da FAO já vem do índice)
 
 ## Fase 1b: Amplitude de commodities ✅
-- [x] 16 commodities em 3 grupos (agricultura, energia, metais), 17 produtos de comércio (gás natural em HS6: GNL e gasoso)
+- [x] 18 commodities em 3 grupos (agricultura, energia, metais), 22 produtos de comércio (HS6 onde o HS4 mistura coisas: gás natural GNL e gasoso; lítio carbonato e óxido/hidróxido)
+- [x] Níquel (minério 2604, bruto 7502, preço LME) e lítio (sem preço oficial mensal; produção sem os EUA, sigilosa) — 2026-12-09
 - [x] Paleta de busca: produtos agrupados + busca de países, com teclado (`/`, Ctrl+K)
 
 ## Operação ✅

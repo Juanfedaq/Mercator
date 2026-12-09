@@ -57,8 +57,8 @@
     "oilTitle": "Petróleo (EIA)",
     "oil1": "Produção de petróleo bruto, incluindo condensado de arrendamento, em barris por dia (média anual), da base internacional da EIA (EUA). Não inclui líquidos de gás natural nem biocombustíveis.",
     "oil2": "O link “verificar” abre a página do país na EIA. Domínio público. Fonte: U.S. Energy Information Administration.",
-    "mineralsTitle": "Minérios e cobre (USGS)",
-    "minerals1": "Do Mineral Commodity Summaries do USGS: minério de ferro em toneladas de minério utilizável; cobre em toneladas de conteúdo de cobre, de mina (para o minério) e de refinaria (para o cobre refinado).",
+    "mineralsTitle": "Minérios e metais (USGS)",
+    "minerals1": "Do Mineral Commodity Summaries do USGS: minério de ferro em toneladas de minério utilizável; cobre em toneladas de conteúdo de cobre, de mina (para o minério) e de refinaria (para o cobre refinado). Níquel e lítio: produção de mina em conteúdo do metal. No lítio, a produção dos EUA é sigilosa (“W” no USGS) e fica fora do total mundial e do mapa.",
     "minerals2": "Cada edição traz só os dois anos mais recentes; juntamos as edições de 2022 a 2026 (anos de 2020 em diante), usando para cada ano a edição mais recente, e o último ano é estimado. Revisões entre edições podem criar quebras. Só os maiores produtores aparecem por nome; os demais vêm somados em “outros países” e ficam sem cor no mapa.",
     "minerals3": "Domínio público (CC0). Citação do data release:"
   },
@@ -127,7 +127,7 @@
     },
     "others": "{value} em “outros países”",
     "notListed": "Não listado individualmente",
-    "notListedIn": "Não listado individualmente pela fonte em {year}: entra em “outros países”.",
+    "notListedIn": "Não listado individualmente pela fonte em {year}: pode estar somado em “outros países” ou ser sigiloso.",
     "units": {
       "bbld": "barris/dia",
       "m3": "m³"

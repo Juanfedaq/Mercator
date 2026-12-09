@@ -56,7 +56,7 @@ function prodTip(iso3?: string) {
   const i = prod.yi.value
   if (!d || i < 0) return undefined
   const v = iso3 ? d.countries[iso3]?.v[i] : undefined
-  if (!v) return { empty: true as const, label: prod.others.value ? t('production.notListed') : t('production.none') }
+  if (!v) return { empty: true as const, label: prod.partialList.value ? t('production.notListed') : t('production.none') }
   const w = prod.world.value
   return {
     empty: false as const,

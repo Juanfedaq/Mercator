@@ -57,8 +57,8 @@
     "oilTitle": "Crude oil (EIA)",
     "oil1": "Crude oil including lease condensate production, in barrels per day (annual average), from the EIA (US) international database. Excludes natural gas liquids and biofuels.",
     "oil2": "The “verify” link opens the country page at EIA. Public domain. Source: U.S. Energy Information Administration.",
-    "mineralsTitle": "Ores and copper (USGS)",
-    "minerals1": "From the USGS Mineral Commodity Summaries: iron ore in tonnes of usable ore; copper in tonnes of copper content, mine output (for ore) and refinery output (for refined copper).",
+    "mineralsTitle": "Ores and metals (USGS)",
+    "minerals1": "From the USGS Mineral Commodity Summaries: iron ore in tonnes of usable ore; copper in tonnes of copper content, mine output (for ore) and refinery output (for refined copper). Nickel and lithium: mine production in metal content. For lithium, US output is withheld (“W” in USGS) and is excluded from the world total and the map.",
     "minerals2": "Each edition covers only the two latest years; we combine the 2022–2026 editions (years from 2020), taking each year from the newest edition, and the last year is estimated. Revisions between editions can create breaks. Only the largest producers are named; the rest are summed as “other countries” and stay uncoloured on the map.",
     "minerals3": "Public domain (CC0). Data release citation:"
   },
@@ -127,7 +127,7 @@
     },
     "others": "{value} in “other countries”",
     "notListed": "Not listed individually",
-    "notListedIn": "Not listed individually by the source in {year}: included in “other countries”.",
+    "notListedIn": "Not listed individually by the source in {year}: it may be summed in “other countries” or withheld.",
     "units": {
       "bbld": "bbl/d",
       "m3": "m³"

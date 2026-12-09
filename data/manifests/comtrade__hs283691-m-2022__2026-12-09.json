@@ -1,0 +1,26 @@
+{
+  "dataset_id": "comtrade:hs283691-m-2022:2026-12-09",
+  "source_id": "comtrade",
+  "title": "UN Comtrade: HS 283691, imports, 2022 (all reporters × partners)",
+  "public_url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?cmdCode=283691&flowCode=M&period=2022&partner2Code=0&customsCode=C00&motCode=0&partnerCode=0",
+  "retrieved_at": "2026-12-09T18:31:16+00:00",
+  "query": {
+    "endpoint": "https://comtradeapi.un.org/data/v1/get/C/A/HS",
+    "params": {
+      "cmdCode": "283691",
+      "flowCode": "M",
+      "period": "2022",
+      "partner2Code": "0",
+      "customsCode": "C00",
+      "motCode": "0"
+    },
+    "records": 653
+  },
+  "files": [
+    {
+      "path": "data/raw/comtrade/hs283691-m-2022__2026-12-09.json",
+      "sha256": "97d98e65093cf0d11578d29935cb021fd4b2e8cb25259173b402bbfe2c3525f5",
+      "bytes": 585143
+    }
+  ]
+}

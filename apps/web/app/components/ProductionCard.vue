@@ -6,7 +6,7 @@ const localePath = useLocalePath()
 const route = useRoute()
 const countryName = useCountryName()
 const { product, set } = useTrade()
-const { commodityName, datasetId, entry, data, year, world, others, ranking, format } = useProduction()
+const { commodityName, datasetId, entry, data, year, world, others, partialList, ranking, format } = useProduction()
 
 const total = useTween(() => world.value ?? 0, 700)
 const top = computed(() => ranking.value.slice(0, 5))
@@ -69,7 +69,7 @@ const legend = computed(() => {
         </div>
         <div class="swatch">
           <span class="nodata" />
-          <small>{{ others ? t('production.notListed') : t('production.none') }}</small>
+          <small>{{ partialList ? t('production.notListed') : t('production.none') }}</small>
         </div>
       </div>
 
