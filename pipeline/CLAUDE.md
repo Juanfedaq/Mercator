@@ -17,6 +17,7 @@
 ## Regras
 - `fetch` nunca altera o bruto. `normalize` produz as tabelas canônicas (ver `docs/architecture.md`)
   com `dataset_id` em cada linha.
-- `publish` gera JSON fatiado em `apps/web/public/data/` e valida contra `schema/`.
+- `publish` gera JSON fatiado em `apps/web/public/data/`; o `build` valida tudo contra `schema/` (`validate.py`)
+  e falha se algum `dataset_id` publicado não estiver em `index.datasets`. Mudou o formato → atualize o schema junto.
 - Chaves de API só via variáveis de ambiente (`python-dotenv` lê o `.env` da raiz). Nunca em logs, manifestos ou URLs.
 - Toda fonte nova segue a skill `add-source`.

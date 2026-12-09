@@ -1,12 +1,12 @@
 # Roadmap
 
-## Fase 0: Fundação ✅ em andamento
+## Fase 0: Fundação ✅
 - [x] Repositório, CLAUDE.md, ADRs 0001–0007, registro de fontes, fichas-esqueleto
 - [x] Scaffold do Nuxt 4 (`apps/web`) com i18n PT/EN e `baseURL /mercator/`
 - [x] App de tela única: mapa persistente, painéis, câmera animada, tema escuro (ADR 0008)
 - [x] Scaffold do pipeline (`pipeline`) com uv + DuckDB, manifestos e a interface de conector
 - [x] JSON Schema do manifesto (`schema/manifest.schema.json`)
-- [ ] JSON Schema das fatias publicadas (formato atual: `pipeline/.../comtrade/publish.py`)
+- [x] JSON Schema das fatias publicadas (`schema/`: index, trade-slice, production, prices) + checagem de proveniência no build e no `mercator check` — 2026-12-09
 - [x] Script de deploy (`scripts/deploy.sh`)
 - [x] Configurar o host SSH da Hostinger e colocar a primeira página no ar (2026-12-09)
 - [x] CI (GitHub Actions): typecheck, testes, `mercator check`

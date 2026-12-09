@@ -216,4 +216,8 @@ def build() -> dict:
     }
     _write("index.json", index)
     con.close()
+    from .validate import validate_published
+
+    if problems := validate_published():
+        raise SystemExit("publicado inválido (schema/ ou proveniência):\n  " + "\n  ".join(problems[:20]))
     return index

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://juanaquino.com.br/mercator/schema/production.schema.json",
+  "title": "Série de produção publicada: data/production/<id>.json (formato comum, ADR 0012)",
+  "type": "object",
+  "required": ["id", "commodity", "source", "dataset_id", "item", "unit", "years", "world", "countries"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "commodity": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "source": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "dataset_id": { "$ref": "manifest.schema.json#/properties/dataset_id" },
+    "item": {
+      "type": "object",
+      "required": ["code", "name"],
+      "additionalProperties": false,
+      "properties": { "code": { "type": "string" }, "name": { "type": "string" } }
+    },
+    "unit": { "enum": ["t", "bbl/d", "m3"] },
+    "years": { "type": "array", "items": { "type": "integer" }, "minItems": 1 },
+    "world": { "$ref": "#/$defs/series" },
+    "others": { "$ref": "#/$defs/series", "description": "USGS: soma de 'Other countries'" },
+    "ds": {
+      "type": "array",
+      "items": { "$ref": "manifest.schema.json#/properties/dataset_id" },
+      "description": "dataset_id por ano, quando os anos vêm de edições diferentes (ADR 0013)"
+    },
+    "countries": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Z]{3}$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["v", "f"],
+        "additionalProperties": false,
+        "properties": {
+          "v": { "$ref": "#/$defs/series" },
+          "f": { "type": "string", "pattern": "^[AEIXM-]*$", "description": "flag por ano (A oficial, E estimado, I imputado, X externo, M ausente, - sem flag)" },
+          "ha": { "$ref": "#/$defs/series" },
+          "y": { "$ref": "#/$defs/series" },
+          "ac": { "type": "integer", "description": "código de área da FAO (link 'verificar')" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "series": { "type": "array", "items": { "type": ["number", "null"] } }
+  }
+}

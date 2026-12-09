@@ -11,9 +11,11 @@ from .registry import load_sources, validate_sources
 
 
 def cmd_check(_: argparse.Namespace) -> int:
-    """Valida registry e manifestos. Roda no CI."""
+    """Valida registry, manifestos (schema) e, se houver, o que foi publicado (schema + proveniência). Roda no CI."""
+    from .validate import validate_manifests, validate_published
+
     sources = load_sources()
-    problems = validate_sources(sources)
+    problems = validate_sources(sources) + validate_manifests() + validate_published()
     for f in sorted(paths.MANIFESTS.glob("*.json")):
         m = Manifest.read(f)
         if m.source_id not in sources:

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://juanaquino.com.br/mercator/schema/index.schema.json",
+  "title": "Índice publicado: data/index.json (build.py)",
+  "type": "object",
+  "required": ["generated_at", "defaultYear", "partialThreshold", "products", "production", "commodities", "sources", "datasets"],
+  "additionalProperties": false,
+  "properties": {
+    "generated_at": { "type": "string", "format": "date-time" },
+    "defaultYear": { "type": "integer" },
+    "partialThreshold": { "type": "number" },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hs", "commodity", "group", "name", "years", "defaultYear", "coverage"],
+        "additionalProperties": false,
+        "properties": {
+          "hs": { "type": "string", "pattern": "^\\d{4}(\\d{2})?$" },
+          "commodity": { "type": "string" },
+          "group": { "enum": ["agriculture", "energy", "metals", "other"] },
+          "name": { "$ref": "#/$defs/localized" },
+          "official": { "type": ["string", "null"] },
+          "years": { "type": "array", "items": { "type": "integer" } },
+          "defaultYear": { "type": "integer" },
+          "coverage": { "type": "object", "additionalProperties": { "type": "integer" } }
+        }
+      }
+    },
+    "production": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "commodity", "hs", "source", "years", "latest"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "commodity": { "type": "string" },
+          "hs": { "type": "array", "items": { "type": "string" } },
+          "name": { "$ref": "#/$defs/localized" },
+          "source": { "type": "string" },
+          "years": { "type": "array", "items": { "type": "integer" } },
+          "latest": { "type": "integer" }
+        }
+      }
+    },
+    "commodities": { "type": "object", "additionalProperties": { "$ref": "#/$defs/localized" } },
+    "priceSeries": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "publisher", "homepage", "layer", "kind", "terms"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "publisher": { "type": "string" },
+          "homepage": { "type": "string", "format": "uri" },
+          "layer": { "enum": ["trade", "production", "prices"] },
+          "kind": { "enum": ["primary", "derived"] },
+          "terms": { "enum": ["cc-by-4.0", "cc0-1.0", "public-domain", "attribution", "unverified"] }
+        }
+      }
+    },
+    "datasets": {
+      "type": "object",
+      "propertyNames": { "$ref": "manifest.schema.json#/properties/dataset_id" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["source", "title", "retrieved_at", "public_url"],
+        "additionalProperties": false,
+        "properties": {
+          "source": { "type": "string" },
+          "title": { "type": "string" },
+          "retrieved_at": { "type": "string", "format": "date-time" },
+          "public_url": { "type": "string", "format": "uri" },
+          "citation": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "required": ["pt", "en"],
+      "additionalProperties": false,
+      "properties": { "pt": { "type": "string" }, "en": { "type": "string" } }
+    }
+  }
+}
