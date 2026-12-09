@@ -1,14 +1,15 @@
 // Rampas de DADOS (JS precisa dos valores para colorir o mapa). Validadas com a skill dataviz
 // contra --surface-1 (#0f131b). Tokens de UI ficam em assets/css/tokens.css. Ver docs/design.md.
 
-/** Sequencial azul, âncora invertida para o escuro: perto de zero = escuro, alto = claro. */
-export const SEQ_TRADE = ['#0e3d7e', '#1757ac', '#2370cd', '#338ced', '#6aabf1', '#b6d5f8'] as const
-
 /**
- * Sequencial laranja (produção, cor da série 2): mesmas luminosidades OKLCH da rampa azul, matiz girando
- * 38°→74° para o âmbar nos tons claros (evita o salmão). Validada como a azul: L monotônica, ΔL ≥ 0,06.
+ * Rampas de INTENSIDADE (docs/design.md): perto de zero = escuro e apagado (some no fundo), alto = claro E mais
+ * saturado. O topo nunca é pastel: tons claros e lavados liam como "menos" (feedback de uso). OKLCH com
+ * L 0,39→0,80 e croma subindo; o matiz gira no topo (azul→ciano; laranja→claro, sem chegar ao dourado do acento) para o último passo se destacar. ΔE OKLab ≈ 8,5 entre passos vizinhos.
  */
-export const SEQ_PROD = ['#7a0f00', '#9f2d00', '#bc4801', '#db6403', '#f88400', '#fec790'] as const
+export const SEQ_TRADE = ['#334272', '#37599b', '#3371c4', '#2b8ee2', '#11aef7', '#32d2fe'] as const
+
+/** Sequencial laranja (produção, cor da série 2): matiz 32°→60°, do terracota apagado ao laranja vivo. O topo para antes do dourado: ΔE 10,6 do acento de UI #f0c674. */
+export const SEQ_PROD = ['#632e2a', '#873b2f', '#ab4b2e', '#cf5d2f', '#f07231', '#fe9854'] as const
 
 /** Arredonda para 2 algarismos significativos (limites de legenda legíveis). */
 function nice(v: number): number {

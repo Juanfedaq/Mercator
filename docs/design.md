@@ -39,12 +39,15 @@ valores de comércio são muito assimétricos. Mapa e legenda usam os mesmos lim
 
 - **Categórica** (máx. 3 séries em mapa/dispersão): `#338ced` azul · `#e76624` laranja · `#00a888` água.
   Resultado do validador: todas as checagens passam (pior CVD ΔE 12,8; pior visão normal ΔE 19,4).
-- **Sequencial, comércio**: rampa azul. No escuro a âncora inverte: perto de zero = escuro (some no fundo), alto = claro.
-  `#0e3d7e → #1757ac → #2370cd → #338ced → #6aabf1 → #b6d5f8`
-- **Sequencial, produção**: rampa laranja/âmbar (cor da série 2). Mesmas luminosidades OKLCH da azul, matiz
-  girando de 38° a 74° nos tons claros para não virar salmão. Validador (ordinal, escuro): L monotônica e
-  ΔL ≥ 0,06 passam; contraste da ponta escura falha por definição, como na azul (perto de zero some no fundo).
-  `#7a0f00 → #9f2d00 → #bc4801 → #db6403 → #f88400 → #fec790`
+- **Sequenciais = rampas de intensidade.** Perto de zero = escuro e apagado (some no fundo); alto = claro **e** mais
+  saturado. O topo nunca é pastel: na versão anterior (`…#b6d5f8`, `…#fec790`) o maior país ficava num tom claro e
+  lavado que, no uso, lia como "menos" (feedback do usuário, 2026-12-09). Construção em OKLCH: L ≈ 0,37→0,80,
+  croma subindo, ΔE OKLab ≈ 8–10 entre passos vizinhos; o primeiro passo se distingue do "sem dado" (`--surface-3`).
+- **Sequencial, comércio**: azul que gira para ciano no topo.
+  `#334272 → #37599b → #3371c4 → #2b8ee2 → #11aef7 → #32d2fe`
+- **Sequencial, produção**: terracota → laranja vivo (matiz 32°→60°). O topo para antes do dourado para não
+  confundir com o acento de UI (ΔE 10,6 de `#f0c674`).
+  `#632e2a → #873b2f → #ab4b2e → #cf5d2f → #f07231 → #fe9854`
 - **Divergente** (ex.: saldo comercial): azul ↔ vermelho, com ponto médio cinza `#383838`.
 - **Status** (reservado, sempre com ícone e rótulo): good `#0aac23` · warning `#fbb315` · serious `#f18a59` · critical `#dc3c3d`.
 - **Acento de UI** (seleção, foco, controles ativos): `#f0c674` dourado. Nunca usado como cor de dado.
