@@ -30,7 +30,12 @@ def _slice(ds):
 
 def test_published_ok_and_provenance_required(tmp_path):
     (tmp_path / "trade/0901").mkdir(parents=True)
-    ds_entry = {"source": "comtrade", "title": "t", "retrieved_at": "2026-12-09T00:00:00+00:00", "public_url": "https://x.org/"}
+    ds_entry = {
+        "source": "comtrade",
+        "title": "t",
+        "retrieved_at": "2026-12-09T00:00:00+00:00",
+        "public_url": "https://x.org/",
+    }
     (tmp_path / "trade/0901/2023.json").write_text(json.dumps(_slice(DS)))
     (tmp_path / "index.json").write_text(json.dumps(_index({DS: ds_entry})))
     assert validate_published(tmp_path) == []
@@ -47,4 +52,7 @@ def test_published_schema_rejects_bad_shape(tmp_path):
     bad["countries"]["BRA"]["x"] = [-1, None]  # valor negativo
     (tmp_path / "trade/0901/2023.json").write_text(json.dumps(bad))
     (tmp_path / "index.json").write_text(json.dumps(_index({})))
-    assert any("trade/0901/2023.json" in p and "minimum" in p.lower() or "less than" in p for p in validate_published(tmp_path))
+    assert any(
+        "trade/0901/2023.json" in p and ("minimum" in p.lower() or "less than" in p)
+        for p in validate_published(tmp_path)
+    )
