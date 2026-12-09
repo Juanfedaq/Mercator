@@ -11,6 +11,16 @@ export const SEQ_TRADE = ['#c2dafe', '#90bffa', '#5f9eef', '#3a7bdd', '#295abc',
 /** Sequencial laranja (produção, cor da série 2): do pêssego claro ao ferrugem escuro (matiz 75°→36°). */
 export const SEQ_PROD = ['#f6d5b8', '#f1b285', '#ed8c55', '#db6436', '#b74528', '#882d22'] as const
 
+/**
+ * Cores para n classes (n = limites + 1). Com menos classes que a rampa (poucos países), espalha pela rampa
+ * inteira: a classe mais alta sempre recebe a cor mais forte e a mais baixa o tom mais leve.
+ */
+export function rampFor(ramp: readonly string[], classes: number): string[] {
+  if (classes >= ramp.length) return [...ramp]
+  if (classes <= 1) return [ramp[ramp.length - 1]!]
+  return Array.from({ length: classes }, (_, i) => ramp[Math.round((i * (ramp.length - 1)) / (classes - 1))]!)
+}
+
 /** Arredonda para 2 algarismos significativos (limites de legenda legíveis). */
 function nice(v: number): number {
   if (v <= 0) return 0

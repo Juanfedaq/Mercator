@@ -15,7 +15,7 @@ const fmt = format
 
 const legend = computed(() => {
   const b = props.breaks
-  return SEQ_PROD.slice(0, b.length + 1).map((color, i) => ({
+  return rampFor(SEQ_PROD, b.length + 1).map((color, i) => ({
     color,
     label: i === 0 ? `< ${fmt(b[0] ?? 0)}` : `≥ ${fmt(b[i - 1]!)}`,
   }))

@@ -15,7 +15,7 @@ const max = computed(() => top.value[0]?.value ?? 1)
 
 const legend = computed(() => {
   const b = props.breaks
-  return SEQ_TRADE.slice(0, b.length + 1).map((color, i) => ({
+  return rampFor(SEQ_TRADE, b.length + 1).map((color, i) => ({
     color,
     label: i === 0 ? `< ${formatUSD(b[0] ?? 0, locale.value)}` : `≥ ${formatUSD(b[i - 1]!, locale.value)}`,
   }))

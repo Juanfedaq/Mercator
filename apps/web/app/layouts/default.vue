@@ -31,7 +31,8 @@ provide('mapBreaks', breaks)
 const fills = computed<Record<string, string>>(() => {
   const out: Record<string, string> = {}
   const { ranking: rk, ramp } = active.value
-  for (const r of rk) out[r.iso3] = ramp[classify(r.value, breaks.value)]!
+  const colors = rampFor(ramp, breaks.value.length + 1)
+  for (const r of rk) out[r.iso3] = colors[classify(r.value, breaks.value)]!
   return out
 })
 const rankOf = computed(() => new Map(active.value.ranking.map((r, i) => [r.iso3, i + 1])))
