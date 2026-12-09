@@ -4,6 +4,12 @@
 /** Sequencial azul, âncora invertida para o escuro: perto de zero = escuro, alto = claro. */
 export const SEQ_TRADE = ['#0e3d7e', '#1757ac', '#2370cd', '#338ced', '#6aabf1', '#b6d5f8'] as const
 
+/**
+ * Sequencial laranja (produção, cor da série 2): mesmas luminosidades OKLCH da rampa azul, matiz girando
+ * 38°→74° para o âmbar nos tons claros (evita o salmão). Validada como a azul: L monotônica, ΔL ≥ 0,06.
+ */
+export const SEQ_PROD = ['#7a0f00', '#9f2d00', '#bc4801', '#db6403', '#f88400', '#fec790'] as const
+
 /** Arredonda para 2 algarismos significativos (limites de legenda legíveis). */
 function nice(v: number): number {
   if (v <= 0) return 0

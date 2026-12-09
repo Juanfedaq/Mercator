@@ -7,6 +7,7 @@ const layer = useLayer()
 <template>
   <Transition name="fade" mode="out-in">
     <InsightCard v-if="layer === 'trade'" :breaks="breaks" />
+    <ProductionCard v-else-if="layer === 'production'" :breaks="breaks" />
     <PriceCard v-else-if="layer === 'prices'" />
     <div v-else />
   </Transition>

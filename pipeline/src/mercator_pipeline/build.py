@@ -13,6 +13,7 @@ from .manifest import Manifest
 from .registry import load_sources
 from .sources.comtrade import normalize as ct_norm
 from .sources.comtrade import publish as ct_pub
+from .sources.faostat import publish as fao_pub
 from .sources.wb_pinksheet import publish as wb_pub
 
 
@@ -29,6 +30,16 @@ def latest_manifests(source_id: str) -> dict[str, Manifest]:
 def trade_products() -> list[dict]:
     reg = yaml.safe_load((paths.REGISTRY / "commodities.yaml").read_text())["commodities"]
     return [{"commodity": c["id"], **p} for c in reg for p in c.get("trade", [])]
+
+
+def citation(m: Manifest) -> str | None:
+    """Citação no formato exigido pela fonte, quando ela define um (FAO: Database Terms of Use, §3)."""
+    if m.source_id == "faostat":
+        updated = m.query.get("updated", m.retrieved_at)[:4]
+        accessed = datetime.fromisoformat(m.retrieved_at).strftime("%d %B %Y")
+        name = m.title.removeprefix("FAOSTAT: ")
+        return f"FAO. {updated}. FAOSTAT: {name}. Accessed on {accessed}. {m.public_url} Licence: CC-BY-4.0."
+    return None
 
 
 def _write(rel: str, data: object) -> None:
@@ -84,12 +95,36 @@ def build() -> dict:
     else:
         print("  ! sem manifesto do Pink Sheet: rode `mercator fetch wb-pinksheet`")
 
+    # ---- produção (FAOSTAT) ----
+    production = []
+    fao = latest_manifests("faostat").get("qcl")
+    reg = yaml.safe_load((paths.REGISTRY / "commodities.yaml").read_text())["commodities"]
+    items = {
+        c["id"]: str(c["production"]["faostat"]["item"]) for c in reg if "faostat" in c.get("production", {})
+    }
+    if fao and items:
+        fao_pub.load(con, fao, list(items.values()))
+        for commodity, item in items.items():
+            p = fao_pub.build_production(con, fao, commodity, item)
+            if not p["years"]:
+                print(f"  ! FAOSTAT sem dados para {commodity} (item {item})")
+                continue
+            _write(f"production/{commodity}.json", p)
+            production.append(
+                {"commodity": commodity, "source": "faostat", "years": p["years"], "latest": p["years"][-1]}
+            )
+        used[fao.dataset_id] = fao
+    elif items:
+        print("  ! sem manifesto do FAOSTAT: rode `mercator fetch faostat`")
+
     index = {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         # Ano padrão ÚNICO: trocar de produto não faz o ano "pular".
         "defaultYear": min(p["defaultYear"] for p in products),
         "partialThreshold": ct_pub.PARTIAL,
         "products": products,
+        "production": production,
+        "commodities": {c["id"]: c["name"] for c in reg},
         "sources": {
             s.id: {"name": s.name, "publisher": s.publisher, "homepage": s.homepage}
             for s in sources.values()
@@ -101,6 +136,7 @@ def build() -> dict:
                 "title": m.title,
                 "retrieved_at": m.retrieved_at,
                 "public_url": m.public_url,
+                **({"citation": c} if (c := citation(m)) else {}),
             }
             for m in used.values()
         },

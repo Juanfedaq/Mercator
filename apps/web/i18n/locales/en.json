@@ -21,7 +21,6 @@
     "trade": "Trade",
     "production": "Production",
     "prices": "Prices",
-    "comingSoon": "This layer is being connected. Coming soon.",
     "unknown": "Territory",
     "rankShare": "#{rank} in the world · {share} of total",
     "partners": {
@@ -49,7 +48,11 @@
     "pricesTitle": "Prices (World Bank · Pink Sheet)",
     "prices1": "Monthly prices in current (nominal) US dollars, published by the World Bank from exchanges and bodies such as the LME and ICO. They are world benchmarks, not prices paid by each country.",
     "prices2": "Some series changed definition: iron ore moved from annual contract to spot (China, 62% Fe) in Dec 2008, and soybeans changed reference market in 2021 and 2025. Each series’ official definition is shown on the card.",
-    "prices3": "License CC BY 4.0. Source: World Bank Commodity Price Data (The Pink Sheet)."
+    "prices3": "License CC BY 4.0. Source: World Bank Commodity Price Data (The Pink Sheet).",
+    "productionTitle": "Production (FAOSTAT)",
+    "production1": "Annual production in tonnes, area harvested and yield, as FAO publishes them from what each country reports. When a country does not report, FAO estimates or imputes the value, and the country panel shows that status.",
+    "production2": "The world total is FAO's official aggregate. China appears as mainland China; Taiwan, Hong Kong and Macao appear separately, as in FAO data. Entities that no longer exist are not shown on today's map.",
+    "production3": "The “verify” link opens the country page on FAOSTAT. Licence CC BY 4.0. Citation required by FAO:"
   },
   "source": {
     "label": "Source",
@@ -67,7 +70,7 @@
     "year": "Year",
     "play": "Play years",
     "pause": "Pause",
-    "soon": "This layer is being connected. Coming soon to the map.",
+    "soon": "Production for this commodity is coming soon.",
     "partial": "Partial year: not all countries have reported yet"
   },
   "insight": {
@@ -93,5 +96,23 @@
     "yearAvg": "{year} average",
     "definition": "Official series definition",
     "none": "No price series for this product yet."
+  },
+  "production": {
+    "label": "World production",
+    "eyebrow": "Production",
+    "world": "FAO world total · {n} producing countries",
+    "series": "Production, {from}–{to}",
+    "soon": "No production data for this commodity yet. Next phase: USGS (ores and copper) and EIA (crude oil).",
+    "none": "No production recorded",
+    "noneIn": "No production of {product} recorded in {year}.",
+    "area": "Area harvested",
+    "yield": "Yield",
+    "flags": {
+      "A": "official figure",
+      "E": "FAO estimate",
+      "I": "imputed by FAO",
+      "X": "from an external organization",
+      "M": "missing"
+    }
   }
 }

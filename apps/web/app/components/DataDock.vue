@@ -2,11 +2,25 @@
 // Controles da visão (produto, fluxo, ano). Tudo vive na URL via useTrade().set().
 const { t, locale } = useI18n()
 const layer = useLayer()
-const { index, product, year, flow, set, isPartial } = useTrade()
+const trade = useTrade()
+const { index, product, flow, set } = trade
+const prod = useProduction()
 const lang = computed(() => (locale.value === 'en' ? 'en' : 'pt'))
 
-const years = computed(() => product.value?.years ?? [])
+// a linha do tempo segue a camada: comércio (poucos anos) ou produção (2000–hoje)
+const isProd = computed(() => layer.value === 'production')
+const years = computed(() => (isProd.value ? prod.years.value : (product.value?.years ?? [])))
+const year = computed(() => (isProd.value ? prod.year.value : trade.year.value))
 const yearIndex = computed(() => Math.max(0, years.value.indexOf(year.value ?? 0)))
+const isPartial = (y: number) => !isProd.value && trade.isPartial(y)
+/** Muitos anos não cabem como botões: vira um scrubber. */
+const long = computed(() => years.value.length > 8)
+const noProduction = computed(() => isProd.value && index.value && !prod.entry.value)
+function onScrub(e: Event) {
+  stop()
+  const y = years.value[Number((e.target as HTMLInputElement).value)]
+  if (y) set({ year: y })
+}
 
 // ▶ anima a linha do tempo, um ano por vez
 const playing = ref(false)
@@ -25,15 +39,15 @@ function play() {
     const i = yearIndex.value
     if (i >= ys.length - 1) return stop()
     set({ year: ys[i + 1] })
-  }, 1600)
+  }, long.value ? 650 : 1600)
 }
-watch(() => product.value?.hs, stop)
+watch([() => product.value?.hs, layer], stop)
 onBeforeUnmount(stop)
 </script>
 
 <template>
   <div class="dock glass" role="group" :aria-label="t('dock.label')">
-    <template v-if="layer !== 'production' && index">
+    <template v-if="index">
       <div class="products" role="radiogroup" :aria-label="t('dock.product')">
         <button
           v-for="p in index.products"
@@ -62,12 +76,31 @@ onBeforeUnmount(stop)
 
       <div class="divider" />
 
-      <div class="timeline">
+      <p v-if="noProduction" class="soon">{{ t('dock.soon') }}</p>
+      <div v-else class="timeline">
         <button class="play" :aria-label="playing ? t('dock.pause') : t('dock.play')" @click="play">
           <svg v-if="!playing" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
           <svg v-else viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor" /></svg>
         </button>
-        <div class="years seg" role="radiogroup" :aria-label="t('dock.year')" :style="{ '--n': years.length }">
+        <div v-if="long" class="scrub">
+          <span class="scrub-year num" aria-hidden="true">{{ year }}</span>
+          <div class="scrub-track" :style="{ '--p': yearIndex / Math.max(1, years.length - 1) }">
+            <input
+              type="range"
+              min="0"
+              :max="years.length - 1"
+              step="1"
+              :value="yearIndex"
+              :aria-label="t('dock.year')"
+              :aria-valuetext="String(year)"
+              @input="onScrub"
+            >
+            <div class="scrub-ticks num" aria-hidden="true">
+              <span v-for="y in years.filter((y) => y % 5 === 0)" :key="y" :style="{ '--x': years.indexOf(y) / (years.length - 1) }">{{ y }}</span>
+            </div>
+          </div>
+        </div>
+        <div v-else class="years seg" role="radiogroup" :aria-label="t('dock.year')" :style="{ '--n': years.length }">
           <span class="seg-indicator" :style="{ transform: `translateX(${yearIndex * 100}%)` }" />
           <button
             v-for="y in years"
@@ -85,7 +118,6 @@ onBeforeUnmount(stop)
       </div>
     </template>
 
-    <p v-else-if="layer === 'production'" class="soon">{{ t('dock.soon') }}</p>
     <div v-else class="skeleton" />
   </div>
 </template>
@@ -183,6 +215,56 @@ onBeforeUnmount(stop)
 .play:hover { background: var(--border-strong); }
 .play:active { transform: scale(0.9); }
 
+/* scrubber: anos longos (produção) */
+.scrub { display: flex; align-items: center; gap: 10px; }
+.scrub-year { min-width: 40px; font-size: 15px; font-weight: 650; color: var(--accent); text-align: right; }
+.scrub-track { position: relative; width: 300px; padding: 2px 0 14px; }
+.scrub input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.scrub input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) calc(var(--p) * 100%), var(--surface-3) 0);
+}
+.scrub input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--surface-3); }
+.scrub input::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
+.scrub input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.scrub input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.scrub input:hover::-webkit-slider-thumb, .scrub input:focus-visible::-webkit-slider-thumb { transform: scale(1.25); }
+.scrub input:focus-visible { outline: none; }
+.scrub input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--accent); }
+.scrub-ticks { position: absolute; left: 7px; right: 7px; bottom: 0; height: 12px; pointer-events: none; }
+.scrub-ticks span {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
 .soon { margin: 0; padding: 6px 12px; font-size: 13px; color: var(--text-secondary); }
 .skeleton {
   width: 520px;
@@ -198,5 +280,6 @@ onBeforeUnmount(stop)
   .dock { flex-wrap: wrap; justify-content: center; left: 8px; right: 8px; bottom: 8px; width: auto; max-width: none; }
   .divider { display: none; }
   .products { width: 100%; }
+  .scrub-track { width: min(240px, 60vw); }
 }
 </style>

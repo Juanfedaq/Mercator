@@ -21,7 +21,6 @@
     "trade": "Comércio",
     "production": "Produção",
     "prices": "Preços",
-    "comingSoon": "Esta camada está sendo conectada. Em breve aqui.",
     "unknown": "Território",
     "rankShare": "{rank}º no mundo · {share} do total",
     "partners": {
@@ -49,7 +48,11 @@
     "pricesTitle": "Preços (Banco Mundial · Pink Sheet)",
     "prices1": "Preços mensais em dólares correntes (nominais), publicados pelo Banco Mundial a partir de bolsas e organismos como LME e OIC. São referências mundiais, não preços pagos por cada país.",
     "prices2": "Algumas séries mudaram de definição: o minério de ferro passou de contrato anual para preço spot (China, 62% Fe) em dez/2008, e a soja mudou de mercado de referência em 2021 e em 2025. A definição oficial de cada série aparece no cartão.",
-    "prices3": "Licença CC BY 4.0. Fonte: World Bank Commodity Price Data (The Pink Sheet)."
+    "prices3": "Licença CC BY 4.0. Fonte: World Bank Commodity Price Data (The Pink Sheet).",
+    "productionTitle": "Produção (FAOSTAT)",
+    "production1": "Produção anual em toneladas, área colhida e produtividade, como a FAO publica a partir do que cada país informa. Quando um país não informa, a FAO estima ou imputa o valor, e o painel do país mostra esse status.",
+    "production2": "O total mundial é o agregado oficial da FAO. A China aparece como China continental; Taiwan, Hong Kong e Macau aparecem separados, como na FAO. Entidades que não existem mais não aparecem no mapa atual.",
+    "production3": "O link “verificar” abre a página do país no FAOSTAT. Licença CC BY 4.0. Citação exigida pela FAO:"
   },
   "source": {
     "label": "Fonte",
@@ -67,7 +70,7 @@
     "year": "Ano",
     "play": "Animar anos",
     "pause": "Pausar",
-    "soon": "Esta camada está sendo conectada. Em breve no mapa.",
+    "soon": "Produção desta commodity chega em breve.",
     "partial": "Ano parcial: nem todos os países já reportaram"
   },
   "insight": {
@@ -93,5 +96,23 @@
     "yearAvg": "Média de {year}",
     "definition": "Definição oficial da série",
     "none": "Ainda não há série de preço para este produto."
+  },
+  "production": {
+    "label": "Produção mundial",
+    "eyebrow": "Produção",
+    "world": "Total mundial da FAO · {n} países produtores",
+    "series": "Produção, {from}–{to}",
+    "soon": "Ainda sem dados de produção para esta commodity. Próxima etapa: USGS (minérios e cobre) e EIA (petróleo).",
+    "none": "Sem produção registrada",
+    "noneIn": "Sem produção registrada de {product} em {year}.",
+    "area": "Área colhida",
+    "yield": "Produtividade",
+    "flags": {
+      "A": "dado oficial",
+      "E": "estimativa da FAO",
+      "I": "imputado pela FAO",
+      "X": "de organização externa",
+      "M": "ausente"
+    }
   }
 }

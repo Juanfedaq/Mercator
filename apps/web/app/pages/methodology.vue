@@ -1,6 +1,10 @@
 <script setup lang="ts">
 const { t } = useI18n()
 useHead({ title: () => t('methodology.title') })
+const { index } = useTrade()
+const faoCitation = computed(
+  () => Object.values(index.value?.datasets ?? {}).find((d) => d.source === 'faostat')?.citation,
+)
 </script>
 
 <template>
@@ -23,6 +27,15 @@ useHead({ title: () => t('methodology.title') })
       <li>{{ t('methodology.trade4') }}</li>
     </ul>
     <p class="note">{{ t('methodology.license') }}</p>
+    <h2>{{ t('methodology.productionTitle') }}</h2>
+    <ul>
+      <li>{{ t('methodology.production1') }}</li>
+      <li>{{ t('methodology.production2') }}</li>
+    </ul>
+    <p class="note">
+      {{ t('methodology.production3') }}
+      <span v-if="faoCitation" class="cite">{{ faoCitation }}</span>
+    </p>
     <h2>{{ t('methodology.pricesTitle') }}</h2>
     <ul>
       <li>{{ t('methodology.prices1') }}</li>
@@ -44,6 +57,7 @@ p, li { font-size: 14px; color: var(--text-secondary); }
 ul { padding-left: 18px; }
 li + li { margin-top: 6px; }
 .note { font-size: 12px; color: var(--text-muted); }
+.cite { display: block; margin-top: 4px; font-family: var(--font-mono, monospace); font-size: 11px; overflow-wrap: anywhere; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 </style>

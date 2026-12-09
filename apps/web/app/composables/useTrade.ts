@@ -13,13 +13,16 @@ export interface Product {
   defaultYear: number
   coverage: Record<string, number>
 }
-export interface Dataset { source: string; title: string; retrieved_at: string; public_url: string }
+export interface ProductionEntry { commodity: string; source: string; years: number[]; latest: number }
+export interface Dataset { source: string; title: string; retrieved_at: string; public_url: string; citation?: string }
 export interface SourceInfo { name: string; publisher: string; homepage: string }
 export interface TradeIndex {
   generated_at: string
   defaultYear: number
   partialThreshold: number
   products: Product[]
+  production: ProductionEntry[]
+  commodities: Record<string, Localized>
   sources: Record<string, SourceInfo>
   datasets: Record<string, Dataset>
 }

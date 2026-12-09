@@ -8,34 +8,60 @@ const layer = useLayer()
 const trade = useTrade()
 trade.startLoader()
 const { slice, flow, ranking } = trade
+const prod = useProduction()
 
 const selected = computed(() => {
   const iso3 = route.params.iso3
   return typeof iso3 === 'string' ? iso3.toUpperCase() : undefined
 })
 const panelOpen = computed(() => routeBaseName(route) !== 'index')
+// produção só é baixada quando aparece: na camada de produção ou no painel de um país
+prod.startLoader(computed(() => layer.value === 'production' || panelOpen.value))
 
 // ---- coroplético: mesma classificação para o mapa e a legenda ----
-const breaks = computed(() => quantileBreaks(ranking.value.map((r) => r.value)))
+const active = computed(() =>
+  layer.value === 'trade'
+    ? { ranking: ranking.value, ramp: SEQ_TRADE }
+    : layer.value === 'production'
+      ? { ranking: prod.ranking.value, ramp: SEQ_PROD }
+      : { ranking: [], ramp: SEQ_TRADE },
+)
+const breaks = computed(() => quantileBreaks(active.value.ranking.map((r) => r.value)))
 provide('mapBreaks', breaks)
 const fills = computed<Record<string, string>>(() => {
-  if (layer.value !== 'trade') return {}
   const out: Record<string, string> = {}
-  for (const r of ranking.value) out[r.iso3] = SEQ_TRADE[classify(r.value, breaks.value)]!
+  const { ranking: rk, ramp } = active.value
+  for (const r of rk) out[r.iso3] = ramp[classify(r.value, breaks.value)]!
   return out
 })
-const rankOf = computed(() => new Map(ranking.value.map((r, i) => [r.iso3, i + 1])))
+const rankOf = computed(() => new Map(active.value.ranking.map((r, i) => [r.iso3, i + 1])))
 
 function tip(iso3?: string) {
+  if (layer.value === 'production') return prodTip(iso3)
   const s = slice.value
   const info = s?.flows[flow.value]
   const c = iso3 ? s?.countries[iso3]?.[flow.value] : undefined
   if (!s || !info || layer.value !== 'trade') return undefined
-  if (!c) return { empty: true as const }
+  if (!c) return { empty: true as const, label: t('insight.noData') }
   return {
     empty: false as const,
     value: formatUSD(c[0], locale.value),
     share: formatShare(c[0], info.total, locale.value),
+    rank: rankOf.value.get(iso3!),
+  }
+}
+
+function prodTip(iso3?: string) {
+  const d = prod.data.value
+  const i = prod.yi.value
+  if (!d || i < 0) return undefined
+  const v = iso3 ? d.countries[iso3]?.t[i] : undefined
+  if (!v) return { empty: true as const, label: t('production.none') }
+  const w = prod.world.value
+  return {
+    empty: false as const,
+    value: formatT(v, locale.value),
+    share: w ? formatShare(v, w, locale.value) : '—',
     rank: rankOf.value.get(iso3!),
   }
 }
@@ -58,13 +84,13 @@ function onSelect(iso3: string) {
     <WorldMap
       :selected="selected"
       :panel-open="panelOpen"
-      :side-card="layer !== 'production'"
+      :side-card="true"
       :fills="fills"
       @select="onSelect"
     >
       <template #tooltip="{ iso3 }">
         <template v-if="tip(iso3)">
-          <p v-if="tip(iso3)!.empty" class="tip-empty">{{ t('insight.noData') }}</p>
+          <p v-if="tip(iso3)!.empty" class="tip-empty">{{ tip(iso3)!.label }}</p>
           <p v-else class="tip-row num">
             <strong>{{ tip(iso3)!.value }}</strong>
             <span>{{ t('tip.share', { share: tip(iso3)!.share }) }} · #{{ tip(iso3)!.rank }}</span>

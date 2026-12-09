@@ -41,7 +41,10 @@ valores de comércio são muito assimétricos. Mapa e legenda usam os mesmos lim
   Resultado do validador: todas as checagens passam (pior CVD ΔE 12,8; pior visão normal ΔE 19,4).
 - **Sequencial, comércio**: rampa azul. No escuro a âncora inverte: perto de zero = escuro (some no fundo), alto = claro.
   `#0e3d7e → #1757ac → #2370cd → #338ced → #6aabf1 → #b6d5f8`
-- **Sequencial, produção**: rampa laranja (segunda rampa, quando as duas aparecem juntas).
+- **Sequencial, produção**: rampa laranja/âmbar (cor da série 2). Mesmas luminosidades OKLCH da azul, matiz
+  girando de 38° a 74° nos tons claros para não virar salmão. Validador (ordinal, escuro): L monotônica e
+  ΔL ≥ 0,06 passam; contraste da ponta escura falha por definição, como na azul (perto de zero some no fundo).
+  `#7a0f00 → #9f2d00 → #bc4801 → #db6403 → #f88400 → #fec790`
 - **Divergente** (ex.: saldo comercial): azul ↔ vermelho, com ponto médio cinza `#383838`.
 - **Status** (reservado, sempre com ícone e rótulo): good `#0aac23` · warning `#fbb315` · serious `#f18a59` · critical `#dc3c3d`.
 - **Acento de UI** (seleção, foco, controles ativos): `#f0c674` dourado. Nunca usado como cor de dado.
@@ -52,6 +55,16 @@ valores de comércio são muito assimétricos. Mapa e legenda usam os mesmos lim
 - Ano selecionado: faixa branca a 6% com borda superior em `--accent`.
 - Hover: mira tracejada, pontos nas séries e tooltip com mês, valor e unidade.
 - Entrada: a linha "se desenha" (stroke-dashoffset, 1,1 s). Desligado com reduced-motion.
+
+## Barras anuais (`YearBars.vue`)
+- Uma barra por ano, topo arredondado de 4px, 2px de respiro, barras na série 2 a 45% e o ano selecionado em `--accent`.
+- A coluna inteira é o alvo (botão): hover/foco mostra ano e valor no cabeçalho; clique escolhe o ano.
+- Entrada: as barras crescem da base em cascata (12 ms por barra).
+
+## Linha do tempo
+- Até 8 anos: controle segmentado com indicador deslizante (comércio).
+- Mais que isso: scrubber (`input type=range`) com o ano em destaque e marcas a cada 5 anos (produção).
+- ▶ avança 1 ano a cada 1,6 s (segmentado) ou 0,65 s (scrubber).
 
 ## Movimento
 | Token | Valor | Uso |

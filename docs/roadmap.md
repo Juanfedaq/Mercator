@@ -17,13 +17,14 @@ Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yam
 - [x] Dock (produto, fluxo, linha do tempo com ▶) + cartão mundial (total, top 5, legenda)
 - [x] Painel do país: valor, ranking, participação, peso, 5 maiores parceiros
 - [x] Link "verificar" por número (preview público do Comtrade) e marca de ano parcial
-- [ ] Produção (FAOSTAT / USGS / EIA): choropleth de produtores
+- [x] Produção FAOSTAT (café, soja; 2000→): coroplético laranja, cartão com série mundial, scrubber de anos (ADR 0011)
+- [ ] Produção USGS (minério de ferro, cobre) e EIA (petróleo)
 - [x] Preços (Pink Sheet, mensal 2010→): cartão com gráfico, variação em 12 meses, média do ano; seção no painel do país
-- [ ] Painel do país: produção (depende da camada de produção)
-- [ ] Página `/metodologia` gerada do registry e dos manifestos
+- [x] Painel do país: produção, área colhida, produtividade, flag da FAO e série anual
+- [ ] Página `/metodologia` gerada do registry e dos manifestos (a citação da FAO já vem do índice)
 
 ## Dívidas conhecidas
-- Automatizar a atualização mensal do Pink Sheet (e anual do Comtrade): agendamento ou CI.
+- Automatizar a atualização mensal do Pink Sheet (e anual do Comtrade e da FAOSTAT): agendamento ou CI.
 - Na camada Preços o mapa fica neutro. Ideia: destacar os mercados de referência (LME, Nova York…).
 - Países não são focáveis pelo teclado no mapa. Resolver com a busca de país/produto (Fase 1).
 - Escrever a comtrade@un.org descrevendo o uso (ADR 0009: página da licença estava fora do ar).

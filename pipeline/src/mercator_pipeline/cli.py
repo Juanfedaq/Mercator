@@ -44,6 +44,13 @@ def cmd_fetch(args: argparse.Namespace) -> int:
             m = fetch_monthly(client, url=args.url, refresh=args.refresh)
         print(f"  ✓ {m.dataset_id}  ({m.query.get('edition')})")
         return 0
+    if args.source == "faostat":
+        from .sources.faostat.connector import fetch_qcl
+
+        with httpx.Client() as client:
+            m = fetch_qcl(client, refresh=args.refresh)
+        print(f"  ✓ {m.dataset_id}  (edição {m.query.get('updated')})")
+        return 0
     if args.source != "comtrade":
         print(f"fonte sem conector: {args.source}")
         return 1
@@ -66,6 +73,8 @@ def cmd_build(_: argparse.Namespace) -> int:
         print(
             f"  ✓ HS {p['hs']}  anos {p['years'][0]}–{p['years'][-1]}  padrão {p['defaultYear']}  {p['coverage']}"
         )
+    for p in index["production"]:
+        print(f"  ✓ produção {p['commodity']}  {p['years'][0]}–{p['latest']}  ({p['source']})")
     print(f"→ {paths.WEB_DATA}")
     return 0
 

@@ -41,3 +41,13 @@ export function formatMonth(ym: string, locale: string): string {
     new Date(Date.UTC(y!, m! - 1, 1)),
   )
 }
+
+/** Quantidade já em toneladas (FAOSTAT): "3,4 mi t". */
+export function formatT(t: number, locale: string): string {
+  return `${new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(t)} t`
+}
+
+/** Número compacto com unidade livre ("1,9 mi ha", "1.743 kg/ha"). */
+export function formatQty(v: number, unit: string, locale: string, compact = true): string {
+  return `${new Intl.NumberFormat(locale, { notation: compact ? 'compact' : 'standard', maximumFractionDigits: 1 }).format(v)} ${unit}`
+}

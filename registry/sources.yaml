@@ -20,7 +20,7 @@ sources:
     layer: production
     kind: primary
     homepage: https://www.fao.org/faostat/
-    license: TODO verify (FAO open data, CC BY 4.0 expected)
+    license: CC BY 4.0 (FAO Statistical Database Terms of Use; citação no formato da FAO, ADR 0011)
     doc: docs/sources/faostat.md
 
   - id: usgs-mcs

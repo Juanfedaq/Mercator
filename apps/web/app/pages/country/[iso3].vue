@@ -23,6 +23,28 @@ useHead({ title: name })
 
 const data = computed(() => slice.value?.countries[iso3.value])
 
+// ---- produção (FAOSTAT) ----
+const { set } = useTrade()
+const prod = useProduction()
+const pc = computed(() => prod.data.value?.countries[iso3.value])
+const prodNow = computed(() => {
+  const c = pc.value
+  const i = prod.yi.value
+  if (!c || i < 0 || !c.t[i]) return undefined
+  const v = c.t[i]!
+  const w = prod.world.value
+  const rank = prod.ranking.value.findIndex((r) => r.iso3 === iso3.value) + 1
+  return {
+    value: v,
+    share: w ? formatShare(v, w, locale.value) : undefined,
+    rank: rank || undefined,
+    ha: c.ha?.[i] ?? undefined,
+    y: c.y?.[i] ?? undefined,
+    flag: c.f[i] ?? '',
+  }
+})
+const prodValue = useTween(() => prodNow.value?.value ?? 0)
+
 function rankIn(flow: 'x' | 'm') {
   const s = slice.value
   if (!s) return undefined
@@ -120,8 +142,45 @@ function partnerName(code: string) {
     </section>
 
     <section class="card" :style="{ '--dot': 'var(--series-2)', '--i': order('production'), order: order('production') }">
-      <h2><span class="dot" aria-hidden="true" />{{ t('country.production') }}</h2>
-      <p class="empty">{{ t('country.comingSoon') }}</p>
+      <h2>
+        <span class="dot" aria-hidden="true" />{{ t('country.production') }}
+        <small v-if="prod.entry.value">{{ prod.commodityName.value }} · <span class="num">{{ prod.year.value }}</span></small>
+      </h2>
+      <p v-if="!prod.entry.value" class="empty">{{ t('production.soon') }}</p>
+      <template v-else-if="prod.data.value">
+        <template v-if="prodNow">
+          <p class="big num">{{ formatT(prodValue, locale) }}</p>
+          <p class="meta num">
+            <template v-if="prodNow.rank && prodNow.share">{{ t('country.rankShare', { rank: prodNow.rank, share: prodNow.share }) }}</template>
+            <span v-if="prodNow.flag && prodNow.flag !== 'A'" class="flag" :title="t(`production.flags.${prodNow.flag}`)">
+              · {{ t(`production.flags.${prodNow.flag}`) }}
+            </span>
+          </p>
+          <dl class="facts">
+            <div v-if="prodNow.ha">
+              <dt>{{ t('production.area') }}</dt>
+              <dd class="num">{{ formatQty(prodNow.ha, 'ha', locale) }}</dd>
+            </div>
+            <div v-if="prodNow.y">
+              <dt>{{ t('production.yield') }}</dt>
+              <dd class="num">{{ formatQty(prodNow.y, 'kg/ha', locale, false) }}</dd>
+            </div>
+          </dl>
+        </template>
+        <p v-else class="empty">{{ t('production.noneIn', { product: prod.commodityName.value, year: prod.year.value }) }}</p>
+        <YearBars
+          v-if="pc"
+          :years="prod.data.value.years"
+          :values="pc.t"
+          :selected="prod.year.value"
+          :format="(v: number) => formatT(v, locale)"
+          :label="t('production.series', { from: prod.data.value.years[0], to: prod.data.value.years.at(-1) })"
+          :height="56"
+          @select="(y: number) => set({ year: y })"
+        />
+        <SourceLink :dataset-id="prod.data.value.dataset_id" :verify-url="pc ? prod.verifyUrl(pc.ac) : undefined" />
+      </template>
+      <div v-else class="sk" />
     </section>
     </div>
   </AppPanel>
@@ -169,6 +228,10 @@ a.pname:hover { color: var(--accent); }
   transform: scaleX(var(--w));
   transition: transform var(--dur-slow) var(--ease-out);
 }
+.flag { color: var(--status-warning); }
+.facts { display: flex; gap: 20px; margin: 10px 0 0; }
+.facts dt { font-size: 11px; color: var(--text-muted); }
+.facts dd { margin: 0; font-size: 14px; font-weight: 600; }
 .price-row { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0; font-size: 13px; }
 .price-row .label { font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--text-secondary); }
 .empty { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }

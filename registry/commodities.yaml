@@ -2,7 +2,8 @@
 # Comércio é organizado POR CÓDIGO HS: cada código é um "produto" próprio no site.
 # A descrição oficial (inglês) de cada código vem da referência HS do UN Comtrade no publish.
 # Preços: nomes EXATOS das colunas da aba "Monthly Prices" do Pink Sheet (conferidos em 2026-12-09).
-# Produção: "TODO" até os conectores dessas fontes existirem.
+# Produção FAOSTAT: "Item Code" do domínio QCL (conferido no ItemCodes.csv do bulk em 2026-12-09).
+# Produção USGS/EIA: "TODO" até os conectores dessas fontes existirem.
 
 commodities:
   - id: coffee
@@ -10,7 +11,7 @@ commodities:
     trade:
       - hs: "0901"
         name: { pt: Café, en: Coffee }
-    production: { faostat_item: TODO }
+    production: { faostat: { item: "656", name: "Coffee, green" } }
     prices: { wb-pinksheet: ["Coffee, Arabica", "Coffee, Robusta"] }
 
   - id: soybeans
@@ -18,7 +19,7 @@ commodities:
     trade:
       - hs: "1201"
         name: { pt: Soja em grão, en: Soya beans }
-    production: { faostat_item: TODO }
+    production: { faostat: { item: "236", name: "Soya beans" } }
     prices: { wb-pinksheet: ["Soybeans"] }
 
   - id: crude-oil

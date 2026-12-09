@@ -1,0 +1,20 @@
+{
+  "dataset_id": "faostat:qcl:2026-12-09",
+  "source_id": "faostat",
+  "title": "FAOSTAT: Production: Crops and livestock products",
+  "public_url": "https://www.fao.org/faostat/en/#data/QCL",
+  "retrieved_at": "2026-12-09T16:13:09+00:00",
+  "query": {
+    "domain": "QCL",
+    "file": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+    "updated": "2025-12-31",
+    "catalog": "https://bulks-faostat.fao.org/production/datasets_E.json"
+  },
+  "files": [
+    {
+      "path": "data/raw/faostat/qcl__2026-12-09.zip",
+      "sha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
+      "bytes": 33921825
+    }
+  ]
+}
