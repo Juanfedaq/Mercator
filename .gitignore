@@ -1,0 +1,30 @@
+# segredos
+.env
+.env.*
+!.env.example
+
+# dados brutos e gerados
+data/raw/
+data/work/
+pipeline/out/
+apps/web/public/data/
+
+# node / nuxt
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# sistema / editor
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json

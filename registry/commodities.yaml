@@ -1,0 +1,34 @@
+# Liga as classificações de cada fonte a um commodity_id comum.
+# Permite mostrar comércio + produção + preço da mesma coisa no mesmo painel.
+# TODOS os códigos abaixo são PROVISÓRIOS ("TODO verify") até serem conferidos na fonte.
+
+commodities:
+  - id: coffee
+    name: { pt: Café, en: Coffee }
+    hs: ["0901"]                 # HS4: café, mesmo torrado ou descafeinado
+    production: { faostat_item: TODO }
+    prices: { wb-pinksheet: [TODO arabica, TODO robusta] }
+
+  - id: soybeans
+    name: { pt: Soja, en: Soybeans }
+    hs: ["1201"]
+    production: { faostat_item: TODO }
+    prices: { wb-pinksheet: [TODO] }
+
+  - id: crude-oil
+    name: { pt: Petróleo bruto, en: Crude oil }
+    hs: ["2709"]
+    production: { eia_series: TODO }
+    prices: { wb-pinksheet: [TODO brent, TODO wti] }
+
+  - id: iron-ore
+    name: { pt: Minério de ferro, en: Iron ore }
+    hs: ["2601"]
+    production: { usgs_mcs: TODO }
+    prices: { wb-pinksheet: [TODO] }
+
+  - id: copper
+    name: { pt: Cobre, en: Copper }
+    hs: ["2603", "7403"]         # minério/concentrado e cobre refinado
+    production: { usgs_mcs: TODO }
+    prices: { wb-pinksheet: [TODO] }

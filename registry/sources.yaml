@@ -1,0 +1,61 @@
+# Registro canônico de fontes. FONTE ÚNICA DE VERDADE: pipeline, site e /metodologia leem daqui.
+# Cada entrada exige uma ficha em docs/sources/<id>.md.
+# Campos marcados "TODO verify" devem ser confirmados na origem antes do primeiro uso.
+
+sources:
+  - id: comtrade
+    name: UN Comtrade
+    publisher: United Nations Statistics Division
+    layer: trade
+    kind: primary
+    homepage: https://comtradeplus.un.org/
+    api: https://comtradeapi.un.org/
+    license: TODO verify (UN Comtrade terms of use)
+    auth_env: [COMTRADE_PRIMARY_KEY, COMTRADE_SECONDARY_KEY]
+    doc: docs/sources/comtrade.md
+
+  - id: faostat
+    name: FAOSTAT
+    publisher: Food and Agriculture Organization of the United Nations
+    layer: production
+    kind: primary
+    homepage: https://www.fao.org/faostat/
+    license: TODO verify (FAO open data, CC BY 4.0 expected)
+    doc: docs/sources/faostat.md
+
+  - id: usgs-mcs
+    name: USGS Mineral Commodity Summaries
+    publisher: U.S. Geological Survey
+    layer: production
+    kind: primary
+    homepage: https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries
+    license: TODO verify (US public domain expected)
+    doc: docs/sources/usgs-mcs.md
+
+  - id: eia
+    name: EIA Open Data
+    publisher: U.S. Energy Information Administration
+    layer: production
+    kind: primary
+    homepage: https://www.eia.gov/opendata/
+    license: TODO verify (US public domain expected)
+    auth_env: [EIA_API_KEY]
+    doc: docs/sources/eia.md
+
+  - id: wb-pinksheet
+    name: World Bank Commodity Price Data (Pink Sheet)
+    publisher: World Bank
+    layer: prices
+    kind: primary
+    homepage: https://www.worldbank.org/en/research/commodity-markets
+    license: TODO verify (CC BY 4.0 expected)
+    doc: docs/sources/wb-pinksheet.md
+
+  - id: imf-pcps
+    name: IMF Primary Commodity Prices
+    publisher: International Monetary Fund
+    layer: prices
+    kind: primary
+    homepage: https://www.imf.org/en/Research/commodity-prices
+    license: TODO verify (IMF terms of use)
+    doc: docs/sources/imf-pcps.md
