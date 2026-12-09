@@ -1,0 +1,64 @@
+/* Fonte de verdade do design system. Espelhado em docs/design.md — atualize os dois juntos. */
+:root {
+  /* superfícies */
+  --bg: #0a0d13;
+  --surface-1: #0f131b;
+  --surface-2: #151a24;
+  --surface-3: #1c2230;
+  --surface-glass: rgb(15 19 27 / 0.72);
+  --land: #1f2737;
+  --land-hover: #2f3a50;
+  --land-selected: #2b3448;
+  --border: #252c3a;
+  --border-strong: #343d4f;
+
+  /* texto */
+  --text-primary: #e8ecf3;
+  --text-secondary: #9aa3b5;
+  --text-muted: #6b7488;
+
+  /* acento de UI (nunca cor de dado) */
+  --accent: #f0c674;
+  --accent-soft: rgb(240 198 116 / 0.14);
+
+  /* dados — validados (skill dataviz) contra --surface-1 */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --seq-trade: #0e3d7e, #1757ac, #2370cd, #338ced, #6aabf1, #b6d5f8;
+  --diverging-mid: #383838;
+  --status-good: #0aac23;
+  --status-warning: #fbb315;
+  --status-serious: #f18a59;
+  --status-critical: #dc3c3d;
+
+  /* tipografia */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* forma */
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+  --shadow-float: 0 12px 40px rgb(0 0 0 / 0.45), 0 0 0 1px var(--border);
+  --blur: blur(16px) saturate(140%);
+
+  /* movimento */
+  --dur-fast: 120ms;
+  --dur-base: 280ms;
+  --dur-slow: 600ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* layout */
+  --panel-width: min(440px, 92vw);
+  --bar-height: 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+  }
+}

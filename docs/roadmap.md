@@ -2,10 +2,14 @@
 
 ## Fase 0: Fundação ✅ em andamento
 - [x] Repositório, CLAUDE.md, ADRs 0001–0007, registro de fontes, fichas-esqueleto
-- [ ] Scaffold do Nuxt 4 (`apps/web`) com i18n PT/EN e `baseURL /mercator/`
-- [ ] Scaffold do pipeline (`pipeline`) com uv + DuckDB e a interface de conector
-- [ ] JSON Schema do contrato de dados (`schema/`)
-- [ ] Script de deploy (rsync → cantata) e primeira página no ar
+- [x] Scaffold do Nuxt 4 (`apps/web`) com i18n PT/EN e `baseURL /mercator/`
+- [x] App de tela única: mapa persistente, painéis, câmera animada, tema escuro (ADR 0008)
+- [x] Scaffold do pipeline (`pipeline`) com uv + DuckDB, manifestos e a interface de conector
+- [x] JSON Schema do manifesto (`schema/manifest.schema.json`)
+- [ ] JSON Schema das fatias publicadas (junto com o primeiro conector)
+- [x] Script de deploy (`scripts/deploy.sh`)
+- [ ] Configurar o host SSH da Hostinger e colocar a primeira página no ar
+- [ ] CI (GitHub Actions): typecheck, testes, `mercator check`
 
 ## Fase 1: MVP: "5 commodities, 3 camadas"
 Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yaml`):
@@ -15,6 +19,10 @@ Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yam
 - [ ] Painel do país: produz · exporta · para quem
 - [ ] Link de fonte + data de coleta em todo número
 - [ ] Página `/metodologia` gerada do registry e dos manifestos
+
+## Dívidas conhecidas
+- Países não são focáveis pelo teclado no mapa. Resolver com a busca de país/produto (Fase 1).
+- Nomes de países vêm de `i18n-iso-countries`. Migrar para um `registry/countries.yaml` gerado de fonte oficial (M49 da UNSD).
 
 ## Fase 2: Amplitude
 - [ ] Todos os capítulos HS2, depois HS4

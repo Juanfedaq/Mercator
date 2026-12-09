@@ -1,0 +1,41 @@
+{
+  "app": {
+    "name": "Mercator",
+    "tagline": "Atlas da economia global",
+    "intro": "Comércio, produção e preços de commodities no mundo — cada número com link para a fonte oficial.",
+    "hint": "Passe o mouse sobre um país ou clique para abrir."
+  },
+  "layer": {
+    "label": "Camada de dados",
+    "trade": "Comércio",
+    "production": "Produção",
+    "prices": "Preços"
+  },
+  "nav": {
+    "methodology": "Metodologia",
+    "close": "Fechar",
+    "language": "Idioma"
+  },
+  "country": {
+    "eyebrow": "País",
+    "trade": "Comércio",
+    "production": "Produção",
+    "prices": "Preços",
+    "comingSoon": "Os dados desta camada chegam na Fase 1.",
+    "unknown": "Território"
+  },
+  "methodology": {
+    "title": "Metodologia",
+    "lead": "O Mercator só exibe dados de fontes primárias oficiais. Cada número traz o link da fonte e a data em que foi coletado.",
+    "principles": "Princípios",
+    "p1": "Somente fontes oficiais: agências da ONU, governos e organismos multilaterais.",
+    "p2": "Nada é corrigido em silêncio: divergências entre países são explicadas, não escondidas.",
+    "p3": "Tudo é reproduzível: cada extração tem um manifesto com consulta, data e hash.",
+    "mapTitle": "Mapa",
+    "map": "Projeção Equal Earth, que preserva as áreas. Fronteiras: Natural Earth (domínio público), via world-atlas. As fronteiras exibidas não implicam posição sobre territórios disputados."
+  },
+  "source": {
+    "label": "Fonte",
+    "retrieved": "coletado em {date}"
+  }
+}

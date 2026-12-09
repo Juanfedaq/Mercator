@@ -1,0 +1,71 @@
+# Design system — Mercator (dark)
+
+Documento vivo. Os valores abaixo são espelhados em `apps/web/app/assets/css/tokens.css`,
+e **o CSS é a fonte de verdade**: mudou lá, atualize aqui no mesmo commit.
+Decisão de base: [ADR 0008](decisions/0008-app-shell-motion-dark-design.md).
+
+## Princípios
+1. **O mapa é o palco.** A interface é fina e translúcida ao redor dele, nunca na frente sem motivo.
+2. **Todo número tem fonte.** O link de fonte é parte do componente, não um rodapé.
+3. **Movimento explica mudança.** Anima o que mudou (cor, posição, valor), nunca só para enfeitar.
+4. **Calmo por padrão, rico sob demanda.** Detalhes aparecem no hover e no clique.
+
+## Superfícies
+| Token | Valor | Uso |
+|---|---|---|
+| `--bg` | `#0a0d13` | fundo da página / oceano |
+| `--surface-1` | `#0f131b` | superfície dos gráficos (validada) |
+| `--surface-2` | `#151a24` | painéis, cards |
+| `--surface-glass` | `rgb(15 19 27 / .72)` + blur 16px | barras flutuantes sobre o mapa |
+| `--land` | `#1f2737` | país sem dado |
+| `--border` | `#252c3a` | divisórias, fronteiras |
+
+## Texto
+| Token | Valor |
+|---|---|
+| `--text-primary` | `#e8ecf3` |
+| `--text-secondary` | `#9aa3b5` |
+| `--text-muted` | `#6b7488` |
+
+Fontes: **Inter** (UI, com `font-variant-numeric: tabular-nums` em números) e **JetBrains Mono** (códigos HS, ISO).
+
+## Cores de dados (validadas: skill dataviz, superfície `#0f131b`)
+- **Categórica** (máx. 3 séries em mapa/dispersão): `#338ced` azul · `#e76624` laranja · `#00a888` água.
+  Resultado do validador: todas as checagens passam (pior CVD ΔE 12,8; pior visão normal ΔE 19,4).
+- **Sequencial, comércio**: rampa azul. No escuro a âncora inverte: perto de zero = escuro (some no fundo), alto = claro.
+  `#0e3d7e → #1757ac → #2370cd → #338ced → #6aabf1 → #b6d5f8`
+- **Sequencial, produção**: rampa laranja (segunda rampa, quando as duas aparecem juntas).
+- **Divergente** (ex.: saldo comercial): azul ↔ vermelho, com ponto médio cinza `#383838`.
+- **Status** (reservado, sempre com ícone e rótulo): good `#0aac23` · warning `#fbb315` · serious `#f18a59` · critical `#dc3c3d`.
+- **Acento de UI** (seleção, foco, controles ativos): `#f0c674` dourado. Nunca usado como cor de dado.
+
+## Movimento
+| Token | Valor | Uso |
+|---|---|---|
+| `--dur-fast` | 120ms | hover, foco |
+| `--dur-base` | 280ms | painéis, tooltips, troca de conteúdo |
+| `--dur-slow` | 600ms | recolorir mapa, zoom, contagem de números |
+| `--ease-out` | `cubic-bezier(.2,.8,.2,1)` | entradas |
+| `--ease-in-out` | `cubic-bezier(.65,0,.35,1)` | movimentos de câmera |
+
+Com `prefers-reduced-motion: reduce`, as durações caem para ~1ms (fade apenas).
+
+## Layout (app de tela única)
+```
+┌───────────────────────────────────────────────────────────┐
+│ ◉ Mercator   [Comércio|Produção|Preços]  🔍 produto  PT/EN│  barra de vidro
+│                                                ┌────────┐ │
+│                 MAPA (Equal Earth)             │ painel │ │  painel desliza
+│                 sempre montado                 │ país / │ │  da direita
+│                                                │ produto│ │
+│  legenda ▭▭▭▭                                  └────────┘ │
+│ ◀ 2019 ──●── 2024 ▶                     Fonte: X ↗        │  linha do tempo
+└───────────────────────────────────────────────────────────┘
+```
+
+## Interações
+- **Hover em país**: clareia e ganha contorno dourado (120 ms); tooltip segue o cursor com
+  nome, valor e fonte.
+- **Clique**: câmera suave até o país (600 ms) e o painel desliza.
+- **Esc** fecha o painel. Foco preso no painel aberto. Navegação completa por teclado.
+- **Troca de ano/produto**: o mapa recolore interpolando; os números contam até o novo valor.

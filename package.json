@@ -1,0 +1,11 @@
+{
+  "name": "mercator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web generate",
+    "typecheck": "pnpm --filter web typecheck",
+    "deploy": "bash scripts/deploy.sh"
+  }
+}

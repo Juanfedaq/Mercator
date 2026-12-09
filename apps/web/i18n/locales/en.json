@@ -1,0 +1,41 @@
+{
+  "app": {
+    "name": "Mercator",
+    "tagline": "Atlas of the global economy",
+    "intro": "Trade, production and prices of commodities worldwide — every number linked to its official source.",
+    "hint": "Hover over a country or click to open it."
+  },
+  "layer": {
+    "label": "Data layer",
+    "trade": "Trade",
+    "production": "Production",
+    "prices": "Prices"
+  },
+  "nav": {
+    "methodology": "Methodology",
+    "close": "Close",
+    "language": "Language"
+  },
+  "country": {
+    "eyebrow": "Country",
+    "trade": "Trade",
+    "production": "Production",
+    "prices": "Prices",
+    "comingSoon": "Data for this layer arrives in Phase 1.",
+    "unknown": "Territory"
+  },
+  "methodology": {
+    "title": "Methodology",
+    "lead": "Mercator only shows data from official primary sources. Every number carries a link to its source and the date it was retrieved.",
+    "principles": "Principles",
+    "p1": "Official sources only: UN agencies, governments and multilateral institutions.",
+    "p2": "Nothing is silently corrected: discrepancies between countries are explained, not hidden.",
+    "p3": "Everything is reproducible: each extraction has a manifest with query, date and hash.",
+    "mapTitle": "Map",
+    "map": "Equal Earth projection, which preserves area. Borders: Natural Earth (public domain), via world-atlas. Borders shown do not imply a position on disputed territories."
+  },
+  "source": {
+    "label": "Source",
+    "retrieved": "retrieved {date}"
+  }
+}

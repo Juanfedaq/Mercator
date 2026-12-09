@@ -1,0 +1,6 @@
+# Hostinger (Apache): rotas dinâmicas (ex.: /mercator/country/BRA) caem no app SPA.
+RewriteEngine On
+RewriteBase /mercator/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /mercator/200.html [L]

@@ -47,10 +47,17 @@ prices     (date, commodity_id, series_id, value, unit, currency, dataset_id)
 
 ## Site
 
+```
+app/layouts/default.vue   WorldMap (sempre montado) + TopBar + <slot> (o painel da rota)
+app/pages/index.vue        sem painel: só o cartão de introdução
+app/pages/country/[iso3]   painel do país (AppPanel)
+app/pages/methodology.vue  painel de metodologia (AppPanel)
+```
+
 - Nuxt 4, gerado estático (`nuxt generate`) com `app.baseURL = '/mercator/'`.
 - Mapa: D3-geo, projeção Equal Earth, fronteiras Natural Earth (TopoJSON). Arcos de fluxo com
   deck.gl quando o volume exigir. Ver [ADR 0005](decisions/0005-map-stack.md).
-- i18n PT/EN via `@nuxtjs/i18n`, com rotas `/mercator/pt/…` e `/mercator/en/…`.
+- i18n PT/EN via `@nuxtjs/i18n` (`prefix_except_default`): PT em `/mercator/…`, EN em `/mercator/en/…`.
 - Estado da visualização na URL (`?hs=0901&year=2024&country=BRA`), para que tudo seja compartilhável.
 - Dados fatiados por camada, produto e ano. O navegador baixa só a fatia necessária.
 

@@ -14,7 +14,7 @@ node_modules/
 .nuxt/
 .output/
 .data/
-dist/
+dist
 
 # python
 .venv/
@@ -28,3 +28,4 @@ __pycache__/
 *.log
 .vscode/*
 !.vscode/extensions.json
+apps/web/public/geo/

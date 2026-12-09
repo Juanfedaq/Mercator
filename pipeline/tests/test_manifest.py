@@ -1,0 +1,37 @@
+from datetime import UTC, datetime
+
+import pytest
+
+from mercator_pipeline.manifest import Manifest, make_dataset_id, scrub_url, store_raw
+
+
+def test_scrub_url_removes_secrets():
+    url = "https://api.example.org/data?reporter=76&subscription-key=SECRET&year=2023"
+    assert "SECRET" not in scrub_url(url)
+    assert "reporter=76" in scrub_url(url)
+
+
+def test_dataset_id_format():
+    d = datetime(2026, 12, 9, tzinfo=UTC)
+    assert make_dataset_id("comtrade", "annual-hs2-2023", d) == "comtrade:annual-hs2-2023:2026-12-09"
+    with pytest.raises(ValueError):
+        make_dataset_id("Comtrade", "x", d)
+
+
+def test_store_raw_roundtrip(tmp_path):
+    m = store_raw(
+        source_id="comtrade",
+        slug="test",
+        title="t",
+        public_url="https://x.org/?token=abc&a=1",
+        query={"a": 1, "apiKey": "nope"},
+        content=b"hello",
+        extension="json",
+        retrieved=datetime(2026, 12, 9, tzinfo=UTC),
+        raw_dir=tmp_path / "raw",
+        manifest_dir=tmp_path / "manifests",
+    )
+    again = Manifest.read(tmp_path / "manifests" / m.filename)
+    assert again == m
+    assert "token" not in again.public_url and "apiKey" not in again.query
+    assert again.files[0].bytes == 5

@@ -41,4 +41,18 @@ Site: https://juanaquino.com.br/mercator · Repo: github.com/Juanfedaq/Mercator
 
 ## Comandos
 
-_(serão preenchidos conforme o código for criado)_
+Pré-requisitos: Node 24 + pnpm (via corepack), uv (Python 3.13), Google Chrome (verificação visual).
+
+| Comando (na raiz) | O que faz |
+|---|---|
+| `pnpm install` | instala o site (copia as fronteiras para `apps/web/public/geo/`) |
+| `pnpm dev` | site em http://localhost:3000/mercator/ |
+| `pnpm typecheck` | checagem de tipos do site |
+| `pnpm build` | gera o site estático em `apps/web/.output/public` |
+| `pnpm deploy` | build + rsync para a Hostinger (pede confirmação do usuário antes) |
+| `cd pipeline && uv run mercator check` | valida registry e manifestos |
+| `cd pipeline && uv run pytest` | testes do pipeline |
+
+**Verificação visual**: depois de mudar a UI, gere o build, sirva-o e rode
+`scripts/screenshot.py` (instruções no próprio arquivo). Olhe as imagens antes de dizer que está pronto.
+Teste desktop (1440×860) e celular (390×844).
