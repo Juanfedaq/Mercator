@@ -86,6 +86,7 @@ function onSelect(iso3: string) {
       :panel-open="panelOpen"
       :side-card="true"
       :fills="fills"
+      :choropleth="layer !== 'prices'"
       @select="onSelect"
     >
       <template #tooltip="{ iso3 }">

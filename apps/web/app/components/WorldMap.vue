@@ -15,6 +15,8 @@ const props = defineProps<{
   sideCard?: boolean
   /** cor de preenchimento por ISO3; país ausente = sem dado */
   fills?: Record<string, string>
+  /** camada com dados no mapa: país sem valor fica claro (--land-empty), não escuro */
+  choropleth?: boolean
 }>()
 const emit = defineEmits<{ select: [iso3: string] }>()
 
@@ -162,7 +164,7 @@ function onClick(e: MouseEvent) {
 </script>
 
 <template>
-  <div ref="container" class="map" :class="{ ready, focused: !!selected }" @pointerleave="hovered = undefined">
+  <div ref="container" class="map" :class="{ ready, focused: !!selected, choropleth }" @pointerleave="hovered = undefined">
     <svg :viewBox="viewBox.join(' ')" preserveAspectRatio="xMidYMid meet" role="img" :aria-label="$t('app.tagline')">
       <defs>
         <radialGradient id="ocean" cx="50%" cy="42%" r="70%">
@@ -181,7 +183,7 @@ function onClick(e: MouseEvent) {
           :data-key="s.key"
           :d="s.d"
           class="country"
-          :class="{ 'is-selected': s === selectedShape, 'no-data': !s.iso3 }"
+          :class="{ 'is-selected': s === selectedShape, 'no-data': !s.iso3, antarctica: s.iso3 === 'ATA' }"
           :style="s.iso3 && fills?.[s.iso3] ? { fill: fills[s.iso3] } : undefined"
         />
       </g>
@@ -244,6 +246,10 @@ svg {
     filter var(--dur-fast) var(--ease-out);
 }
 .country:hover { filter: brightness(1.35); }
+/* coroplético: sem dado/zero = quase branco; a cor cresce com o valor (pedido do usuário, docs/design.md) */
+.choropleth .country { fill: var(--land-empty); }
+.choropleth .country.antarctica { fill: var(--land); } /* nunca tem dado: branca, viraria uma faixa enorme */
+.choropleth .country:hover { filter: brightness(0.88); }
 .country.no-data { cursor: default; }
 .focused .country:not(.is-selected) { opacity: 0.45; }
 

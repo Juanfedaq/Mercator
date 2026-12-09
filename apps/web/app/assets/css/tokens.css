@@ -7,6 +7,7 @@
   --surface-3: #1c2230;
   --surface-glass: rgb(15 19 27 / 0.72);
   --land: #1f2737;
+  --land-empty: #eef1f5; /* país sem dado/zero nas camadas com coroplético */
   --land-hover: #2f3a50;
   --land-selected: #2b3448;
   --border: #252c3a;

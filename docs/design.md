@@ -39,15 +39,14 @@ valores de comércio são muito assimétricos. Mapa e legenda usam os mesmos lim
 
 - **Categórica** (máx. 3 séries em mapa/dispersão): `#338ced` azul · `#e76624` laranja · `#00a888` água.
   Resultado do validador: todas as checagens passam (pior CVD ΔE 12,8; pior visão normal ΔE 19,4).
-- **Sequenciais = rampas de intensidade.** Perto de zero = escuro e apagado (some no fundo); alto = claro **e** mais
-  saturado. O topo nunca é pastel: na versão anterior (`…#b6d5f8`, `…#fec790`) o maior país ficava num tom claro e
-  lavado que, no uso, lia como "menos" (feedback do usuário, 2026-12-09). Construção em OKLCH: L ≈ 0,37→0,80,
-  croma subindo, ΔE OKLab ≈ 8–10 entre passos vizinhos; o primeiro passo se distingue do "sem dado" (`--surface-3`).
-- **Sequencial, comércio**: azul que gira para ciano no topo.
-  `#334272 → #37599b → #3371c4 → #2b8ee2 → #11aef7 → #32d2fe`
-- **Sequencial, produção**: terracota → laranja vivo (matiz 32°→60°). O topo para antes do dourado para não
-  confundir com o acento de UI (ΔE 10,6 de `#f0c674`).
-  `#632e2a → #873b2f → #ab4b2e → #cf5d2f → #f07231 → #fe9854`
+- **Sequenciais = do claro ao forte** (pedido do usuário, 2026-12-09). Nas camadas com coroplético (comércio,
+  produção), país sem dado ou zero = quase branco (`--land-empty #eef1f5`); pouco = tom leve; muito = cor mais
+  forte e escura. A Antártida fica no tom escuro do mapa (nunca tem dado). Na camada de preços o mapa segue escuro.
+  Tentativas anteriores, recusadas: "escuro = pouco, claro = muito" (o maior ficava pastel e parecia "menos") e
+  "claro e saturado = muito" (ainda confundia). Construção em OKLCH: L ≈ 0,89→0,40, ΔE OKLab ≈ 9–11 entre passos e
+  ≈ 9 entre o 1º passo e o branco.
+- **Sequencial, comércio**: azul. `#c2dafe → #90bffa → #5f9eef → #3a7bdd → #295abc → #1f3c88`
+- **Sequencial, produção**: pêssego → ferrugem. `#f6d5b8 → #f1b285 → #ed8c55 → #db6436 → #b74528 → #882d22`
 - **Divergente** (ex.: saldo comercial): azul ↔ vermelho, com ponto médio cinza `#383838`.
 - **Status** (reservado, sempre com ícone e rótulo): good `#0aac23` · warning `#fbb315` · serious `#f18a59` · critical `#dc3c3d`.
 - **Acento de UI** (seleção, foco, controles ativos): `#f0c674` dourado. Nunca usado como cor de dado.

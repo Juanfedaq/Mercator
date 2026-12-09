@@ -2,14 +2,14 @@
 // contra --surface-1 (#0f131b). Tokens de UI ficam em assets/css/tokens.css. Ver docs/design.md.
 
 /**
- * Rampas de INTENSIDADE (docs/design.md): perto de zero = escuro e apagado (some no fundo), alto = claro E mais
- * saturado. O topo nunca é pastel: tons claros e lavados liam como "menos" (feedback de uso). OKLCH com
- * L 0,39→0,80 e croma subindo; o matiz gira no topo (azul→ciano; laranja→claro, sem chegar ao dourado do acento) para o último passo se destacar. ΔE OKLab ≈ 8,5 entre passos vizinhos.
+ * Rampas de INTENSIDADE (docs/design.md): país sem dado/zero = quase branco (--land-empty #eef1f5);
+ * pouco = tom leve; muito = cor mais forte e escura. OKLCH: L ≈ 0,89→0,40, croma alto no meio,
+ * ΔE OKLab ≈ 9–11 entre passos vizinhos e ≈ 9 entre o 1º passo e o branco do "sem dado".
  */
-export const SEQ_TRADE = ['#334272', '#37599b', '#3371c4', '#2b8ee2', '#11aef7', '#32d2fe'] as const
+export const SEQ_TRADE = ['#c2dafe', '#90bffa', '#5f9eef', '#3a7bdd', '#295abc', '#1f3c88'] as const
 
-/** Sequencial laranja (produção, cor da série 2): matiz 32°→60°, do terracota apagado ao laranja vivo. O topo para antes do dourado: ΔE 10,6 do acento de UI #f0c674. */
-export const SEQ_PROD = ['#632e2a', '#873b2f', '#ab4b2e', '#cf5d2f', '#f07231', '#fe9854'] as const
+/** Sequencial laranja (produção, cor da série 2): do pêssego claro ao ferrugem escuro (matiz 75°→36°). */
+export const SEQ_PROD = ['#f6d5b8', '#f1b285', '#ed8c55', '#db6436', '#b74528', '#882d22'] as const
 
 /** Arredonda para 2 algarismos significativos (limites de legenda legíveis). */
 function nice(v: number): number {

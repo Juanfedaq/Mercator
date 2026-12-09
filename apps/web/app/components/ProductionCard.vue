@@ -145,7 +145,7 @@ h1 { margin: 0; font-size: 18px; font-weight: 650; display: flex; align-items: b
 .swatch { display: flex; align-items: center; gap: 6px; }
 .swatch span { width: 14px; height: 10px; border-radius: 2px; flex: none; }
 .swatch small { font-size: 11px; color: var(--text-secondary); }
-.nodata { background: var(--land); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.nodata { background: var(--land-empty); box-shadow: inset 0 0 0 1px var(--border-strong); }
 
 .loading { display: grid; gap: 10px; }
 .sk {
