@@ -60,7 +60,19 @@
     "mineralsTitle": "Ores and metals (USGS)",
     "minerals1": "From the USGS Mineral Commodity Summaries: iron ore in tonnes of usable ore; copper in tonnes of copper content, mine output (for ore) and refinery output (for refined copper). Nickel and lithium: mine production in metal content. For lithium, US output is withheld (“W” in USGS) and is excluded from the world total and the map.",
     "minerals2": "Each edition covers only the two latest years; we combine the 2022–2026 editions (years from 2020), taking each year from the newest edition, and the last year is estimated. Revisions between editions can create breaks. Only the largest producers are named; the rest are summed as “other countries” and stay uncoloured on the map.",
-    "minerals3": "Public domain (CC0). Data release citation:"
+    "minerals3": "Public domain (CC0). Data release citation:",
+    "sourcesTitle": "Sources",
+    "coverageTitle": "Coverage by commodity",
+    "coverageNote": "Generated automatically from the commodity registry and the downloaded files. Years = first and last available.",
+    "retrieved": "retrieved {date} · {n} file | retrieved {date} · {n} files",
+    "priceSeries": "{n} monthly series | {n} monthly series",
+    "terms": {
+      "ccBy4": "CC BY 4.0 licence",
+      "cc0": "public domain (CC0)",
+      "publicDomain": "public domain",
+      "attribution": "free use with source citation",
+      "unverified": "licence to be verified"
+    }
   },
   "source": {
     "label": "Source",

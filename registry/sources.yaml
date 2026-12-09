@@ -12,6 +12,7 @@ sources:
     api: https://comtradeapi.un.org/
     license: 'Citar "Source: UN Comtrade"; visualização gratuita com agregados (ADR 0009)'
     auth_env: [COMTRADE_PRIMARY_KEY, COMTRADE_SECONDARY_KEY]
+    terms: attribution  # código de licença p/ o site (rótulo traduzido no i18n: terms.*)
     doc: docs/sources/comtrade.md
 
   - id: faostat
@@ -21,6 +22,7 @@ sources:
     kind: primary
     homepage: https://www.fao.org/faostat/
     license: CC BY 4.0 (FAO Statistical Database Terms of Use; citação no formato da FAO, ADR 0011)
+    terms: cc-by-4.0  # código de licença p/ o site (rótulo traduzido no i18n: terms.*)
     doc: docs/sources/faostat.md
 
   - id: usgs-mcs
@@ -30,6 +32,7 @@ sources:
     kind: primary
     homepage: https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries
     license: CC0 1.0 (data release do MCS no ScienceBase; ADR 0012)
+    terms: cc0-1.0  # código de licença p/ o site (rótulo traduzido no i18n: terms.*)
     doc: docs/sources/usgs-mcs.md
 
   - id: eia
@@ -39,6 +42,7 @@ sources:
     kind: primary
     homepage: https://www.eia.gov/international/data/world
     license: 'Domínio público (EIA Copyrights and Reuse); citar "Source: U.S. Energy Information Administration" (ADR 0012)'
+    terms: public-domain  # código de licença p/ o site (rótulo traduzido no i18n: terms.*)
     doc: docs/sources/eia.md
 
   - id: wb-pinksheet
@@ -48,6 +52,7 @@ sources:
     kind: primary
     homepage: https://www.worldbank.org/en/research/commodity-markets
     license: CC BY 4.0 (catálogo do Banco Mundial, dataset 0038238; ADR 0010)
+    terms: cc-by-4.0  # código de licença p/ o site (rótulo traduzido no i18n: terms.*)
     doc: docs/sources/wb-pinksheet.md
 
   - id: imf-pcps
@@ -57,4 +62,5 @@ sources:
     kind: primary
     homepage: https://www.imf.org/en/Research/commodity-prices
     license: TODO verify (IMF terms of use)
+    terms: unverified  # código de licença p/ o site (rótulo traduzido no i18n: terms.*)
     doc: docs/sources/imf-pcps.md

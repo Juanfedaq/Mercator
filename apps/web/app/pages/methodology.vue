@@ -57,6 +57,7 @@ const usgsCitation = computed(() => citation('usgs-mcs'))
       <li>{{ t('methodology.prices2') }}</li>
     </ul>
     <p class="note">{{ t('methodology.prices3') }}</p>
+    <MethodologyTables />
     <h2>{{ t('methodology.mapTitle') }}</h2>
     <p>
       {{ t('methodology.map') }}

@@ -187,8 +187,19 @@ def build() -> dict:
         "products": products,
         "production": production,
         "commodities": {c["id"]: c["name"] for c in reg_commodities()},
+        # séries de preço por commodity (a página de metodologia monta a tabela de cobertura daqui)
+        "priceSeries": {
+            c["id"]: c.get("prices", {}).get("wb-pinksheet", []) for c in reg_commodities() if c.get("prices")
+        },
         "sources": {
-            s.id: {"name": s.name, "publisher": s.publisher, "homepage": s.homepage}
+            s.id: {
+                "name": s.name,
+                "publisher": s.publisher,
+                "homepage": s.homepage,
+                "layer": s.layer,
+                "kind": s.kind,
+                "terms": s.terms,
+            }
             for s in sources.values()
             if s.id in {m.source_id for m in used.values()}
         },

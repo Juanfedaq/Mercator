@@ -11,6 +11,7 @@ from . import paths
 
 LAYERS = {"trade", "production", "prices"}
 KINDS = {"primary", "derived"}
+TERMS = {"cc-by-4.0", "cc0-1.0", "public-domain", "attribution", "unverified"}
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,7 @@ class Source:
     homepage: str
     license: str
     doc: str
+    terms: str = "unverified"
     auth_env: tuple[str, ...] = ()
 
 
@@ -39,6 +41,7 @@ def load_sources(path: Path = paths.REGISTRY / "sources.yaml") -> dict[str, Sour
             homepage=item["homepage"],
             license=item["license"],
             doc=item["doc"],
+            terms=item.get("terms", "unverified"),
             auth_env=tuple(item.get("auth_env", [])),
         )
         out[src.id] = src
@@ -53,6 +56,8 @@ def validate_sources(sources: dict[str, Source], root: Path = paths.ROOT) -> lis
             problems.append(f"{s.id}: layer inválida {s.layer!r}")
         if s.kind not in KINDS:
             problems.append(f"{s.id}: kind inválido {s.kind!r}")
+        if s.terms not in TERMS:
+            problems.append(f"{s.id}: terms inválido {s.terms!r}")
         if not (root / s.doc).is_file():
             problems.append(f"{s.id}: ficha ausente em {s.doc}")
     return problems

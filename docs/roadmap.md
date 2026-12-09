@@ -21,7 +21,7 @@ Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yam
 - [x] Produção EIA (petróleo, 2000→) e USGS MCS (minério de ferro, cobre de mina e refinado; 2 anos) — ADR 0012
 - [x] Preços (Pink Sheet, mensal 2010→): cartão com gráfico, variação em 12 meses, média do ano; seção no painel do país
 - [x] Painel do país: produção, área colhida, produtividade, flag da FAO e série anual
-- [ ] Página `/metodologia` gerada do registry e dos manifestos (a citação da FAO já vem do índice)
+- [x] Página `/metodologia`: fontes (licença, última coleta, nº de arquivos) e cobertura por commodity geradas do índice; textos explicativos seguem no i18n — 2026-12-09
 
 ## Fase 1b: Amplitude de commodities ✅
 - [x] 18 commodities em 3 grupos (agricultura, energia, metais), 22 produtos de comércio (HS6 onde o HS4 mistura coisas: gás natural GNL e gasoso; lítio carbonato e óxido/hidróxido)

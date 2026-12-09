@@ -24,7 +24,14 @@ export interface ProductionEntry {
   latest: number
 }
 export interface Dataset { source: string; title: string; retrieved_at: string; public_url: string; citation?: string }
-export interface SourceInfo { name: string; publisher: string; homepage: string }
+export interface SourceInfo {
+  name: string
+  publisher: string
+  homepage: string
+  layer?: 'trade' | 'production' | 'prices'
+  kind?: 'primary' | 'derived'
+  terms?: string // cc-by-4.0 | cc0-1.0 | public-domain | attribution | unverified (registry/sources.yaml)
+}
 export interface TradeIndex {
   generated_at: string
   defaultYear: number
@@ -33,6 +40,8 @@ export interface TradeIndex {
   production: ProductionEntry[]
   commodities: Record<string, Localized>
   sources: Record<string, SourceInfo>
+  /** séries do Pink Sheet por commodity_id */
+  priceSeries?: Record<string, string[]>
   datasets: Record<string, Dataset>
 }
 export interface CountryTrade {

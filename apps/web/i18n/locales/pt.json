@@ -60,7 +60,19 @@
     "mineralsTitle": "Minérios e metais (USGS)",
     "minerals1": "Do Mineral Commodity Summaries do USGS: minério de ferro em toneladas de minério utilizável; cobre em toneladas de conteúdo de cobre, de mina (para o minério) e de refinaria (para o cobre refinado). Níquel e lítio: produção de mina em conteúdo do metal. No lítio, a produção dos EUA é sigilosa (“W” no USGS) e fica fora do total mundial e do mapa.",
     "minerals2": "Cada edição traz só os dois anos mais recentes; juntamos as edições de 2022 a 2026 (anos de 2020 em diante), usando para cada ano a edição mais recente, e o último ano é estimado. Revisões entre edições podem criar quebras. Só os maiores produtores aparecem por nome; os demais vêm somados em “outros países” e ficam sem cor no mapa.",
-    "minerals3": "Domínio público (CC0). Citação do data release:"
+    "minerals3": "Domínio público (CC0). Citação do data release:",
+    "sourcesTitle": "Fontes",
+    "coverageTitle": "Cobertura por commodity",
+    "coverageNote": "Gerada automaticamente do registro de commodities e dos arquivos baixados. Anos = primeiro e último disponíveis.",
+    "retrieved": "coletado em {date} · {n} arquivo | coletado em {date} · {n} arquivos",
+    "priceSeries": "{n} série mensal | {n} séries mensais",
+    "terms": {
+      "ccBy4": "licença CC BY 4.0",
+      "cc0": "domínio público (CC0)",
+      "publicDomain": "domínio público",
+      "attribution": "uso livre com citação da fonte",
+      "unverified": "licença a verificar"
+    }
   },
   "source": {
     "label": "Fonte",
