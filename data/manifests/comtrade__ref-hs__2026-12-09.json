@@ -1,0 +1,17 @@
+{
+  "dataset_id": "comtrade:ref-hs:2026-12-09",
+  "source_id": "comtrade",
+  "title": "UN Comtrade reference: HS.json",
+  "public_url": "https://comtradeapi.un.org/files/v1/app/reference/HS.json",
+  "retrieved_at": "2026-12-09T14:48:39+00:00",
+  "query": {
+    "endpoint": "https://comtradeapi.un.org/files/v1/app/reference/HS.json"
+  },
+  "files": [
+    {
+      "path": "data/raw/comtrade/ref-hs__2026-12-09.json",
+      "sha256": "be126fb18bf0b3f34e84872414606847c09b6935b11185946ccb3cc1e6d2b98b",
+      "bytes": 1952940
+    }
+  ]
+}

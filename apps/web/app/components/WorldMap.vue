@@ -8,7 +8,14 @@ import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import type { FeatureCollection } from 'geojson'
 
-const props = defineProps<{ selected?: string; panelOpen?: boolean }>()
+const props = defineProps<{
+  selected?: string
+  panelOpen?: boolean
+  /** cartão de insight visível à esquerda (desktop) / no topo (mobile) */
+  sideCard?: boolean
+  /** cor de preenchimento por ISO3; país ausente = sem dado */
+  fills?: Record<string, string>
+}>()
 const emit = defineEmits<{ select: [iso3: string] }>()
 
 type VB = [number, number, number, number]
@@ -46,21 +53,33 @@ const size = reactive({ w: 1, h: 1 })
 const viewBox = ref<VB>([0, 0, W, H])
 
 /**
- * Frações da tela cobertas pela interface: barra no topo, painel à direita (desktop)
- * ou folha inferior (mobile). Os valores espelham AppPanel.vue / TopBar.vue.
+ * Frações da tela cobertas pela interface. Os valores em px espelham TopBar.vue, AppPanel.vue,
+ * InsightCard.vue e DataDock.vue — se mudar o tamanho de algum deles, atualize aqui.
  */
 function insets() {
   const mobile = size.w < 720
-  const top = (16 + 56 + 8) / size.h
-  const right = props.panelOpen && !mobile ? (Math.min(440, size.w * 0.92) + 32) / size.w : 0
-  const bottom = props.panelOpen && mobile ? 0.5 : 0
-  return { top, right, bottom }
+  const bar = 16 + 56 + 8
+  if (mobile) {
+    const card = props.sideCard && !props.panelOpen ? 150 : 0
+    return {
+      top: (bar + card) / size.h,
+      bottom: props.panelOpen ? 0.5 : 160 / size.h,
+      left: 0,
+      right: 0,
+    }
+  }
+  return {
+    top: bar / size.h,
+    bottom: 84 / size.h,
+    left: props.sideCard && !props.panelOpen ? (16 + 320 + 8) / size.w : 0,
+    right: props.panelOpen ? (Math.min(440, size.w * 0.92) + 32) / size.w : 0,
+  }
 }
 
-/** Enquadra a caixa [x0,y0,x1,y1] na área livre da tela (fora da barra e do painel). */
+/** Enquadra a caixa [x0,y0,x1,y1] na área livre da tela (fora da barra, cartão, painel e dock). */
 function frame(b: Bounds, pad: number, minSpan = 0): VB {
-  const { top, right, bottom } = insets()
-  const fw = 1 - right
+  const { top, right, bottom, left } = insets()
+  const fw = 1 - left - right
   const fh = 1 - top - bottom
   const avail = (size.w * fw) / (size.h * fh)
   let w = Math.max((b[1][0] - b[0][0]) * pad, minSpan)
@@ -69,8 +88,9 @@ function frame(b: Bounds, pad: number, minSpan = 0): VB {
   else w = h * avail
   const cx = (b[0][0] + b[1][0]) / 2
   const cy = (b[0][1] + b[1][1]) / 2
+  const totalW = w / fw
   const totalH = h / fh
-  return [cx - w / 2, cy - h / 2 - top * totalH, w / fw, totalH]
+  return [cx - w / 2 - left * totalW, cy - h / 2 - top * totalH, totalW, totalH]
 }
 
 function target(): VB {
@@ -118,7 +138,7 @@ onBeforeUnmount(() => {
   cancelAnimationFrame(raf)
 })
 
-watch([() => props.selected, () => props.panelOpen, shapes], () => animateTo(target()))
+watch([() => props.selected, () => props.panelOpen, () => props.sideCard, shapes], () => animateTo(target()))
 
 // ---------- hover / tooltip ----------
 const hovered = ref<Shape>()
@@ -162,6 +182,7 @@ function onClick(e: MouseEvent) {
           :d="s.d"
           class="country"
           :class="{ 'is-selected': s === selectedShape, 'no-data': !s.iso3 }"
+          :style="s.iso3 && fills?.[s.iso3] ? { fill: fills[s.iso3] } : undefined"
         />
       </g>
 
@@ -169,7 +190,11 @@ function onClick(e: MouseEvent) {
       <path v-if="selectedShape" class="outline outline-selected" :d="selectedShape.d" />
     </svg>
 
-    <MapTooltip :shape="hovered" :x="pointer.x" :y="pointer.y" />
+    <MapTooltip :shape="hovered" :x="pointer.x" :y="pointer.y">
+      <template #default="{ iso3 }">
+        <slot name="tooltip" :iso3="iso3" />
+      </template>
+    </MapTooltip>
   </div>
 </template>
 
@@ -214,12 +239,13 @@ svg {
   stroke-width: 0.6;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
-  transition: fill var(--dur-fast) var(--ease-out), opacity var(--dur-slow) var(--ease-out);
+  /* recolorir ao trocar produto/ano/fluxo: transição lenta = o olho acompanha a mudança */
+  transition: fill var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out),
+    filter var(--dur-fast) var(--ease-out);
 }
-.country:hover { fill: var(--land-hover); }
+.country:hover { filter: brightness(1.35); }
 .country.no-data { cursor: default; }
-.focused .country:not(.is-selected) { opacity: 0.55; }
-.country.is-selected { fill: var(--land-selected); }
+.focused .country:not(.is-selected) { opacity: 0.45; }
 
 .outline {
   fill: none;

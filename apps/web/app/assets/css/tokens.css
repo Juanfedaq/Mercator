@@ -25,7 +25,6 @@
   --series-1: #338ced;
   --series-2: #e76624;
   --series-3: #00a888;
-  --seq-trade: #0e3d7e, #1757ac, #2370cd, #338ced, #6aabf1, #b6d5f8;
   --diverging-mid: #383838;
   --status-good: #0aac23;
   --status-warning: #fbb315;
@@ -53,6 +52,7 @@
   /* layout */
   --panel-width: min(440px, 92vw);
   --bar-height: 56px;
+  --dock-clearance: 84px; /* espaço reservado ao DataDock no desktop (espelhado em WorldMap.insets) */
 }
 
 @media (prefers-reduced-motion: reduce) {

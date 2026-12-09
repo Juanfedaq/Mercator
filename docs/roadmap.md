@@ -6,22 +6,25 @@
 - [x] App de tela única: mapa persistente, painéis, câmera animada, tema escuro (ADR 0008)
 - [x] Scaffold do pipeline (`pipeline`) com uv + DuckDB, manifestos e a interface de conector
 - [x] JSON Schema do manifesto (`schema/manifest.schema.json`)
-- [ ] JSON Schema das fatias publicadas (junto com o primeiro conector)
+- [ ] JSON Schema das fatias publicadas (formato atual: `pipeline/.../comtrade/publish.py`)
 - [x] Script de deploy (`scripts/deploy.sh`)
 - [x] Configurar o host SSH da Hostinger e colocar a primeira página no ar (2026-12-09)
 - [ ] CI (GitHub Actions): typecheck, testes, `mercator check`
 
 ## Fase 1: MVP: "5 commodities, 3 camadas"
 Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yaml`):
-- [ ] Comércio (Comtrade, anual, HS4): choropleth de exportadores e importadores
+- [x] Comércio (Comtrade, anual, HS4, 2020–2024): coroplético de exportadores e importadores
+- [x] Dock (produto, fluxo, linha do tempo com ▶) + cartão mundial (total, top 5, legenda)
+- [x] Painel do país: valor, ranking, participação, peso, 5 maiores parceiros
+- [x] Link "verificar" por número (preview público do Comtrade) e marca de ano parcial
 - [ ] Produção (FAOSTAT / USGS / EIA): choropleth de produtores
 - [ ] Preços (Pink Sheet): série histórica no painel
-- [ ] Painel do país: produz · exporta · para quem
-- [ ] Link de fonte + data de coleta em todo número
+- [ ] Painel do país: produção (depende da camada de produção)
 - [ ] Página `/metodologia` gerada do registry e dos manifestos
 
 ## Dívidas conhecidas
 - Países não são focáveis pelo teclado no mapa. Resolver com a busca de país/produto (Fase 1).
+- Escrever a comtrade@un.org descrevendo o uso (ADR 0009: página da licença estava fora do ar).
 - Nomes de países vêm de `i18n-iso-countries`. Migrar para um `registry/countries.yaml` gerado de fonte oficial (M49 da UNSD).
 
 ## Fase 2: Amplitude

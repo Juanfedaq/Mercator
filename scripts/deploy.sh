@@ -12,6 +12,10 @@ set -a; source .env; set +a
 REMOTE="${DEPLOY_REMOTE_PATH#"$HOME"/}"
 REMOTE="${REMOTE#\~/}"
 
+echo "→ dados (pipeline)"
+(cd pipeline && uv run mercator check && uv run mercator build)
+[[ -f apps/web/public/data/index.json ]] || { echo "✗ apps/web/public/data/index.json não foi gerado"; exit 1; }
+
 echo "→ build estático"
 pnpm --filter web generate
 

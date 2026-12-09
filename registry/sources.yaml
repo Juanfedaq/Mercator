@@ -10,7 +10,7 @@ sources:
     kind: primary
     homepage: https://comtradeplus.un.org/
     api: https://comtradeapi.un.org/
-    license: TODO verify (UN Comtrade terms of use)
+    license: 'Citar "Source: UN Comtrade"; visualização gratuita com agregados (ADR 0009)'
     auth_env: [COMTRADE_PRIMARY_KEY, COMTRADE_SECONDARY_KEY]
     doc: docs/sources/comtrade.md
 

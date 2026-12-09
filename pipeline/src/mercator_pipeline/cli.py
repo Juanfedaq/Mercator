@@ -24,10 +24,55 @@ def cmd_check(_: argparse.Namespace) -> int:
     return 1 if problems else 0
 
 
+def _years(spec: str) -> list[int]:
+    if "-" in spec:
+        a, b = spec.split("-")
+        return list(range(int(a), int(b) + 1))
+    return [int(y) for y in spec.split(",")]
+
+
+def cmd_fetch(args: argparse.Namespace) -> int:
+    import httpx
+
+    from .build import trade_products
+    from .sources.comtrade import fetch_reference, fetch_trade
+
+    if args.source != "comtrade":
+        print(f"fonte sem conector: {args.source}")
+        return 1
+    with httpx.Client() as client:
+        for m in fetch_reference(client, refresh=args.refresh):
+            print(f"  ✓ {m.dataset_id}")
+        for p in trade_products():
+            for year in _years(args.years):
+                for flow in ("X", "M"):
+                    m = fetch_trade(client, p["hs"], flow, year, refresh=args.refresh)
+                    print(f"  ✓ {m.dataset_id}  ({m.query.get('records')} registros)")
+    return 0
+
+
+def cmd_build(_: argparse.Namespace) -> int:
+    from .build import build
+
+    index = build()
+    for p in index["products"]:
+        print(
+            f"  ✓ HS {p['hs']}  anos {p['years'][0]}–{p['years'][-1]}  padrão {p['defaultYear']}  {p['coverage']}"
+        )
+    print(f"→ {paths.WEB_DATA}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="mercator")
     sub = parser.add_subparsers(required=True)
     sub.add_parser("check", help="valida registry e manifestos").set_defaults(func=cmd_check)
+    f = sub.add_parser("fetch", help="baixa brutos de uma fonte (pula o que já existe)")
+    f.add_argument("source")
+    f.add_argument("--years", default="2020-2024", help="ex.: 2020-2024 ou 2022,2023")
+    f.add_argument("--refresh", action="store_true", help="baixa de novo mesmo se já existir")
+    f.set_defaults(func=cmd_fetch)
+    sub.add_parser("build", help="normaliza e publica os JSON do site").set_defaults(func=cmd_build)
     args = parser.parse_args(argv)
     return args.func(args)
 

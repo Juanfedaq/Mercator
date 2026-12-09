@@ -32,6 +32,11 @@ Decisão de base: [ADR 0008](decisions/0008-app-shell-motion-dark-design.md).
 Fontes: **Inter** (UI, com `font-variant-numeric: tabular-nums` em números) e **JetBrains Mono** (códigos HS, ISO).
 
 ## Cores de dados (validadas: skill dataviz, superfície `#0f131b`)
+
+As rampas usadas pelo mapa vivem em `apps/web/app/utils/palette.ts` (o JS precisa dos valores).
+Classificação do coroplético: **quantis** (6 classes, limites arredondados a 2 algarismos), porque
+valores de comércio são muito assimétricos. Mapa e legenda usam os mesmos limites.
+
 - **Categórica** (máx. 3 séries em mapa/dispersão): `#338ced` azul · `#e76624` laranja · `#00a888` água.
   Resultado do validador: todas as checagens passam (pior CVD ΔE 12,8; pior visão normal ΔE 19,4).
 - **Sequencial, comércio**: rampa azul. No escuro a âncora inverte: perto de zero = escuro (some no fundo), alto = claro.
@@ -60,8 +65,9 @@ Com `prefers-reduced-motion: reduce`, as durações caem para ~1ms (fade apenas)
 │                 MAPA (Equal Earth)             │ painel │ │  painel desliza
 │                 sempre montado                 │ país / │ │  da direita
 │                                                │ produto│ │
-│  legenda ▭▭▭▭                                  └────────┘ │
-│ ◀ 2019 ──●── 2024 ▶                     Fonte: X ↗        │  linha do tempo
+│ ┌cartão────┐                                   └────────┘ │
+│ │total, top5, legenda, fonte│                             │
+│      [produtos…] [Exp|Imp] ▶ [2020 … 2023 2024*]          │  dock inferior
 └───────────────────────────────────────────────────────────┘
 ```
 

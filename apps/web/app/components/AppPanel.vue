@@ -44,7 +44,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   z-index: 10;
   top: calc(16px + var(--bar-height) + 16px);
   right: 16px;
-  bottom: 16px;
+  bottom: var(--dock-clearance);
   width: var(--panel-width);
   display: flex;
   flex-direction: column;

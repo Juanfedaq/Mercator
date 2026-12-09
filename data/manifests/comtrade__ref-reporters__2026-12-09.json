@@ -1,0 +1,17 @@
+{
+  "dataset_id": "comtrade:ref-reporters:2026-12-09",
+  "source_id": "comtrade",
+  "title": "UN Comtrade reference: Reporters.json",
+  "public_url": "https://comtradeapi.un.org/files/v1/app/reference/Reporters.json",
+  "retrieved_at": "2026-12-09T14:48:37+00:00",
+  "query": {
+    "endpoint": "https://comtradeapi.un.org/files/v1/app/reference/Reporters.json"
+  },
+  "files": [
+    {
+      "path": "data/raw/comtrade/ref-reporters__2026-12-09.json",
+      "sha256": "e4e1114a11f59580428ece93ab22f4a1c2522ff239860bc54d52c94ec4bcd34d",
+      "bytes": 81182
+    }
+  ]
+}

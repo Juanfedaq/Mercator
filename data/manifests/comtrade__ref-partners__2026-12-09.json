@@ -1,0 +1,17 @@
+{
+  "dataset_id": "comtrade:ref-partners:2026-12-09",
+  "source_id": "comtrade",
+  "title": "UN Comtrade reference: partnerAreas.json",
+  "public_url": "https://comtradeapi.un.org/files/v1/app/reference/partnerAreas.json",
+  "retrieved_at": "2026-12-09T14:48:37+00:00",
+  "query": {
+    "endpoint": "https://comtradeapi.un.org/files/v1/app/reference/partnerAreas.json"
+  },
+  "files": [
+    {
+      "path": "data/raw/comtrade/ref-partners__2026-12-09.json",
+      "sha256": "624c1b17fffb8bc74608c4caee4e80f5635bafb479bacf2b17bd7ad94d347a22",
+      "bytes": 96277
+    }
+  ]
+}

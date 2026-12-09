@@ -21,8 +21,11 @@ const flip = computed(() => import.meta.client && props.x > window.innerWidth - 
       :style="{ transform: `translate3d(${x}px, ${y}px, 0)` }"
       aria-hidden="true"
     >
-      <span class="name">{{ name }}</span>
-      <span v-if="shape.iso3" class="mono code">{{ shape.iso3 }}</span>
+      <div class="head">
+        <span class="name">{{ name }}</span>
+        <span v-if="shape.iso3" class="mono code">{{ shape.iso3 }}</span>
+      </div>
+      <slot :iso3="shape.iso3" />
     </div>
   </Transition>
 </template>
@@ -34,16 +37,15 @@ const flip = computed(() => import.meta.client && props.x > window.innerWidth - 
   top: 0;
   z-index: 50;
   pointer-events: none;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
   padding: 8px 12px;
+  min-width: 160px;
   border-radius: var(--radius-m);
   margin: 16px 0 0 16px;
   white-space: nowrap;
   transition: opacity var(--dur-fast) var(--ease-out), translate var(--dur-base) var(--ease-out);
 }
 .tooltip.flip { translate: calc(-100% - 32px) 0; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .name { font-weight: 600; }
 .code { color: var(--text-muted); }
 </style>

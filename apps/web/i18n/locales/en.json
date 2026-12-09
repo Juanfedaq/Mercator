@@ -21,8 +21,14 @@
     "trade": "Trade",
     "production": "Production",
     "prices": "Prices",
-    "comingSoon": "Data for this layer arrives in Phase 1.",
-    "unknown": "Territory"
+    "comingSoon": "This layer is being connected. Coming soon.",
+    "unknown": "Territory",
+    "rankShare": "#{rank} in the world · {share} of total",
+    "partners": {
+      "x": "Top destinations",
+      "m": "Top origins"
+    },
+    "noReport": "No reported data for {product} in {year}."
   },
   "methodology": {
     "title": "Methodology",
@@ -32,10 +38,41 @@
     "p2": "Nothing is silently corrected: discrepancies between countries are explained, not hidden.",
     "p3": "Everything is reproducible: each extraction has a manifest with query, date and hash.",
     "mapTitle": "Map",
-    "map": "Equal Earth projection, which preserves area. Borders: Natural Earth (public domain), via world-atlas. Borders shown do not imply a position on disputed territories."
+    "map": "Equal Earth projection, which preserves area. Borders: Natural Earth (public domain), via world-atlas. Borders shown do not imply a position on disputed territories.",
+    "tradeTitle": "Trade (UN Comtrade)",
+    "trade1": "Values declared by each country to the UN, in current US dollars. Exports are FOB and imports generally CIF (including freight and insurance), so world export and import totals do not match.",
+    "trade2": "We show what each country reported. We do not estimate non-reporting countries (mirror data). A country without color did not report that product in that year.",
+    "trade3": "Some areas follow Comtrade conventions: “USA” includes Puerto Rico and the US Virgin Islands; “France” includes Monaco; Taiwan appears as “Other Asia, nes”.",
+    "trade4": "The “verify” link opens the public Comtrade API query that returns exactly that number.",
+    "license": "Source: UN Comtrade. We publish only aggregates and derived indicators (totals, rankings, shares), in line with the UN’s data use policy."
   },
   "source": {
     "label": "Source",
-    "retrieved": "retrieved {date}"
+    "retrieved": "retrieved {date}",
+    "verify": "verify"
+  },
+  "flow": {
+    "x": "Exports",
+    "m": "Imports"
+  },
+  "dock": {
+    "label": "Map controls",
+    "product": "Product",
+    "flow": "Flow",
+    "year": "Year",
+    "play": "Play years",
+    "pause": "Pause",
+    "soon": "This layer is being connected. Coming soon to the map.",
+    "partial": "Partial year: not all countries have reported yet"
+  },
+  "insight": {
+    "label": "World view",
+    "sumOf": "Sum of what {n} countries reported",
+    "legend": "Map legend",
+    "noData": "No reported data",
+    "partial": "Partial year: not all countries have reported yet. Totals and rankings may change."
+  },
+  "tip": {
+    "share": "{share} of world"
   }
 }

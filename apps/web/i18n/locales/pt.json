@@ -21,8 +21,14 @@
     "trade": "Comércio",
     "production": "Produção",
     "prices": "Preços",
-    "comingSoon": "Os dados desta camada chegam na Fase 1.",
-    "unknown": "Território"
+    "comingSoon": "Esta camada está sendo conectada. Em breve aqui.",
+    "unknown": "Território",
+    "rankShare": "{rank}º no mundo · {share} do total",
+    "partners": {
+      "x": "Principais destinos",
+      "m": "Principais origens"
+    },
+    "noReport": "Sem dado reportado para {product} em {year}."
   },
   "methodology": {
     "title": "Metodologia",
@@ -32,10 +38,41 @@
     "p2": "Nada é corrigido em silêncio: divergências entre países são explicadas, não escondidas.",
     "p3": "Tudo é reproduzível: cada extração tem um manifesto com consulta, data e hash.",
     "mapTitle": "Mapa",
-    "map": "Projeção Equal Earth, que preserva as áreas. Fronteiras: Natural Earth (domínio público), via world-atlas. As fronteiras exibidas não implicam posição sobre territórios disputados."
+    "map": "Projeção Equal Earth, que preserva as áreas. Fronteiras: Natural Earth (domínio público), via world-atlas. As fronteiras exibidas não implicam posição sobre territórios disputados.",
+    "tradeTitle": "Comércio (UN Comtrade)",
+    "trade1": "Valores declarados por cada país à ONU, em dólares correntes. Exportações em FOB e importações em geral em CIF (inclui frete e seguro), por isso os totais mundiais de exportação e importação não coincidem.",
+    "trade2": "Mostramos o que cada país reportou. Não estimamos países que não reportaram (dados espelho). Um país sem cor não reportou aquele produto naquele ano.",
+    "trade3": "Algumas áreas seguem a convenção do Comtrade: “EUA” inclui Porto Rico e Ilhas Virgens; “França” inclui Mônaco; Taiwan aparece como “Other Asia, nes”.",
+    "trade4": "O link “verificar” abre a consulta pública da API do Comtrade que retorna exatamente aquele número.",
+    "license": "Fonte: UN Comtrade. Publicamos apenas agregados e indicadores derivados (totais, rankings, participações), conforme a política de uso da ONU."
   },
   "source": {
     "label": "Fonte",
-    "retrieved": "coletado em {date}"
+    "retrieved": "coletado em {date}",
+    "verify": "verificar"
+  },
+  "flow": {
+    "x": "Exportações",
+    "m": "Importações"
+  },
+  "dock": {
+    "label": "Controles do mapa",
+    "product": "Produto",
+    "flow": "Fluxo",
+    "year": "Ano",
+    "play": "Animar anos",
+    "pause": "Pausar",
+    "soon": "Esta camada está sendo conectada. Em breve no mapa.",
+    "partial": "Ano parcial: nem todos os países já reportaram"
+  },
+  "insight": {
+    "label": "Visão mundial",
+    "sumOf": "Soma do que {n} países reportaram",
+    "legend": "Legenda do mapa",
+    "noData": "Sem dado reportado",
+    "partial": "Ano parcial: nem todos os países já reportaram. Totais e rankings podem mudar."
+  },
+  "tip": {
+    "share": "{share} do mundo"
   }
 }

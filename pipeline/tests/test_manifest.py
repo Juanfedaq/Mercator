@@ -35,3 +35,10 @@ def test_store_raw_roundtrip(tmp_path):
     assert again == m
     assert "token" not in again.public_url and "apiKey" not in again.query
     assert again.files[0].bytes == 5
+
+
+def test_default_year_skips_partial():
+    from mercator_pipeline.sources.comtrade.publish import default_year
+
+    assert default_year({2022: 150, 2023: 148, 2024: 100}) == 2023
+    assert default_year({2023: 100, 2024: 95}) == 2024
