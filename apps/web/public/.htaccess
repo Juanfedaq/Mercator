@@ -21,4 +21,10 @@ Options -Indexes
   <FilesMatch "\.(html|json)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  # Fronteiras: mudam quase nunca (só com nova simplificação). 1 dia de cache, revalidação em segundo plano.
+  # Vem depois do no-cache acima e o substitui só para geo/. Os dados (data/*.json) seguem no-cache: índice e
+  # fatias precisam mudar juntos no deploy, senão o link de fonte de uma fatia antiga apontaria para o vazio.
+  <If "%{REQUEST_URI} =~ m#^/mercator/geo/#">
+    Header set Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+  </If>
 </IfModule>
