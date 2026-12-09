@@ -7,6 +7,7 @@ export type Localized = { pt: string; en: string }
 export interface Product {
   hs: string
   commodity: string
+  group?: string // agriculture | energy | metals (registry)
   name: Localized
   official: string | null
   years: number[]

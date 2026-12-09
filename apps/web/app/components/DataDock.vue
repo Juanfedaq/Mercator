@@ -6,6 +6,7 @@ const trade = useTrade()
 const { index, product, flow, set } = trade
 const prod = useProduction()
 const lang = computed(() => (locale.value === 'en' ? 'en' : 'pt'))
+const { show: showPalette } = usePalette()
 
 // a linha do tempo segue a camada: comércio (poucos anos) ou produção (2000–hoje)
 const isProd = computed(() => layer.value === 'production')
@@ -48,19 +49,13 @@ onBeforeUnmount(stop)
 <template>
   <div class="dock glass" role="group" :aria-label="t('dock.label')">
     <template v-if="index">
-      <div class="products" role="radiogroup" :aria-label="t('dock.product')">
-        <button
-          v-for="p in index.products"
-          :key="p.hs"
-          role="radio"
-          :aria-checked="p.hs === product?.hs"
-          :class="{ active: p.hs === product?.hs }"
-          :title="p.official ?? ''"
-          @click="set({ hs: p.hs })"
-        >
-          {{ p.name[lang] }}
-        </button>
-      </div>
+      <button class="picker" type="button" aria-haspopup="dialog" :title="t('dock.choose')" @click="showPalette">
+        <span class="picker-text">
+          <small>{{ t(`groups.${product?.group ?? 'other'}`) }}</small>
+          <strong>{{ product?.name[lang] }}</strong>
+        </span>
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
 
       <div v-if="layer === 'trade'" class="divider" />
 
@@ -144,22 +139,24 @@ onBeforeUnmount(stop)
 
 .divider { width: 1px; align-self: stretch; background: var(--border); }
 
-.products { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.products button {
-  flex: none;
+.picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+  padding: 5px 10px 5px 12px;
   border: 0;
-  padding: 7px 12px;
-  border-radius: var(--radius-s);
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 500;
+  border-radius: var(--radius-m);
+  background: var(--accent-soft);
+  color: var(--accent);
   cursor: pointer;
-  transition: background var(--dur-fast), color var(--dur-fast), transform var(--dur-fast) var(--ease-out);
+  transition: background var(--dur-fast), transform var(--dur-fast) var(--ease-out);
 }
-.products button:hover { background: var(--surface-3); color: var(--text-primary); }
-.products button:active { transform: scale(0.96); }
-.products button.active { background: var(--accent-soft); color: var(--accent); }
+.picker:hover { background: rgb(240 198 116 / 0.22); }
+.picker:active { transform: scale(0.97); }
+.picker-text { display: flex; flex-direction: column; align-items: flex-start; flex: 1; line-height: 1.15; }
+.picker small { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.picker strong { font-size: 13px; font-weight: 600; white-space: nowrap; }
 
 /* controle segmentado genérico com indicador deslizante */
 .seg {
@@ -279,7 +276,7 @@ onBeforeUnmount(stop)
 @media (max-width: 719px) {
   .dock { flex-wrap: wrap; justify-content: center; left: 8px; right: 8px; bottom: 8px; width: auto; max-width: none; }
   .divider { display: none; }
-  .products { width: 100%; }
+  .picker { width: 100%; }
   .scrub-track { width: min(240px, 60vw); }
 }
 </style>

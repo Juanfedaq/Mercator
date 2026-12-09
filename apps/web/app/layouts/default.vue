@@ -101,6 +101,7 @@ function onSelect(iso3: string) {
     <TopBar />
     <slot />
     <DataDock v-show="!panelOpen || !isMobile" />
+    <SearchPalette />
   </div>
 </template>
 

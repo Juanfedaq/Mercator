@@ -9,7 +9,7 @@ export interface CountryProduction {
   y?: (number | null)[] // produtividade, kg/ha (FAOSTAT)
   ac?: number // código de área da FAO (link "verificar")
 }
-export type ProductionUnit = 't' | 'bbl/d'
+export type ProductionUnit = 't' | 'bbl/d' | 'm3'
 export interface ProductionData {
   id: string
   commodity: string
@@ -60,10 +60,11 @@ export function useProduction() {
       .sort((a, b) => b.value - a.value)
   })
 
-  /** Valor com a unidade da série: "3,4 mi t" · "13,7 mi barris/dia". */
+  /** Valor com a unidade da série: "3,4 mi t" · "13,7 mi barris/dia" · "4,1 tri m³". */
   function format(v: number) {
     const unit = current.value?.unit ?? 't'
-    return unit === 't' ? formatT(v, locale.value) : formatQty(v, t('production.units.bbld'), locale.value)
+    if (unit === 't') return formatT(v, locale.value)
+    return formatQty(v, t(unit === 'm3' ? 'production.units.m3' : 'production.units.bbld'), locale.value)
   }
 
   function load(id: string) {

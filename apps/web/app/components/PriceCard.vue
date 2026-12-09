@@ -1,10 +1,15 @@
 <script setup lang="ts">
 // Camada Preços: preço internacional de referência do produto selecionado (Pink Sheet).
 const { t, locale } = useI18n()
-const { product, year } = useTrade()
+const { index, product, year } = useTrade()
 const { prices, series, load, yearAverage, latest } = usePrices()
 onMounted(load)
 const lang = computed(() => (locale.value === 'en' ? 'en' : 'pt'))
+// o preço é da commodity (ex.: gás natural), não do produto de comércio (GNL)
+const title = computed(() => {
+  const c = product.value?.commodity
+  return (c && index.value?.commodities?.[c]?.[lang.value]) ?? product.value?.name[lang.value]
+})
 
 const main = computed(() => series.value[0])
 const unitLabel = computed(() => (main.value ? t(`unit.${main.value.unit}`) : ''))
@@ -17,7 +22,7 @@ const avg = computed(() => (main.value && year.value ? yearAverage(main.value, y
   <section class="card glass" :aria-label="t('prices.label')">
     <template v-if="prices && product && main && last">
       <p class="eyebrow">{{ t('prices.eyebrow') }}</p>
-      <h1>{{ product.name[lang] }}</h1>
+      <h1>{{ title }}</h1>
 
       <p class="big num">
         {{ formatPrice(lastValue, locale) }} <small>{{ unitLabel }}</small>

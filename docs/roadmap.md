@@ -23,11 +23,15 @@ Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yam
 - [x] Painel do país: produção, área colhida, produtividade, flag da FAO e série anual
 - [ ] Página `/metodologia` gerada do registry e dos manifestos (a citação da FAO já vem do índice)
 
+## Fase 1b: Amplitude de commodities ✅
+- [x] 16 commodities em 3 grupos (agricultura, energia, metais), 17 produtos de comércio (gás natural em HS6: GNL e gasoso)
+- [x] Paleta de busca: produtos agrupados + busca de países, com teclado (`/`, Ctrl+K)
+
 ## Dívidas conhecidas
 - Automatizar as atualizações (Pink Sheet e EIA mensais; Comtrade, FAOSTAT e USGS anuais): agendamento ou CI.
 - Minérios com só 2 anos (limite do MCS). Ideia: histórico via USGS Minerals Yearbook.
 - Na camada Preços o mapa fica neutro. Ideia: destacar os mercados de referência (LME, Nova York…).
-- Países não são focáveis pelo teclado no mapa. Resolver com a busca de país/produto (Fase 1).
+- Países não são focáveis pelo teclado no mapa; a busca (`/`) é o caminho acessível até eles.
 - Escrever a comtrade@un.org descrevendo o uso (ADR 0009: página da licença estava fora do ar).
 - Nomes de países: CLDR (`Intl.DisplayNames`, pt-BR/en) com exceções em `countryNames` no i18n. O `i18n-iso-countries`
   ficou só para códigos (ele trocava os dois Congos em PT). A UNSD não publica nomes em português.

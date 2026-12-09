@@ -5,6 +5,7 @@ const switchLocalePath = useSwitchLocalePath()
 const route = useRoute()
 const layer = useLayer()
 const activeIndex = computed(() => LAYERS.indexOf(layer.value))
+const { show } = usePalette()
 </script>
 
 <template>
@@ -32,6 +33,11 @@ const activeIndex = computed(() => LAYERS.indexOf(layer.value))
     </div>
 
     <nav class="actions">
+      <button class="search" type="button" aria-haspopup="dialog" :aria-label="t('nav.search')" @click="show">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+        <span class="search-label">{{ t('nav.search') }}</span>
+        <kbd aria-hidden="true">/</kbd>
+      </button>
       <NuxtLink class="link" :to="localePath({ name: 'methodology', query: route.query })">
         {{ t('nav.methodology') }}
       </NuxtLink>
@@ -51,6 +57,35 @@ const activeIndex = computed(() => LAYERS.indexOf(layer.value))
 </template>
 
 <style scoped>
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px 0 10px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.search:hover { color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.search kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+@media (max-width: 719px) {
+  .search { padding: 0 9px; }
+  .search-label, .search kbd { display: none; }
+}
 .bar {
   position: fixed;
   top: 16px;

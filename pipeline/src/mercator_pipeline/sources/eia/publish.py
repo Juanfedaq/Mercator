@@ -1,7 +1,7 @@
 """INTL.txt (uma série JSON por linha) → produção (formato comum).
 
 Domínio público (EIA Copyrights and Reuse; ADR 0012). Série anual em milhares de barris/dia,
-convertida para barris/dia. `geography` já vem em ISO3; agregados (WLD, regiões, OPEP…) não são ISO3.
+convertida para a unidade base (barris/dia, m³, t). `geography` já vem em ISO3; agregados (WLD, regiões, OPEP…) não são ISO3.
 """
 
 from __future__ import annotations
@@ -14,7 +14,11 @@ from ...manifest import Manifest
 from ...production import START, Series, is_iso3
 
 WORLD = "WLD"
-SCALE = {"thousand barrels per day": ("bbl/d", 1000.0)}
+SCALE = {
+    "thousand barrels per day": ("bbl/d", 1000.0),
+    "billion cubic meters": ("m3", 1e9),
+    "1000 metric tons": ("t", 1000.0),
+}
 
 
 def build_production(manifest: Manifest, commodity: str, geoset: str, series_id: str) -> dict:

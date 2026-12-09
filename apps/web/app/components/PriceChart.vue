@@ -10,7 +10,7 @@ const props = withDefaults(
   { height: 180, highlightYear: undefined },
 )
 const { locale } = useI18n()
-const COLORS = ['var(--series-1)', 'var(--series-2)'] // ordem fixa da paleta validada
+const COLORS = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)'] // ordem fixa da paleta validada (máx. 3)
 
 const el = ref<HTMLElement>()
 const width = ref(300)
@@ -60,15 +60,14 @@ const paths = computed(() =>
     }
   }),
 )
-// rótulos diretos não podem se sobrepor: separa verticalmente se estiverem perto
+// rótulos diretos não podem se sobrepor: ordena por altura e empurra para baixo (mín. 14px entre eles)
 const labels = computed(() => {
   const ls = paths.value.filter((p) => p.end).map((p) => ({ ...p, ly: p.end!.y }))
-  if (ls.length === 2 && Math.abs(ls[0]!.ly - ls[1]!.ly) < 14) {
-    const [a, b] = ls[0]!.ly < ls[1]!.ly ? [ls[0]!, ls[1]!] : [ls[1]!, ls[0]!]
-    const mid = (a.ly + b.ly) / 2
-    a.ly = mid - 7
-    b.ly = mid + 7
-  }
+  const sorted = [...ls].sort((a, b) => a.ly - b.ly)
+  for (let i = 1; i < sorted.length; i++) sorted[i]!.ly = Math.max(sorted[i]!.ly, sorted[i - 1]!.ly + 14)
+  // se o último passou do fundo, sobe o grupo
+  const over = (sorted.at(-1)?.ly ?? 0) - (props.height - pad.value.b)
+  if (over > 0) for (const l of sorted) l.ly -= over
   return ls
 })
 

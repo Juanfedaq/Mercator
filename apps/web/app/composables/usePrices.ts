@@ -43,6 +43,7 @@ export function usePrices() {
 
 /** Rótulo curto para legenda direta: "Coffee, Arabica" → "Arabica". */
 export function shortName(name: string) {
+  if (name.startsWith('Liquefied natural gas, ')) return `LNG ${name.split(', ')[1]}`
   const parts = name.split(', ')
   return parts.length > 1 ? parts.slice(1).join(', ').replace(/ spot$/, '') : name
 }

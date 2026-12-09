@@ -16,7 +16,7 @@ SHEET = "Monthly Prices"
 NAME_ROW, UNIT_ROW, FIRST_DATA_ROW = 5, 6, 7
 START = "2010-01"  # quebras de série antigas (ex.: minério de ferro contrato → spot em 2008)
 PERIOD = re.compile(r"^(\d{4})M(\d{2})$")
-UNIT = re.compile(r"^\(\$/(\w+)\)$")
+UNIT = re.compile(r"^\(\$/([\w ]+)\)$")  # ($/kg), ($/mt), ($/troy oz), ($/mmbtu)
 
 
 # Na aba Description o texto nem sempre começa com o nome da coluna.
@@ -50,7 +50,7 @@ def build_prices(manifest: Manifest, wanted: dict[str, str]) -> dict:
         if i == 4:
             updated = str(row[0]).replace("Updated on ", "")
         if i == NAME_ROW:
-            header = list(row)
+            header = [str(x).strip() if x is not None else None for x in row]  # "Rice, Thai 5% " tem espaço
         if i == UNIT_ROW:
             units = list(row)
             break
@@ -83,7 +83,7 @@ def build_prices(manifest: Manifest, wanted: dict[str, str]) -> dict:
                 "id": re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"),
                 "name": name,
                 "commodity": wanted[name],
-                "unit": unit.group(1) if unit else str(units[j]),
+                "unit": unit.group(1).replace(" ", "_") if unit else str(units[j]),  # troy oz → troy_oz
                 "description": desc,
                 "points": points[name],
             }

@@ -51,7 +51,8 @@ valores de comércio são muito assimétricos. Mapa e legenda usam os mesmos lim
 
 ## Gráficos de linha (`PriceChart.vue`)
 - Linhas de 2px, grade horizontal recessiva (`--border`), eixo Y a partir de zero, um único eixo.
-- Até 2 séries, nas cores categóricas 1 e 2, com **rótulo direto** na ponta da linha (sem legenda separada).
+- Até 3 séries, nas cores categóricas 1–3, com **rótulo direto** na ponta da linha (sem legenda separada).
+  Rótulos são empurrados para não se sobrepor (mín. 14px).
 - Ano selecionado: faixa branca a 6% com borda superior em `--accent`.
 - Hover: mira tracejada, pontos nas séries e tooltip com mês, valor e unidade.
 - Entrada: a linha "se desenha" (stroke-dashoffset, 1,1 s). Desligado com reduced-motion.
@@ -60,6 +61,14 @@ valores de comércio são muito assimétricos. Mapa e legenda usam os mesmos lim
 - Uma barra por ano, topo arredondado de 4px, 2px de respiro, barras na série 2 a 45% e o ano selecionado em `--accent`.
 - A coluna inteira é o alvo (botão): hover/foco mostra ano e valor no cabeçalho; clique escolhe o ano.
 - Entrada: as barras crescem da base em cascata (12 ms por barra).
+
+## Paleta de busca (`SearchPalette.vue`)
+- Um só lugar para escolher produto e achar país. Abre pelo botão de produto do dock, por "Buscar" na barra,
+  ou pelo teclado (`/` ou Ctrl/⌘+K).
+- Sem texto: produtos em chips, agrupados por `group` do registry (Agricultura, Energia, Metais).
+  Com texto: produtos (nome PT/EN, HS, descrição oficial) e até 8 países (nome sem acento ou ISO3).
+- Teclado: ↑↓ move o destaque (lista única), Enter escolhe, Esc fecha. O país abre o painel; o produto troca na URL.
+- Entrada: fade do fundo + painel desce 8px com leve escala (`--dur-base`).
 
 ## Linha do tempo
 - Até 8 anos: controle segmentado com indicador deslizante (comércio).

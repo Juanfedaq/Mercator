@@ -5,7 +5,7 @@ const { t, locale } = useI18n()
 const route = useRoute()
 const localePath = useLocalePath()
 const countryName = useCountryName()
-const { slice, product, year, verifyUrl } = useTrade()
+const { index, slice, product, year, verifyUrl } = useTrade()
 const layer = useLayer()
 // a seção da camada ativa vem primeiro
 const order = (l: string) => (l === layer.value ? 0 : l === 'trade' ? 1 : l === 'prices' ? 2 : 3)
@@ -126,7 +126,7 @@ function partnerName(code: string) {
     <section class="card" :style="{ '--dot': 'var(--series-3)', '--i': order('prices'), order: order('prices') }">
       <h2>
         <span class="dot" aria-hidden="true" />{{ t('country.prices') }}
-        <small v-if="product">{{ product.name[lang] }}</small>
+        <small v-if="product">{{ index?.commodities?.[product.commodity]?.[lang] ?? product.name[lang] }}</small>
       </h2>
       <template v-if="prices && priceSeries.length">
         <p class="meta">{{ t('country.priceNote') }}</p>

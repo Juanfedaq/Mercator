@@ -2,13 +2,17 @@
 # Comércio é organizado POR CÓDIGO HS: cada código é um "produto" próprio no site.
 # A descrição oficial (inglês) de cada código vem da referência HS do UN Comtrade no publish.
 # Preços: nomes EXATOS das colunas da aba "Monthly Prices" do Pink Sheet (conferidos em 2026-12-09).
+# Comércio: HS4 por padrão; HS6 quando o HS4 mistura produtos diferentes (ex.: 2711 tem GLP e propano).
 # Produção: lista de séries. Cada série vale para todos os produtos de comércio da commodity, salvo `hs`.
 #   faostat: "Item Code" do domínio QCL (conferido no ItemCodes.csv do bulk em 2026-12-09)
 #   eia: geoset_id do bulk INTL (conferido em 2026-12-09)
 #   usgs-mcs: colunas Commodity e Statistics_detail do MCS*_Commodities_Data.csv (conferidas no MCS2026)
 
+# group: agriculture | energy | metals (agrupa o seletor de produtos no site)
+
 commodities:
   - id: coffee
+    group: agriculture
     name: { pt: Café, en: Coffee }
     trade:
       - hs: "0901"
@@ -18,6 +22,7 @@ commodities:
     prices: { wb-pinksheet: ["Coffee, Arabica", "Coffee, Robusta"] }
 
   - id: soybeans
+    group: agriculture
     name: { pt: Soja, en: Soybeans }
     trade:
       - hs: "1201"
@@ -27,6 +32,7 @@ commodities:
     prices: { wb-pinksheet: ["Soybeans"] }
 
   - id: crude-oil
+    group: energy
     name: { pt: Petróleo bruto, en: Crude oil }
     trade:
       - hs: "2709"
@@ -36,6 +42,7 @@ commodities:
     prices: { wb-pinksheet: ["Crude oil, Brent", "Crude oil, WTI"] }
 
   - id: iron-ore
+    group: metals
     name: { pt: Minério de ferro, en: Iron ore }
     trade:
       - hs: "2601"
@@ -45,6 +52,7 @@ commodities:
     prices: { wb-pinksheet: ["Iron ore, cfr spot"] }
 
   - id: copper
+    group: metals
     name: { pt: Cobre, en: Copper }
     trade:
       - hs: "2603"
@@ -61,3 +69,115 @@ commodities:
         name: { pt: Cobre refinado, en: Refined copper }
         usgs-mcs: { commodity: Copper, detail: "Refinery production" }
     prices: { wb-pinksheet: ["Copper"] }
+
+  - id: maize
+    group: agriculture
+    name: { pt: Milho, en: Maize }
+    trade:
+      - hs: "1005"
+        name: { pt: Milho, en: Maize }
+    production:
+      - { id: maize, faostat: { item: "56" } }
+    prices: { wb-pinksheet: ["Maize"] }
+
+  - id: wheat
+    group: agriculture
+    name: { pt: Trigo, en: Wheat }
+    trade:
+      - hs: "1001"
+        name: { pt: Trigo, en: Wheat }
+    production:
+      - { id: wheat, faostat: { item: "15" } }
+    prices: { wb-pinksheet: ["Wheat, US HRW", "Wheat, US SRW"] }
+
+  - id: rice
+    group: agriculture
+    name: { pt: Arroz, en: Rice }
+    trade:
+      - hs: "1006"
+        name: { pt: Arroz, en: Rice }
+    production:
+      - { id: rice, faostat: { item: "27" } }
+    prices: { wb-pinksheet: ["Rice, Thai 5%"] }
+
+  - id: sugar
+    group: agriculture
+    name: { pt: Açúcar, en: Sugar }
+    trade:
+      - hs: "1701"
+        name: { pt: Açúcar de cana ou beterraba, en: Cane or beet sugar }
+    production:
+      - { id: sugar, faostat: { item: "162" } }
+    prices: { wb-pinksheet: ["Sugar, world"] }
+
+  - id: cocoa
+    group: agriculture
+    name: { pt: Cacau, en: Cocoa }
+    trade:
+      - hs: "1801"
+        name: { pt: Cacau em amêndoas, en: Cocoa beans }
+    production:
+      - { id: cocoa, faostat: { item: "661" } }
+    prices: { wb-pinksheet: ["Cocoa"] }
+
+  - id: cotton
+    group: agriculture
+    name: { pt: Algodão, en: Cotton }
+    trade:
+      - hs: "5201"
+        name: { pt: Algodão em pluma, en: Raw cotton }
+    production:
+      - { id: cotton, faostat: { item: "767" } }
+    prices: { wb-pinksheet: ["Cotton, A Index"] }
+
+  - id: palm-oil
+    group: agriculture
+    name: { pt: Óleo de palma, en: Palm oil }
+    trade:
+      - hs: "1511"
+        name: { pt: Óleo de palma, en: Palm oil }
+    production:
+      - { id: palm-oil, faostat: { item: "257" } }
+    prices: { wb-pinksheet: ["Palm oil"] }
+
+  - id: natural-gas
+    group: energy
+    name: { pt: Gás natural, en: Natural gas }
+    trade:
+      - hs: "271111"
+        name: { pt: Gás natural liquefeito, en: Liquefied natural gas }
+      - hs: "271121"
+        name: { pt: Gás natural (gasoso), en: Natural gas (gaseous) }
+    production:
+      - { id: natural-gas, eia: { geoset: "INTL.26-1-BCM.A" } }
+    prices: { wb-pinksheet: ["Natural gas, Europe", "Natural gas, US", "Liquefied natural gas, Japan"] }
+
+  - id: coal
+    group: energy
+    name: { pt: Carvão, en: Coal }
+    trade:
+      - hs: "2701"
+        name: { pt: Carvão mineral, en: Coal }
+    production:
+      - { id: coal, eia: { geoset: "INTL.7-1-MT.A" } }
+    prices: { wb-pinksheet: ["Coal, Australian"] }
+
+  - id: gold
+    group: metals
+    name: { pt: Ouro, en: Gold }
+    trade:
+      - hs: "7108"
+        name: { pt: Ouro, en: Gold }
+    production:
+      - { id: gold, usgs-mcs: { commodity: Gold, detail: "Mine production" } }
+    prices: { wb-pinksheet: ["Gold"] }
+
+  - id: aluminium
+    group: metals
+    name: { pt: Alumínio, en: Aluminium }
+    trade:
+      - hs: "7601"
+        name: { pt: Alumínio em bruto, en: Unwrought aluminium }
+    production:
+      - { id: aluminium, usgs-mcs: { commodity: Aluminum, detail: "Smelter production" } }
+    prices: { wb-pinksheet: ["Aluminum"] }

@@ -14,7 +14,8 @@
   "nav": {
     "methodology": "Methodology",
     "close": "Close",
-    "language": "Language"
+    "language": "Language",
+    "search": "Search"
   },
   "country": {
     "eyebrow": "Country",
@@ -78,7 +79,8 @@
     "play": "Play years",
     "pause": "Pause",
     "soon": "No production data for this product yet.",
-    "partial": "Partial year: not all countries have reported yet"
+    "partial": "Partial year: not all countries have reported yet",
+    "choose": "Change product"
   },
   "insight": {
     "label": "World view",
@@ -94,7 +96,9 @@
     "kg": "$/kg",
     "mt": "$/t",
     "bbl": "$/bbl",
-    "dmtu": "$/dmtu"
+    "dmtu": "$/dmtu",
+    "troy_oz": "US$/troy oz",
+    "mmbtu": "US$/MMBtu"
   },
   "prices": {
     "label": "International price",
@@ -125,7 +129,8 @@
     "notListed": "Not listed individually",
     "notListedIn": "Not listed individually by the source in {year}: included in “other countries”.",
     "units": {
-      "bbld": "bbl/d"
+      "bbld": "bbl/d",
+      "m3": "m³"
     }
   },
   "countryNames": {
@@ -133,5 +138,19 @@
     "COG": "Republic of the Congo",
     "HKG": "Hong Kong",
     "MAC": "Macao"
+  },
+  "groups": {
+    "agriculture": "Agriculture",
+    "energy": "Energy",
+    "metals": "Metals",
+    "other": "Other"
+  },
+  "palette": {
+    "label": "Search product or country",
+    "placeholder": "Search product, HS code or country…",
+    "products": "Products",
+    "countries": "Countries",
+    "empty": "Nothing found.",
+    "hint": "↑↓ navigate · Enter open · Esc close · / or Ctrl+K opens from anywhere"
   }
 }

@@ -38,3 +38,19 @@ export function useCountryName() {
     return (cldr && cldr !== a2 ? cldr : countries.getName(iso3, locale.value)) || fallback
   }
 }
+
+/** Nome curto do CLDR num idioma específico (sem as exceções do i18n). Para busca. */
+export function regionName(iso3: string, locale: string): string {
+  const a2 = countries.alpha3ToAlpha2(iso3)
+  return (a2 && regionNames(locale).of(a2)) || ''
+}
+
+/** Todos os ISO3 conhecidos (para a busca de países). */
+export function allIso3(): string[] {
+  return Object.keys(countries.getAlpha3Codes())
+}
+
+/** Texto comparável: minúsculas, sem acentos. */
+export function fold(s: string): string {
+  return s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+}

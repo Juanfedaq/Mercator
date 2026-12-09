@@ -85,7 +85,11 @@ def build_production(
 
 
 def trade_products() -> list[dict]:
-    return [{"commodity": c["id"], **p} for c in reg_commodities() for p in c.get("trade", [])]
+    return [
+        {"commodity": c["id"], "group": c.get("group", "other"), **p}
+        for c in reg_commodities()
+        for p in c.get("trade", [])
+    ]
 
 
 def citation(m: Manifest) -> str | None:
@@ -136,6 +140,7 @@ def build() -> dict:
             {
                 "hs": hs,
                 "commodity": p["commodity"],
+                "group": p.get("group", "other"),
                 "name": p["name"],
                 "official": desc[0] if desc else None,
                 "years": sorted(cov),
