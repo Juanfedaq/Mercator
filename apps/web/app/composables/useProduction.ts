@@ -20,6 +20,7 @@ export interface ProductionData {
   years: number[]
   world: (number | null)[]
   others?: (number | null)[] // agregado "outros países" da fonte (USGS), fora do mapa
+  ds?: string[] // dataset_id por ano, quando cada ano vem de uma edição diferente (USGS)
   countries: Record<string, CountryProduction>
 }
 
@@ -48,6 +49,8 @@ export function useProduction() {
   const current = computed(() => (data.value && data.value.id === entry.value?.id ? data.value : null))
   const yi = computed(() => (current.value && year.value ? current.value.years.indexOf(year.value) : -1))
   const world = computed(() => (yi.value >= 0 ? (current.value!.world[yi.value] ?? undefined) : undefined))
+  /** Proveniência do ano exibido (cada edição do USGS é um dataset). */
+  const datasetId = computed(() => (yi.value >= 0 ? (current.value?.ds?.[yi.value] ?? current.value?.dataset_id) : current.value?.dataset_id))
   const others = computed(() => (yi.value >= 0 ? (current.value!.others?.[yi.value] ?? undefined) : undefined))
 
   const ranking = computed(() => {
@@ -99,5 +102,5 @@ export function useProduction() {
     return undefined
   }
 
-  return { commodityName, entry, years, year, data: current, yi, world, others, ranking, format, startLoader, verifyUrl }
+  return { commodityName, datasetId, entry, years, year, data: current, yi, world, others, ranking, format, startLoader, verifyUrl }
 }

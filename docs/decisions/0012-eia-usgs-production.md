@@ -1,6 +1,6 @@
 # 0012 — Produção: EIA (petróleo) e USGS MCS (minérios), formato comum por série
 
-- **Status:** Aceito
+- **Status:** Aceito (o ponto "só a edição atual do MCS" foi substituído pelo [ADR 0013](0013-usgs-mcs-history.md))
 - **Data:** 2026-12-09
 - **Complementa:** [ADR 0011](0011-faostat-production.md) (o formato de saída passa a ser comum a todas as fontes)
 

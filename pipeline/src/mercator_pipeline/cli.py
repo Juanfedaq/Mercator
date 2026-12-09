@@ -57,11 +57,26 @@ def cmd_fetch(args: argparse.Namespace) -> int:
         print(f"  ✓ {m.dataset_id}  (edição {m.query.get('updated')})")
         return 0
     if args.source == "usgs-mcs":
-        from .sources.usgs_mcs.connector import fetch_mcs
+        from .build import reg_commodities
+        from .sources.usgs_mcs.connector import FIRST_LEGACY, fetch_legacy, fetch_mcs
 
         with httpx.Client() as client:
             m = fetch_mcs(client, refresh=args.refresh)
-        print(f"  ✓ {m.dataset_id}  (MCS{m.query.get('edition')})")
+            print(f"  ✓ {m.dataset_id}  (MCS{m.query.get('edition')})")
+            chapters = sorted(
+                {
+                    p["usgs-mcs"]["chapter"]
+                    for c in reg_commodities()
+                    for p in c.get("production", [])
+                    if "usgs-mcs" in p
+                }
+            )
+            for edition in range(FIRST_LEGACY, int(m.query["edition"])):
+                for ch in chapters:
+                    lm = fetch_legacy(client, edition, ch)
+                    print(
+                        f"  {'✓' if lm else '·'} MCS{edition} {ch}  {lm.dataset_id if lm else '(não encontrado)'}"
+                    )
         return 0
     if args.source == "faostat":
         from .sources.faostat.connector import fetch_qcl

@@ -1,0 +1,22 @@
+{
+  "dataset_id": "usgs-mcs:mcs2024-iron-ore:2026-12-09",
+  "source_id": "usgs-mcs",
+  "title": "Mineral Commodity Summaries 2024 - IRON ORE Data Release",
+  "public_url": "https://doi.org/10.5066/P144BA54",
+  "retrieved_at": "2026-12-09T18:03:33+00:00",
+  "query": {
+    "edition": 2024,
+    "chapter": "IRON ORE",
+    "item": "65b7d7d4d34e36a39045b4d6",
+    "file": "mcs2024-feore_world.csv",
+    "file_url": "https://www.sciencebase.gov/catalog/file/get/65b7d7d4d34e36a39045b4d6?f=__disk__d1%2F17%2Fad%2Fd117ad96cb30e6a3b41203f0199f7b13e434eb04",
+    "citation": "National Minerals Information Center, 2024, U.S. Geological Survey Mineral Commodity Summaries 2024 Data Release: U.S. Geological Survey data release, https://doi.org/10.5066/P144BA54."
+  },
+  "files": [
+    {
+      "path": "data/raw/usgs-mcs/mcs2024-iron-ore__2026-12-09.csv",
+      "sha256": "b98cc176dd08035895bb8658b9983d038071133a5b49a7f9c9b7ec0bfb809074",
+      "bytes": 7114
+    }
+  ]
+}

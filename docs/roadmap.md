@@ -31,7 +31,7 @@ Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yam
 - [x] Atualização automática mensal (`scripts/update.sh` + timer systemd), publica só se houver dado novo (docs/operations.md)
 
 ## Dívidas conhecidas
-- Minérios com só 2 anos (limite do MCS). Ideia: histórico via USGS Minerals Yearbook.
+- Minérios com 6 anos (MCS2022–2026, ADR 0013). Séries longas: Minerals Yearbook ou BGS (licença a verificar).
 - Na camada Preços o mapa fica neutro. Ideia: destacar os mercados de referência (LME, Nova York…).
 - Países não são focáveis pelo teclado no mapa; a busca (`/`) é o caminho acessível até eles.
 - Escrever a comtrade@un.org descrevendo o uso (ADR 0009: página da licença estava fora do ar).

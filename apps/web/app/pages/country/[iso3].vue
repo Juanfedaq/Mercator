@@ -179,7 +179,7 @@ function partnerName(code: string) {
           :height="56"
           @select="(y: number) => set({ year: y })"
         />
-        <SourceLink :dataset-id="prod.data.value.dataset_id" :verify-url="prod.verifyUrl(iso3)" />
+        <SourceLink :dataset-id="prod.datasetId.value" :verify-url="prod.verifyUrl(iso3)" />
       </template>
       <div v-else class="sk" />
     </section>

@@ -6,7 +6,7 @@ const localePath = useLocalePath()
 const route = useRoute()
 const countryName = useCountryName()
 const { product, set } = useTrade()
-const { commodityName, entry, data, year, world, others, ranking, format } = useProduction()
+const { commodityName, datasetId, entry, data, year, world, others, ranking, format } = useProduction()
 
 const total = useTween(() => world.value ?? 0, 700)
 const top = computed(() => ranking.value.slice(0, 5))
@@ -73,7 +73,7 @@ const legend = computed(() => {
         </div>
       </div>
 
-      <SourceLink :dataset-id="data.dataset_id" />
+      <SourceLink :dataset-id="datasetId" />
     </template>
 
     <div v-else class="loading">

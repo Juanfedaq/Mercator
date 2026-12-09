@@ -6,7 +6,8 @@
 # Produção: lista de séries. Cada série vale para todos os produtos de comércio da commodity, salvo `hs`.
 #   faostat: "Item Code" do domínio QCL (conferido no ItemCodes.csv do bulk em 2026-12-09)
 #   eia: geoset_id do bulk INTL (conferido em 2026-12-09)
-#   usgs-mcs: colunas Commodity e Statistics_detail do MCS*_Commodities_Data.csv (conferidas no MCS2026)
+#   usgs-mcs: Commodity e Statistics_detail do MCS*_Commodities_Data.csv (MCS2026); para as edições antigas
+#     (2022–2025, um *_world.csv por mineral): chapter = nome do data release, legacy_type = trecho do campo Type
 
 # group: agriculture | energy | metals (agrupa o seletor de produtos no site)
 
@@ -48,7 +49,8 @@ commodities:
       - hs: "2601"
         name: { pt: Minério de ferro, en: Iron ore }
     production:
-      - { id: iron-ore, usgs-mcs: { commodity: Iron Ore, detail: "Mine production: Usable ore" } }
+      - id: iron-ore
+        usgs-mcs: { commodity: Iron Ore, detail: "Mine production: Usable ore", chapter: IRON ORE, legacy_type: usable ore }
     prices: { wb-pinksheet: ["Iron ore, cfr spot"] }
 
   - id: copper
@@ -63,11 +65,11 @@ commodities:
       - id: copper-mine
         hs: ["2603"]
         name: { pt: Cobre de mina, en: Mine copper }
-        usgs-mcs: { commodity: Copper, detail: "Mine production" }
+        usgs-mcs: { commodity: Copper, detail: "Mine production", chapter: COPPER, legacy_type: mine production }
       - id: copper-refinery
         hs: ["7403"]
         name: { pt: Cobre refinado, en: Refined copper }
-        usgs-mcs: { commodity: Copper, detail: "Refinery production" }
+        usgs-mcs: { commodity: Copper, detail: "Refinery production", chapter: COPPER, legacy_type: refinery production }
     prices: { wb-pinksheet: ["Copper"] }
 
   - id: maize
@@ -169,7 +171,8 @@ commodities:
       - hs: "7108"
         name: { pt: Ouro, en: Gold }
     production:
-      - { id: gold, usgs-mcs: { commodity: Gold, detail: "Mine production" } }
+      - id: gold
+        usgs-mcs: { commodity: Gold, detail: "Mine production", chapter: GOLD, legacy_type: mine production }
     prices: { wb-pinksheet: ["Gold"] }
 
   - id: aluminium
@@ -179,5 +182,6 @@ commodities:
       - hs: "7601"
         name: { pt: Alumínio em bruto, en: Unwrought aluminium }
     production:
-      - { id: aluminium, usgs-mcs: { commodity: Aluminum, detail: "Smelter production" } }
+      - id: aluminium
+        usgs-mcs: { commodity: Aluminum, detail: "Smelter production", chapter: ALUMINUM, legacy_type: smelter production }
     prices: { wb-pinksheet: ["Aluminum"] }

@@ -1,0 +1,22 @@
+{
+  "dataset_id": "usgs-mcs:mcs2023-copper:2026-12-09",
+  "source_id": "usgs-mcs",
+  "title": "Mineral Commodity Summaries 2023 - COPPER Data Release",
+  "public_url": "https://doi.org/10.5066/P9WCYUI6",
+  "retrieved_at": "2026-12-09T18:03:26+00:00",
+  "query": {
+    "edition": 2023,
+    "chapter": "COPPER",
+    "item": "63d1a36ed34e06fef150068f",
+    "file": "mcs2023-coppe_world.csv",
+    "file_url": "https://www.sciencebase.gov/catalog/file/get/63d1a36ed34e06fef150068f?f=__disk__c0%2F82%2Faf%2Fc082af2a9dbf03b246b5c98fbcc3a24b19bec532",
+    "citation": "National Minerals Information Center, 2023, U.S. Geological Survey Mineral Commodity Summaries 2023 Data Release: U.S. Geological Survey data release, https://doi.org/10.5066/P9WCYUI6."
+  },
+  "files": [
+    {
+      "path": "data/raw/usgs-mcs/mcs2023-copper__2026-12-09.csv",
+      "sha256": "f6ab55dedc2adfe812bf426a52483288445509e87798ff4c913e85f6887af6a0",
+      "bytes": 3083
+    }
+  ]
+}

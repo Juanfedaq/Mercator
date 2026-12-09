@@ -59,7 +59,7 @@
     "oil2": "O link “verificar” abre a página do país na EIA. Domínio público. Fonte: U.S. Energy Information Administration.",
     "mineralsTitle": "Minérios e cobre (USGS)",
     "minerals1": "Do Mineral Commodity Summaries do USGS: minério de ferro em toneladas de minério utilizável; cobre em toneladas de conteúdo de cobre, de mina (para o minério) e de refinaria (para o cobre refinado).",
-    "minerals2": "Cada edição traz só os dois anos mais recentes, e o último é estimado. Só os maiores produtores aparecem por nome; os demais vêm somados em “outros países” e ficam sem cor no mapa. O total mundial é o arredondado da publicação.",
+    "minerals2": "Cada edição traz só os dois anos mais recentes; juntamos as edições de 2022 a 2026 (anos de 2020 em diante), usando para cada ano a edição mais recente, e o último ano é estimado. Revisões entre edições podem criar quebras. Só os maiores produtores aparecem por nome; os demais vêm somados em “outros países” e ficam sem cor no mapa.",
     "minerals3": "Domínio público (CC0). Citação do data release:"
   },
   "source": {

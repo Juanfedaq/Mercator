@@ -1,0 +1,22 @@
+{
+  "dataset_id": "usgs-mcs:mcs2025-world:2026-12-09",
+  "source_id": "usgs-mcs",
+  "title": "Mineral Commodity Summaries 2025 - World Production, Capacity, and Reserves Commodity Data Release",
+  "public_url": "https://doi.org/10.5066/P13XCP3R",
+  "retrieved_at": "2026-12-09T18:04:25+00:00",
+  "query": {
+    "edition": 2025,
+    "chapter": "WORLD",
+    "item": "6798fd34d34ea8c18376e8ee",
+    "file": "MCS2025_World_Data.csv",
+    "file_url": "https://www.sciencebase.gov/catalog/file/get/6798fd34d34ea8c18376e8ee?f=__disk__92%2Ff6%2F90%2F92f690853b1b1dc6a8000c1da24a7bbfd9f670d0",
+    "citation": "National Minerals Information Center, 2025, U.S. Geological Survey Mineral Commodity Summaries 2025 Data Release (ver. 2.0, April 2025): U.S. Geological Survey data release, https://doi.org/10.5066/P13XCP3R."
+  },
+  "files": [
+    {
+      "path": "data/raw/usgs-mcs/mcs2025-world__2026-12-09.csv",
+      "sha256": "4cf9adcc5add0f2271b073569635e49adc51392326ac5225bb9d644b1bb11e28",
+      "bytes": 134507
+    }
+  ]
+}

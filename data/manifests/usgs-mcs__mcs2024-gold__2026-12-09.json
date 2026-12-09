@@ -1,0 +1,22 @@
+{
+  "dataset_id": "usgs-mcs:mcs2024-gold:2026-12-09",
+  "source_id": "usgs-mcs",
+  "title": "Mineral Commodity Summaries 2024 - GOLD Data Release",
+  "public_url": "https://doi.org/10.5066/P144BA54",
+  "retrieved_at": "2026-12-09T18:03:32+00:00",
+  "query": {
+    "edition": 2024,
+    "chapter": "GOLD",
+    "item": "65b7d7b2d34e36a39045b4c8",
+    "file": "mcs2024-gold_world.csv",
+    "file_url": "https://www.sciencebase.gov/catalog/file/get/65b7d7b2d34e36a39045b4c8?f=__disk__fc%2F1d%2F1e%2Ffc1d1e5582ae0908b8680fa13bbecec157265f36",
+    "citation": "National Minerals Information Center, 2024, U.S. Geological Survey Mineral Commodity Summaries 2024 Data Release: U.S. Geological Survey data release, https://doi.org/10.5066/P144BA54."
+  },
+  "files": [
+    {
+      "path": "data/raw/usgs-mcs/mcs2024-gold__2026-12-09.csv",
+      "sha256": "dc923592145e0c83e629c9245385cbcd68c297690acb60e831b2387a5eb2178f",
+      "bytes": 2599
+    }
+  ]
+}

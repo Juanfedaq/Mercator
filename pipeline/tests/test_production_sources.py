@@ -98,3 +98,76 @@ def test_eia_reads_geoset_converts_units_and_skips_aggregates(tmp_path, monkeypa
     assert d["years"] == [2024] and d["unit"] == "bbl/d"
     assert d["world"] == [100000]
     assert d["countries"] == {"BRA": {"v": [3500], "f": "-"}}
+
+
+def test_usgs_name_cleaning_keeps_congo_distinct():
+    assert usgs.name_to_iso3("Congo (Kinshasa)") == "COD"
+    assert usgs.name_to_iso3("Congo (Brazzaville)") == "COG"
+    assert usgs.name_to_iso3("United\xa0States (includes Puerto Rico)") == "USA"
+    assert usgs.name_to_iso3("Côte d’Ivoire") == "CIV"
+
+
+def test_usgs_legacy_wide_format_and_edition_merge():
+    cur = [
+        _row("Chile", "Mine production", "2024", "5,510"),
+        _row("Chile", "Mine production", "2025", "5,300", "Estimated."),
+        _row("World total", "Mine production: rounded", "2025", "23,000"),
+    ]
+    old = [  # MCS2023: 2021 revisado, 2022 estimado
+        {
+            "Country": "Chile",
+            "Type": "Mine production, recoverable copper content",
+            "Prod_kt_2021": "5,620",
+            "Prod_kt_est_2022": "5,200",
+        },
+        {
+            "Country": "Other Countries",
+            "Type": "Mine production, recoverable copper content",
+            "Prod_kt_2021": "2,850",
+            "Prod_kt_est_2022": "2,900",
+        },
+        {
+            "Country": "Chile",
+            "Type": "Refinery production, copper",
+            "Prod_kt_2021": "2,270",
+            "Prod_kt_est_2022": "2,100",
+        },
+    ]
+    newer = [  # MCS2025 consolidado: 2022 revisado (deve vencer o estimado da MCS2023)
+        {
+            "COMMODITY": "Copper",
+            "COUNTRY": "Chile",
+            "TYPE": "Mine production, recoverable copper content",
+            "UNIT_MEAS": "thousand metric tons",
+            "PROD_2022": "5,330",
+            "PROD_EST_ 2023": "5,250",
+        },
+        {
+            "COMMODITY": "Gold",
+            "COUNTRY": "Chile",
+            "TYPE": "mine production",
+            "UNIT_MEAS": "metric tons",
+            "PROD_2022": "30",
+        },
+    ]
+    src = {
+        "commodity": "Copper",
+        "detail": "Mine production",
+        "chapter": "COPPER",
+        "legacy_type": "mine production",
+    }
+    legacy = [(_m("usgs-mcs", "a", edition=2023), old), (_m("usgs-mcs", "b", edition=2025), newer)]
+    legacy[0][0].dataset_id, legacy[1][0].dataset_id = "usgs-mcs:mcs2023:x", "usgs-mcs:mcs2025:x"
+    d = usgs.build_production(cur, _m("usgs-mcs", "x", edition=2026), "copper", src, "copper-mine", legacy)
+    assert d["years"] == [2021, 2022, 2023, 2024, 2025]
+    assert d["countries"]["CHL"]["v"] == [5620000, 5330000, 5250000, 5510000, 5300000]
+    assert d["countries"]["CHL"]["f"] == "--E-E"
+    assert d["others"][0] == 2850000
+    assert d["ds"] == [
+        "usgs-mcs:mcs2023:x",
+        "usgs-mcs:mcs2025:x",
+        "usgs-mcs:mcs2025:x",
+        "usgs-mcs:x:2026-12-09",
+        "usgs-mcs:x:2026-12-09",
+    ]
+    assert d["item"]["code"] == "USGS MCS2023–2026"

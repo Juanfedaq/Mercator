@@ -1,0 +1,22 @@
+{
+  "dataset_id": "usgs-mcs:mcs2023-aluminum:2026-12-09",
+  "source_id": "usgs-mcs",
+  "title": "Mineral Commodity Summaries 2023 - ALUMINUM Data Release",
+  "public_url": "https://doi.org/10.5066/P9WCYUI6",
+  "retrieved_at": "2026-12-09T18:03:25+00:00",
+  "query": {
+    "edition": 2023,
+    "chapter": "ALUMINUM",
+    "item": "63d1a299d34e06fef150062d",
+    "file": "mcs2023-alumi_world.csv",
+    "file_url": "https://www.sciencebase.gov/catalog/file/get/63d1a299d34e06fef150062d?f=__disk__86%2Ff4%2Fdc%2F86f4dc3dd876b707258903ae1fdc11eb2773f026",
+    "citation": "National Minerals Information Center, 2023, U.S. Geological Survey Mineral Commodity Summaries 2023 Data Release: U.S. Geological Survey data release, https://doi.org/10.5066/P9WCYUI6."
+  },
+  "files": [
+    {
+      "path": "data/raw/usgs-mcs/mcs2023-aluminum__2026-12-09.csv",
+      "sha256": "ae95d38688606ca3f2148fedb676f441fcfcd2b157bc273f81b1fceedcbdd1e7",
+      "bytes": 1060
+    }
+  ]
+}

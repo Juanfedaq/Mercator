@@ -9,7 +9,7 @@ referência mundial para minerais.
 
 ## Cobertura
 Maiores produtores de cada mineral (o resto em "Other countries") · anual · **só os 2 anos mais recentes por
-edição** (MCS2026: 2024 e 2025, este estimado).
+edição** (MCS2026: 2024 e 2025, este estimado). Juntando MCS2022–2026: 2020–2025 ([ADR 0013](../decisions/0013-usgs-mcs-history.md)).
 
 ## Acesso (conferido em 2026-12-09)
 - Item do ScienceBase da edição: busca por título exato "Mineral Commodity Summaries <ano> Data Release"
@@ -19,6 +19,14 @@ edição** (MCS2026: 2024 e 2025, este estimado).
   Is critical mineral 2025, Other notes`.
 - Séries usadas (`Commodity` / `Statistics_detail`): Iron Ore / "Mine production: Usable ore";
   Copper / "Mine production"; Copper / "Refinery production". Unidade: thousand metric tons.
+
+### Edições antigas (formato largo)
+- MCS2022–2024: item "Mineral Commodity Summaries <ano> - <MINERAL> Data Release", arquivo `mcs<ano>-<abrev>_world.csv`
+  (`Source, Country, Type, Prod_kt_<ano>, Prod_kt_Est_<ano>, …`).
+- MCS2025: o item por mineral só tem `salient.csv`; a produção mundial está no item "Mineral Commodity Summaries 2025 -
+  World Production, Capacity, and Reserves Commodity Data Release" (`MCS2025_World_Data.csv`:
+  `SOURCE, COMMODITY, COUNTRY, TYPE, UNIT_MEAS, PROD_2023, PROD_EST_ 2024, …`).
+- A busca do ScienceBase com a frase exata entre aspas falha para MCS2025: buscar sem aspas e filtrar pelo título.
 
 ## Licença e citação
 CC0 1.0 (campo `rights` do item). Citação do próprio item (gravada no manifesto e mostrada na metodologia):
@@ -37,7 +45,13 @@ Release: U.S. Geological Survey data release, https://doi.org/10.5066/P1WKQ63T."
 - Países por nome: "Congo (Kinshasa)", "Korea, Republic of", "Russia", "Iran", "Turkey", "Burma"…
   Mapeamento em `usgs_mcs/publish.py::NAMES`; nome novo derruba o build de propósito.
 - O ID do item no ScienceBase muda a cada edição (publicada em fevereiro).
+- O texto do `Type` muda entre edições ("Mine production, contained copper" → "…recoverable copper content");
+  case também ("Other Countries"). Codificação varia (UTF-8 com BOM ou cp1252). Colunas com espaço ("PROD_EST_ 2024").
+- Qualificadores no nome do país: "United States (includes Puerto Rico)", "Other countries (rounded)",
+  espaço não separável ("United\xa0States") e apóstrofo tipográfico ("Côte d’Ivoire").
+- Revisões fortes entre edições: China, minério de ferro 2022 (380 Mt estimado no MCS2023 → 272 Mt no MCS2024).
 
 ## Histórico
+- 2026-12-09: edições MCS2022–2025 incorporadas (histórico 2020–2025).
 - 2026-12-09: ficha preenchida; licença, acesso e formato conferidos; conector e publish implementados
   (minério de ferro, cobre de mina e refinado).

@@ -6,6 +6,7 @@
 `v` alinha com `years`. `f` tem um caractere por ano: A oficial, E estimado, I imputado, X externo,
 M ausente, "-" sem flag. `world` é o total mundial OFICIAL da fonte (não a soma dos países).
 `others` (USGS) é o agregado "Other countries" da fonte, que não vai para o mapa.
+`ds` (opcional) é o dataset_id de cada ano, quando os anos vêm de edições diferentes (USGS).
 """
 
 from __future__ import annotations
@@ -42,6 +43,7 @@ class Series:
     values: dict[str, dict[str, dict[int, float]]] = field(default_factory=dict)  # iso3 → key → ano → valor
     flags: dict[str, dict[int, str]] = field(default_factory=dict)
     extra: dict[str, dict] = field(default_factory=dict)  # iso3 → campos fixos (ex.: ac)
+    year_datasets: dict[int, str] = field(default_factory=dict)  # quando cada ano vem de uma edição
 
     def put(self, iso3: str, year: int, value: float | None, key: str = "v", flag: str = "") -> None:
         if value is None or year not in self.years:
@@ -80,4 +82,6 @@ class Series:
         }
         if self.others:
             out["others"] = arr(self.others)
+        if self.year_datasets:
+            out["ds"] = [self.year_datasets.get(y, self.dataset_id) for y in ys]
         return out

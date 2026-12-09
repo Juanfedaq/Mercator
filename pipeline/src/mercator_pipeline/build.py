@@ -64,7 +64,11 @@ def build_production(
         elif source == "eia":
             data = eia_pub.build_production(m, p["commodity"], p["eia"]["geoset"], p["id"])
         else:
-            data = usgs_pub.build_production(usgs_rows, m, p["commodity"], p["usgs-mcs"], p["id"])
+            legacy = legacy_usgs(p["usgs-mcs"]["chapter"]) if "chapter" in p["usgs-mcs"] else []
+            data = usgs_pub.build_production(usgs_rows, m, p["commodity"], p["usgs-mcs"], p["id"], legacy)
+            for lm, _ in legacy:
+                if lm.dataset_id in (data.get("ds") or []):
+                    used[lm.dataset_id] = lm
         if not data["years"]:
             print(f"  ! {source} sem dados para {p['id']}")
             continue
@@ -81,6 +85,18 @@ def build_production(
         if "name" in p:
             entry["name"] = p["name"]
         out.append(entry)
+    return out
+
+
+def legacy_usgs(chapter: str) -> list[tuple[Manifest, list[dict]]]:
+    """Edições antigas do MCS para um mineral: o data release próprio ou o arquivo mundial consolidado."""
+    from .sources.usgs_mcs.connector import legacy_slug
+
+    out = []
+    for slug, m in latest_manifests("usgs-mcs").items():
+        ed = m.query.get("edition")
+        if ed and slug in (legacy_slug(int(ed), chapter), f"mcs{ed}-world"):
+            out.append((m, usgs_pub.read_legacy(m)))
     return out
 
 
