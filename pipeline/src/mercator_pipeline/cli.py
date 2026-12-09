@@ -37,6 +37,13 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     from .build import trade_products
     from .sources.comtrade import fetch_reference, fetch_trade
 
+    if args.source == "wb-pinksheet":
+        from .sources.wb_pinksheet.connector import fetch_monthly
+
+        with httpx.Client() as client:
+            m = fetch_monthly(client, url=args.url, refresh=args.refresh)
+        print(f"  ✓ {m.dataset_id}  ({m.query.get('edition')})")
+        return 0
     if args.source != "comtrade":
         print(f"fonte sem conector: {args.source}")
         return 1
@@ -71,6 +78,7 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("source")
     f.add_argument("--years", default="2020-2024", help="ex.: 2020-2024 ou 2022,2023")
     f.add_argument("--refresh", action="store_true", help="baixa de novo mesmo se já existir")
+    f.add_argument("--url", help="wb-pinksheet: link da planilha, se a descoberta automática falhar")
     f.set_defaults(func=cmd_fetch)
     sub.add_parser("build", help="normaliza e publica os JSON do site").set_defaults(func=cmd_build)
     args = parser.parse_args(argv)

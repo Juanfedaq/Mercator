@@ -73,7 +73,7 @@ const legend = computed(() => {
   z-index: 10;
   top: calc(16px + var(--bar-height) + 16px);
   left: 16px;
-  width: 320px;
+  width: 360px;
   max-height: calc(100vh - 16px - var(--bar-height) - 16px - 96px);
   overflow-y: auto;
   padding: 18px 18px 14px;

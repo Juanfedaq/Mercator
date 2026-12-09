@@ -71,7 +71,7 @@ function insets() {
   return {
     top: bar / size.h,
     bottom: 84 / size.h,
-    left: props.sideCard && !props.panelOpen ? (16 + 320 + 8) / size.w : 0,
+    left: props.sideCard && !props.panelOpen ? (16 + 360 + 8) / size.w : 0, // largura de InsightCard/PriceCard
     right: props.panelOpen ? (Math.min(440, size.w * 0.92) + 32) / size.w : 0,
   }
 }

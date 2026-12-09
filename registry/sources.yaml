@@ -48,7 +48,7 @@ sources:
     layer: prices
     kind: primary
     homepage: https://www.worldbank.org/en/research/commodity-markets
-    license: TODO verify (CC BY 4.0 expected)
+    license: CC BY 4.0 (catálogo do Banco Mundial, dataset 0038238; ADR 0010)
     doc: docs/sources/wb-pinksheet.md
 
   - id: imf-pcps

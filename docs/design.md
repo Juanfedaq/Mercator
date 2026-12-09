@@ -46,6 +46,13 @@ valores de comércio são muito assimétricos. Mapa e legenda usam os mesmos lim
 - **Status** (reservado, sempre com ícone e rótulo): good `#0aac23` · warning `#fbb315` · serious `#f18a59` · critical `#dc3c3d`.
 - **Acento de UI** (seleção, foco, controles ativos): `#f0c674` dourado. Nunca usado como cor de dado.
 
+## Gráficos de linha (`PriceChart.vue`)
+- Linhas de 2px, grade horizontal recessiva (`--border`), eixo Y a partir de zero, um único eixo.
+- Até 2 séries, nas cores categóricas 1 e 2, com **rótulo direto** na ponta da linha (sem legenda separada).
+- Ano selecionado: faixa branca a 6% com borda superior em `--accent`.
+- Hover: mira tracejada, pontos nas séries e tooltip com mês, valor e unidade.
+- Entrada: a linha "se desenha" (stroke-dashoffset, 1,1 s). Desligado com reduced-motion.
+
 ## Movimento
 | Token | Valor | Uso |
 |---|---|---|

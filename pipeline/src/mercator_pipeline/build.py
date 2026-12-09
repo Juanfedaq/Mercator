@@ -13,6 +13,7 @@ from .manifest import Manifest
 from .registry import load_sources
 from .sources.comtrade import normalize as ct_norm
 from .sources.comtrade import publish as ct_pub
+from .sources.wb_pinksheet import publish as wb_pub
 
 
 def latest_manifests(source_id: str) -> dict[str, Manifest]:
@@ -72,6 +73,17 @@ def build() -> dict:
             }
         )
 
+    # ---- preços (Pink Sheet) ----
+    wb = latest_manifests("wb-pinksheet").get("monthly")
+    if wb:
+        reg = yaml.safe_load((paths.REGISTRY / "commodities.yaml").read_text())["commodities"]
+        wanted = {name: c["id"] for c in reg for name in c.get("prices", {}).get("wb-pinksheet", [])}
+        prices = wb_pub.build_prices(wb, wanted)
+        _write("prices.json", prices)
+        used[wb.dataset_id] = wb
+    else:
+        print("  ! sem manifesto do Pink Sheet: rode `mercator fetch wb-pinksheet`")
+
     index = {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         # Ano padrão ÚNICO: trocar de produto não faz o ano "pular".
@@ -81,7 +93,7 @@ def build() -> dict:
         "sources": {
             s.id: {"name": s.name, "publisher": s.publisher, "homepage": s.homepage}
             for s in sources.values()
-            if s.id == "comtrade"
+            if s.id in {m.source_id for m in used.values()}
         },
         "datasets": {
             m.dataset_id: {

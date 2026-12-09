@@ -23,6 +23,12 @@ useHead({ title: () => t('methodology.title') })
       <li>{{ t('methodology.trade4') }}</li>
     </ul>
     <p class="note">{{ t('methodology.license') }}</p>
+    <h2>{{ t('methodology.pricesTitle') }}</h2>
+    <ul>
+      <li>{{ t('methodology.prices1') }}</li>
+      <li>{{ t('methodology.prices2') }}</li>
+    </ul>
+    <p class="note">{{ t('methodology.prices3') }}</p>
     <h2>{{ t('methodology.mapTitle') }}</h2>
     <p>
       {{ t('methodology.map') }}

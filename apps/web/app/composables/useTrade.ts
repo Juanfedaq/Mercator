@@ -107,13 +107,18 @@ export function useTrade() {
       .sort((a, b) => b.value - a.value)
   })
 
-  /** Ano com cobertura abaixo do limiar (países ainda não reportaram). */
+  /**
+   * Ano recente ainda incompleto: depois do ano de maior cobertura e abaixo do limiar.
+   * Anos antigos com menos países não são "parciais": aquela é a cobertura final deles.
+   */
   function isPartial(y: number) {
     const p = product.value
     const thr = index.value?.partialThreshold ?? 0.9
     if (!p) return false
-    const best = Math.max(...Object.values(p.coverage))
-    return (p.coverage[String(y)] ?? 0) < thr * best
+    const entries = Object.entries(p.coverage).map(([k, n]) => [Number(k), n] as const)
+    const best = Math.max(...entries.map(([, n]) => n))
+    const bestYear = Math.max(...entries.filter(([, n]) => n === best).map(([k]) => k))
+    return y > bestYear && (p.coverage[String(y)] ?? 0) < thr * best
   }
 
   function dataset(id?: string) {

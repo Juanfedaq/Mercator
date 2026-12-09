@@ -20,3 +20,24 @@ export function formatShare(part: number, total: number, locale: string): string
 export function formatDate(iso: string, locale: string): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(iso))
 }
+
+export function formatPrice(v: number, locale: string): string {
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: v >= 1000 ? 0 : 2,
+    minimumFractionDigits: v >= 1000 ? 0 : 2,
+  }).format(v)
+}
+
+export function formatChange(r: number, locale: string): string {
+  return new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' }).format(r)
+}
+
+/** "2026-11" → "nov. de 2026" / "Nov 2026" */
+export function formatMonth(ym: string, locale: string): string {
+  const [y, m] = ym.split('-').map(Number)
+  return new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(Date.UTC(y!, m! - 1, 1)),
+  )
+}

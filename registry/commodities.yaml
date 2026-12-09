@@ -1,7 +1,8 @@
 # Liga as classificações de cada fonte a um commodity_id comum (ver docs/architecture.md).
 # Comércio é organizado POR CÓDIGO HS: cada código é um "produto" próprio no site.
 # A descrição oficial (inglês) de cada código vem da referência HS do UN Comtrade no publish.
-# Códigos de produção e preço: "TODO verify" até os conectores dessas fontes existirem.
+# Preços: nomes EXATOS das colunas da aba "Monthly Prices" do Pink Sheet (conferidos em 2026-12-09).
+# Produção: "TODO" até os conectores dessas fontes existirem.
 
 commodities:
   - id: coffee
@@ -10,7 +11,7 @@ commodities:
       - hs: "0901"
         name: { pt: Café, en: Coffee }
     production: { faostat_item: TODO }
-    prices: { wb-pinksheet: [TODO arabica, TODO robusta] }
+    prices: { wb-pinksheet: ["Coffee, Arabica", "Coffee, Robusta"] }
 
   - id: soybeans
     name: { pt: Soja, en: Soybeans }
@@ -18,7 +19,7 @@ commodities:
       - hs: "1201"
         name: { pt: Soja em grão, en: Soya beans }
     production: { faostat_item: TODO }
-    prices: { wb-pinksheet: [TODO] }
+    prices: { wb-pinksheet: ["Soybeans"] }
 
   - id: crude-oil
     name: { pt: Petróleo bruto, en: Crude oil }
@@ -26,7 +27,7 @@ commodities:
       - hs: "2709"
         name: { pt: Petróleo bruto, en: Crude petroleum }
     production: { eia_series: TODO }
-    prices: { wb-pinksheet: [TODO brent, TODO wti] }
+    prices: { wb-pinksheet: ["Crude oil, Brent", "Crude oil, WTI"] }
 
   - id: iron-ore
     name: { pt: Minério de ferro, en: Iron ore }
@@ -34,7 +35,7 @@ commodities:
       - hs: "2601"
         name: { pt: Minério de ferro, en: Iron ore }
     production: { usgs_mcs: TODO }
-    prices: { wb-pinksheet: [TODO] }
+    prices: { wb-pinksheet: ["Iron ore, cfr spot"] }
 
   - id: copper
     name: { pt: Cobre, en: Copper }
@@ -44,4 +45,4 @@ commodities:
       - hs: "7403"
         name: { pt: Cobre refinado, en: Refined copper }
     production: { usgs_mcs: TODO }
-    prices: { wb-pinksheet: [TODO] }
+    prices: { wb-pinksheet: ["Copper"] }

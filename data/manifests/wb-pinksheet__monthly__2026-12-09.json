@@ -1,0 +1,19 @@
+{
+  "dataset_id": "wb-pinksheet:monthly:2026-12-09",
+  "source_id": "wb-pinksheet",
+  "title": "World Bank Commodity Price Data (The Pink Sheet), monthly prices",
+  "public_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+  "retrieved_at": "2026-12-09T15:04:38+00:00",
+  "query": {
+    "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+    "page": "https://www.worldbank.org/en/research/commodity-markets",
+    "edition": "74e8be41ceb20fa0da750cda2f6b9e4e-0050012026"
+  },
+  "files": [
+    {
+      "path": "data/raw/wb-pinksheet/monthly__2026-12-09.xlsx",
+      "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "bytes": 588632
+    }
+  ]
+}

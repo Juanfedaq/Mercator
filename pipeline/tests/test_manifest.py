@@ -42,3 +42,10 @@ def test_default_year_skips_partial():
 
     assert default_year({2022: 150, 2023: 148, 2024: 100}) == 2023
     assert default_year({2023: 100, 2024: 95}) == 2024
+
+
+def test_default_year_old_low_coverage_is_not_partial():
+    from mercator_pipeline.sources.comtrade.publish import default_year
+
+    # 2020 tem menos países, mas é anterior ao melhor ano: não é "parcial"
+    assert default_year({2020: 79, 2023: 91, 2024: 83}) == 2024

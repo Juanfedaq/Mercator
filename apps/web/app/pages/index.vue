@@ -1,10 +1,13 @@
 <script setup lang="ts">
-// Visão mundial: o cartão de insight. Os limites da legenda vêm do layout (mesmos do mapa).
+// Visão mundial: cartão da camada ativa. Os limites da legenda vêm do layout (mesmos do mapa).
 const breaks = inject<Ref<number[]>>('mapBreaks', ref([]))
 const layer = useLayer()
 </script>
 
 <template>
-  <InsightCard v-if="layer === 'trade'" :breaks="breaks" />
-  <div v-else />
+  <Transition name="fade" mode="out-in">
+    <InsightCard v-if="layer === 'trade'" :breaks="breaks" />
+    <PriceCard v-else-if="layer === 'prices'" />
+    <div v-else />
+  </Transition>
 </template>

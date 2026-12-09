@@ -28,7 +28,8 @@
       "x": "Principais destinos",
       "m": "Principais origens"
     },
-    "noReport": "Sem dado reportado para {product} em {year}."
+    "noReport": "Sem dado reportado para {product} em {year}.",
+    "priceNote": "Preço de referência mundial: o mesmo para todos os países."
   },
   "methodology": {
     "title": "Metodologia",
@@ -44,7 +45,11 @@
     "trade2": "Mostramos o que cada país reportou. Não estimamos países que não reportaram (dados espelho). Um país sem cor não reportou aquele produto naquele ano.",
     "trade3": "Algumas áreas seguem a convenção do Comtrade: “EUA” inclui Porto Rico e Ilhas Virgens; “França” inclui Mônaco; Taiwan aparece como “Other Asia, nes”.",
     "trade4": "O link “verificar” abre a consulta pública da API do Comtrade que retorna exatamente aquele número.",
-    "license": "Fonte: UN Comtrade. Publicamos apenas agregados e indicadores derivados (totais, rankings, participações), conforme a política de uso da ONU."
+    "license": "Fonte: UN Comtrade. Publicamos apenas agregados e indicadores derivados (totais, rankings, participações), conforme a política de uso da ONU.",
+    "pricesTitle": "Preços (Banco Mundial · Pink Sheet)",
+    "prices1": "Preços mensais em dólares correntes (nominais), publicados pelo Banco Mundial a partir de bolsas e organismos como LME e OIC. São referências mundiais, não preços pagos por cada país.",
+    "prices2": "Algumas séries mudaram de definição: o minério de ferro passou de contrato anual para preço spot (China, 62% Fe) em dez/2008, e a soja mudou de mercado de referência em 2021 e em 2025. A definição oficial de cada série aparece no cartão.",
+    "prices3": "Licença CC BY 4.0. Fonte: World Bank Commodity Price Data (The Pink Sheet)."
   },
   "source": {
     "label": "Fonte",
@@ -74,5 +79,19 @@
   },
   "tip": {
     "share": "{share} do mundo"
+  },
+  "unit": {
+    "kg": "US$/kg",
+    "mt": "US$/t",
+    "bbl": "US$/barril",
+    "dmtu": "US$/dmtu"
+  },
+  "prices": {
+    "label": "Preço internacional",
+    "eyebrow": "Preço internacional · mensal",
+    "yoy": "em 12 meses",
+    "yearAvg": "Média de {year}",
+    "definition": "Definição oficial da série",
+    "none": "Ainda não há série de preço para este produto."
   }
 }

@@ -88,4 +88,6 @@ PARTIAL = 0.9  # ano com menos de 90% dos reporters do melhor ano = "parcial"
 def default_year(cov: dict[int, int], threshold: float = PARTIAL) -> int:
     """Ano mais recente cuja cobertura é ≥ 90% da melhor — evita abrir num ano ainda incompleto."""
     best = max(cov.values())
-    return max(y for y, n in cov.items() if n >= threshold * best)
+    best_year = max(y for y, n in cov.items() if n == best)
+    # anos após o de maior cobertura e abaixo do limiar ainda estão chegando: não abrir neles
+    return max(y for y, n in cov.items() if y <= best_year or n >= threshold * best)

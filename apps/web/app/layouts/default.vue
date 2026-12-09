@@ -58,7 +58,7 @@ function onSelect(iso3: string) {
     <WorldMap
       :selected="selected"
       :panel-open="panelOpen"
-      :side-card="layer === 'trade'"
+      :side-card="layer !== 'production'"
       :fills="fills"
       @select="onSelect"
     >

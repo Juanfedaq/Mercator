@@ -28,7 +28,8 @@
       "x": "Top destinations",
       "m": "Top origins"
     },
-    "noReport": "No reported data for {product} in {year}."
+    "noReport": "No reported data for {product} in {year}.",
+    "priceNote": "World reference price: the same for every country."
   },
   "methodology": {
     "title": "Methodology",
@@ -44,7 +45,11 @@
     "trade2": "We show what each country reported. We do not estimate non-reporting countries (mirror data). A country without color did not report that product in that year.",
     "trade3": "Some areas follow Comtrade conventions: “USA” includes Puerto Rico and the US Virgin Islands; “France” includes Monaco; Taiwan appears as “Other Asia, nes”.",
     "trade4": "The “verify” link opens the public Comtrade API query that returns exactly that number.",
-    "license": "Source: UN Comtrade. We publish only aggregates and derived indicators (totals, rankings, shares), in line with the UN’s data use policy."
+    "license": "Source: UN Comtrade. We publish only aggregates and derived indicators (totals, rankings, shares), in line with the UN’s data use policy.",
+    "pricesTitle": "Prices (World Bank · Pink Sheet)",
+    "prices1": "Monthly prices in current (nominal) US dollars, published by the World Bank from exchanges and bodies such as the LME and ICO. They are world benchmarks, not prices paid by each country.",
+    "prices2": "Some series changed definition: iron ore moved from annual contract to spot (China, 62% Fe) in Dec 2008, and soybeans changed reference market in 2021 and 2025. Each series’ official definition is shown on the card.",
+    "prices3": "License CC BY 4.0. Source: World Bank Commodity Price Data (The Pink Sheet)."
   },
   "source": {
     "label": "Source",
@@ -74,5 +79,19 @@
   },
   "tip": {
     "share": "{share} of world"
+  },
+  "unit": {
+    "kg": "$/kg",
+    "mt": "$/t",
+    "bbl": "$/bbl",
+    "dmtu": "$/dmtu"
+  },
+  "prices": {
+    "label": "International price",
+    "eyebrow": "International price · monthly",
+    "yoy": "over 12 months",
+    "yearAvg": "{year} average",
+    "definition": "Official series definition",
+    "none": "No price series for this product yet."
   }
 }

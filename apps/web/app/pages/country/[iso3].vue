@@ -6,6 +6,15 @@ const route = useRoute()
 const localePath = useLocalePath()
 const countryName = useCountryName()
 const { slice, product, year, verifyUrl } = useTrade()
+const layer = useLayer()
+// a seção da camada ativa vem primeiro
+const order = (l: string) => (l === layer.value ? 0 : l === 'trade' ? 1 : l === 'prices' ? 2 : 3)
+const { prices, series: priceSeries, load: loadPrices, yearAverage } = usePrices()
+onMounted(loadPrices)
+const priceUnit = computed(() => (priceSeries.value[0] ? t(`unit.${priceSeries.value[0].unit}`) : ''))
+const priceAvg = computed(() =>
+  priceSeries.value.map((s) => ({ s, avg: year.value ? yearAverage(s, year.value) : undefined })),
+)
 const lang = computed(() => (locale.value === 'en' ? 'en' : 'pt'))
 
 const iso3 = computed(() => String(route.params.iso3).toUpperCase())
@@ -54,7 +63,8 @@ function partnerName(code: string) {
     <template #eyebrow>{{ t('country.eyebrow') }} · <span class="mono">{{ iso3 }}</span></template>
     <template #title>{{ name }}</template>
 
-    <section class="card" style="--dot: var(--series-1); --i: 0">
+    <div class="sections">
+    <section class="card" :style="{ '--dot': 'var(--series-1)', '--i': order('trade'), order: order('trade') }">
       <h2>
         <span class="dot" aria-hidden="true" />{{ t('country.trade') }}
         <small v-if="product">{{ product.name[lang] }} · <span class="num">{{ year }}</span></small>
@@ -91,22 +101,36 @@ function partnerName(code: string) {
       <div v-else class="sk" />
     </section>
 
-    <section
-      v-for="(s, i) in ['production', 'prices']"
-      :key="s"
-      class="card"
-      :style="{ '--dot': i === 0 ? 'var(--series-2)' : 'var(--series-3)', '--i': i + 1 }"
-    >
-      <h2><span class="dot" aria-hidden="true" />{{ t(`country.${s}`) }}</h2>
+    <section class="card" :style="{ '--dot': 'var(--series-3)', '--i': order('prices'), order: order('prices') }">
+      <h2>
+        <span class="dot" aria-hidden="true" />{{ t('country.prices') }}
+        <small v-if="product">{{ product.name[lang] }}</small>
+      </h2>
+      <template v-if="prices && priceSeries.length">
+        <p class="meta">{{ t('country.priceNote') }}</p>
+        <div v-for="{ s, avg } in priceAvg" :key="s.id" class="price-row">
+          <span class="label">{{ priceSeries.length > 1 ? shortName(s.name) : s.name }} · <span class="num">{{ year }}</span></span>
+          <span class="num"><strong>{{ avg !== undefined ? formatPrice(avg, locale) : '—' }}</strong> {{ priceUnit }}</span>
+        </div>
+        <PriceChart :series="priceSeries" :highlight-year="year" :unit-label="priceUnit" :height="140" />
+        <SourceLink :dataset-id="prices.dataset_id" />
+      </template>
+      <p v-else-if="prices" class="empty">{{ t('prices.none') }}</p>
+      <div v-else class="sk" />
+    </section>
+
+    <section class="card" :style="{ '--dot': 'var(--series-2)', '--i': order('production'), order: order('production') }">
+      <h2><span class="dot" aria-hidden="true" />{{ t('country.production') }}</h2>
       <p class="empty">{{ t('country.comingSoon') }}</p>
     </section>
+    </div>
   </AppPanel>
 </template>
 
 <style scoped>
+.sections { display: flex; flex-direction: column; gap: 10px; }
 .card {
   padding: 14px 16px;
-  margin-bottom: 10px;
   border-radius: var(--radius-m);
   background: var(--surface-2);
   box-shadow: inset 0 0 0 1px var(--border);
@@ -145,6 +169,8 @@ a.pname:hover { color: var(--accent); }
   transform: scaleX(var(--w));
   transition: transform var(--dur-slow) var(--ease-out);
 }
+.price-row { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0; font-size: 13px; }
+.price-row .label { font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--text-secondary); }
 .empty { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
 .sk {
   height: 120px;

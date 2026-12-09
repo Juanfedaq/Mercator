@@ -33,7 +33,7 @@ onBeforeUnmount(stop)
 
 <template>
   <div class="dock glass" role="group" :aria-label="t('dock.label')">
-    <template v-if="layer === 'trade' && index">
+    <template v-if="layer !== 'production' && index">
       <div class="products" role="radiogroup" :aria-label="t('dock.product')">
         <button
           v-for="p in index.products"
@@ -48,9 +48,9 @@ onBeforeUnmount(stop)
         </button>
       </div>
 
-      <div class="divider" />
+      <div v-if="layer === 'trade'" class="divider" />
 
-      <div class="flows seg" role="radiogroup" :aria-label="t('dock.flow')">
+      <div v-if="layer === 'trade'" class="flows seg" role="radiogroup" :aria-label="t('dock.flow')">
         <span class="seg-indicator" :style="{ transform: `translateX(${flow === 'x' ? 0 : 100}%)` }" />
         <button role="radio" :aria-checked="flow === 'x'" :class="{ active: flow === 'x' }" @click="set({ flow: 'x' })">
           {{ t('flow.x') }}
@@ -85,7 +85,7 @@ onBeforeUnmount(stop)
       </div>
     </template>
 
-    <p v-else-if="layer !== 'trade'" class="soon">{{ t('dock.soon') }}</p>
+    <p v-else-if="layer === 'production'" class="soon">{{ t('dock.soon') }}</p>
     <div v-else class="skeleton" />
   </div>
 </template>
