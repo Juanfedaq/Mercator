@@ -36,6 +36,8 @@ retorna o número exato de um país.
 - Códigos de país em **M49**, não ISO numérico (EUA = 842, França = 251, Índia = 699). Converter com `Reporters.json`.
 - Áreas especiais: "USA" inclui Porto Rico e Ilhas Virgens; "France" inclui Mônaco; Taiwan = "Other Asia, nes"
   (490, ISO3 `S19`, marcado como grupo). Parceiros "Areas, nes" (`_X`), "Free Zones" (`X2`).
+  O site traduz esses códigos não-ISO em `countryNames` do i18n (PT/EN); o rótulo da fonte fica como fallback.
+  Código novo aparecendo em `labels` → acrescentar a tradução lá.
 - Sem `partner2Code=0&customsCode=C00&motCode=0`, a resposta traz desdobramentos e a soma duplica.
 - Campos `*Desc` e `*ISO` vêm `null` na API de dados: usar as tabelas de referência.
 - `netWgt` pode ser 0/nulo (tratado como sem peso).

@@ -137,7 +137,17 @@
     "COD": "DR Congo",
     "COG": "Republic of the Congo",
     "HKG": "Hong Kong",
-    "MAC": "Macao"
+    "MAC": "Macao",
+    "A59": "Other North & Central America (n.e.s.)",
+    "A79": "LAIA (n.e.s.)",
+    "E19": "Other Europe (n.e.s.)",
+    "F19": "Other Africa (n.e.s.)",
+    "O19": "Other Oceania (n.e.s.)",
+    "S19": "Other Asia (n.e.s.)",
+    "X1": "Bunkers (ship and aircraft supplies)",
+    "X2": "Free zones",
+    "XX": "Special categories",
+    "_X": "Areas not specified"
   },
   "groups": {
     "agriculture": "Agriculture",

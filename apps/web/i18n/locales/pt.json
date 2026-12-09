@@ -137,7 +137,17 @@
     "COD": "RD do Congo",
     "COG": "República do Congo",
     "HKG": "Hong Kong",
-    "MAC": "Macau"
+    "MAC": "Macau",
+    "A59": "Outros da América do Norte e Central (n.e.)",
+    "A79": "ALADI (n.e.)",
+    "E19": "Outros da Europa (n.e.)",
+    "F19": "Outros da África (n.e.)",
+    "O19": "Outros da Oceania (n.e.)",
+    "S19": "Outros da Ásia (n.e.)",
+    "X1": "Bunkers (abastecimento de navios e aviões)",
+    "X2": "Zonas francas",
+    "XX": "Categorias especiais",
+    "_X": "Áreas não especificadas"
   },
   "groups": {
     "agriculture": "Agricultura",
