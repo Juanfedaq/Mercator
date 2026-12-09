@@ -72,7 +72,8 @@
       "publicDomain": "public domain",
       "attribution": "free use with source citation",
       "unverified": "licence to be verified"
-    }
+    },
+    "trade5": "When a country is open in the trade layer, arcs link it to its 5 largest partners in the chosen flow (the line is drawn from origin to destination; its width follows the value). These are the partners reported by that country."
   },
   "source": {
     "label": "Source",

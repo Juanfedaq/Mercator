@@ -126,3 +126,19 @@ O que pesava e as regras que ficaram:
 - **Nunca `filter` em `.country`** (o `brightness` do hover repintava o país inteiro; Rússia e Canadá são enormes).
   Hover = contorno desenhado por cima (halo escuro + traço claro), visível em país claro e escuro.
 - O `backdrop-filter` dos painéis foi medido e não pesa aqui.
+- **Duas camadas SVG** (WorldMap.vue): países embaixo; contornos de hover/seleção e arcos numa `<svg class="overlay">`
+  por cima, com `will-change: transform`. Mudar o hover não repinta os 241 países.
+- **Nada de `opacity` nem `filter` por país**: o escurecimento dos não selecionados usa `fill-opacity`; o brilho da
+  seleção é um traço largo translúcido (não `drop-shadow`).
+- **Painel grande sem `backdrop-filter`** (fundo 94% opaco): com o painel aberto, o desfoque dessa área dobrava
+  as travadas. O vidro fica para barra, dock e tooltip, que são pequenos.
+- Com CPU normal: 60 fps em hover, câmera e troca de ano, com painel e arcos abertos (2026-12-09).
+
+## Arcos de fluxo
+- Comércio, país aberto: arcos até os 5 maiores parceiros do fluxo atual (exportação sai do país, importação
+  chega). Espessura ∝ √(valor/maior), 1,25–4,5 px; traço claro com halo escuro (legível no branco e no azul).
+- Curva quadrática no plano do mapa (não grande círculo: não quebra no antimeridiano), "para cima".
+- Âncora = centróide do maior polígono do país; a câmera enquadra país + parceiros.
+- O desenho anima da origem ao destino (a direção do fluxo é o próprio traço). Sem `vector-effect` nos arcos:
+  com `non-scaling-stroke` o Chrome picota o tracejado da animação no zoom; a espessura em px é convertida
+  para unidades do mapa. `prefers-reduced-motion`: arcos aparecem prontos.

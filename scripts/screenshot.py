@@ -19,7 +19,7 @@ async def main(url: str, out: str, w: int = 1440, h: int = 860, hover: str | Non
         page = await browser.new_page(viewport={"width": w, "height": h})
         page.on("pageerror", lambda e: print("pageerror:", e))
         await page.goto(url)
-        await page.wait_for_timeout(2500)  # fade de entrada do mapa + câmera
+        await page.wait_for_timeout(int(__import__("os").environ.get("WAIT","2500")))  # fade de entrada do mapa + câmera
         if hover:
             x, y = map(int, hover.split(","))
             await page.mouse.move(x - 60, y - 60)  # o hover só dispara com movimento real

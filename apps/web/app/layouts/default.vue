@@ -37,6 +37,15 @@ const fills = computed<Record<string, string>>(() => {
 })
 const rankOf = computed(() => new Map(active.value.ranking.map((r, i) => [r.iso3, i + 1])))
 
+// arcos: país selecionado ↔ 5 maiores parceiros do fluxo atual (exportação: sai do país; importação: chega)
+const arcs = computed(() => {
+  const sel = selected.value
+  if (layer.value !== 'trade' || !sel) return []
+  const partners = (slice.value?.countries[sel]?.[`${flow.value}p`] ?? []).filter(([p]) => /^[A-Z]{3}$/.test(p))
+  const max = partners[0]?.[1] || 1
+  return partners.map(([p, v]) => ({ from: flow.value === 'x' ? sel : p, to: flow.value === 'x' ? p : sel, w: v / max }))
+})
+
 function tip(iso3?: string) {
   if (layer.value === 'production') return prodTip(iso3)
   const s = slice.value
@@ -88,15 +97,19 @@ function onSelect(iso3: string) {
       :side-card="true"
       :fills="fills"
       :choropleth="layer !== 'prices'"
+      :arcs="arcs"
       @select="onSelect"
     >
       <template #tooltip="{ iso3 }">
-        <template v-if="tip(iso3)">
-          <p v-if="tip(iso3)!.empty" class="tip-empty">{{ tip(iso3)!.label }}</p>
-          <p v-else class="tip-row num">
-            <strong>{{ tip(iso3)!.value }}</strong>
-            <span>{{ t('tip.share', { share: tip(iso3)!.share }) }} · #{{ tip(iso3)!.rank }}</span>
-          </p>
+        <!-- v-for de 1 item = calcula tip() uma vez por movimento do mouse, não cinco -->
+        <template v-for="tp in [tip(iso3)]" :key="iso3">
+          <template v-if="tp">
+            <p v-if="tp.empty" class="tip-empty">{{ tp.label }}</p>
+            <p v-else class="tip-row num">
+              <strong>{{ tp.value }}</strong>
+              <span>{{ t('tip.share', { share: tp.share }) }} · #{{ tp.rank }}</span>
+            </p>
+          </template>
         </template>
       </template>
     </WorldMap>

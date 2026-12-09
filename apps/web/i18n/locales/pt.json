@@ -72,7 +72,8 @@
       "publicDomain": "domínio público",
       "attribution": "uso livre com citação da fonte",
       "unverified": "licença a verificar"
-    }
+    },
+    "trade5": "Ao abrir um país na camada de comércio, arcos ligam o país aos seus 5 maiores parceiros no fluxo escolhido (o traço sai da origem e chega ao destino; a espessura acompanha o valor). São os parceiros declarados pelo próprio país."
   },
   "source": {
     "label": "Fonte",

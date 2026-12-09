@@ -51,6 +51,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   border-radius: var(--radius-l);
   overflow: hidden;
 }
+/* Painel grande: sem backdrop-filter (medido: o desfoque de uma área desse tamanho dobrava as travadas do hover
+   no mapa com o painel aberto). Fundo quase opaco no lugar; o vidro fica para barra, dock e tooltip. */
+.panel.glass {
+  background: rgb(15 19 27 / 0.94);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 .head {
   display: flex;
   align-items: flex-start;
