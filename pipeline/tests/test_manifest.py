@@ -49,3 +49,21 @@ def test_default_year_old_low_coverage_is_not_partial():
 
     # 2020 tem menos países, mas é anterior ao melhor ano: não é "parcial"
     assert default_year({2020: 79, 2023: 91, 2024: 83}) == 2024
+
+
+def test_comtrade_stale_only_recent_years():
+    from mercator_pipeline.sources.comtrade.connector import is_stale
+
+    m = Manifest(
+        dataset_id="comtrade:x:2026-10-01",
+        source_id="comtrade",
+        title="t",
+        public_url="https://x",
+        retrieved_at="2026-10-01T00:00:00+00:00",
+    )
+    now = datetime(2026, 12, 9, tzinfo=UTC)
+    assert is_stale(m, 2025, 30, now) is True  # recente e velho: rebaixa
+    assert is_stale(m, 2024, 30, now) is True
+    assert is_stale(m, 2022, 30, now) is False  # antigo: não muda mais
+    assert is_stale(m, 2025, 90, now) is False  # ainda dentro do prazo
+    assert is_stale(m, 2025, None, now) is False

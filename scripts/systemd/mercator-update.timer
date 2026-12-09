@@ -1,0 +1,10 @@
+[Unit]
+Description=Mercator: atualização mensal (dia 6, depois do Pink Sheet)
+
+[Timer]
+OnCalendar=*-*-06 10:00
+Persistent=true
+RandomizedDelaySec=30m
+
+[Install]
+WantedBy=timers.target

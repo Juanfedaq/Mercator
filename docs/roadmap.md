@@ -9,7 +9,7 @@
 - [ ] JSON Schema das fatias publicadas (formato atual: `pipeline/.../comtrade/publish.py`)
 - [x] Script de deploy (`scripts/deploy.sh`)
 - [x] Configurar o host SSH da Hostinger e colocar a primeira página no ar (2026-12-09)
-- [ ] CI (GitHub Actions): typecheck, testes, `mercator check`
+- [x] CI (GitHub Actions): typecheck, testes, `mercator check`
 
 ## Fase 1: MVP: "5 commodities, 3 camadas"
 Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yaml`):
@@ -27,8 +27,10 @@ Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yam
 - [x] 16 commodities em 3 grupos (agricultura, energia, metais), 17 produtos de comércio (gás natural em HS6: GNL e gasoso)
 - [x] Paleta de busca: produtos agrupados + busca de países, com teclado (`/`, Ctrl+K)
 
+## Operação ✅
+- [x] Atualização automática mensal (`scripts/update.sh` + timer systemd), publica só se houver dado novo (docs/operations.md)
+
 ## Dívidas conhecidas
-- Automatizar as atualizações (Pink Sheet e EIA mensais; Comtrade, FAOSTAT e USGS anuais): agendamento ou CI.
 - Minérios com só 2 anos (limite do MCS). Ideia: histórico via USGS Minerals Yearbook.
 - Na camada Preços o mapa fica neutro. Ideia: destacar os mercados de referência (LME, Nova York…).
 - Países não são focáveis pelo teclado no mapa; a busca (`/`) é o caminho acessível até eles.

@@ -1,0 +1,26 @@
+{
+  "dataset_id": "comtrade:hs1701-m-2025:2026-12-09",
+  "source_id": "comtrade",
+  "title": "UN Comtrade: HS 1701, imports, 2025 (all reporters × partners)",
+  "public_url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?cmdCode=1701&flowCode=M&period=2025&partner2Code=0&customsCode=C00&motCode=0&partnerCode=0",
+  "retrieved_at": "2026-12-09T17:57:25+00:00",
+  "query": {
+    "endpoint": "https://comtradeapi.un.org/data/v1/get/C/A/HS",
+    "params": {
+      "cmdCode": "1701",
+      "flowCode": "M",
+      "period": "2025",
+      "partner2Code": "0",
+      "customsCode": "C00",
+      "motCode": "0"
+    },
+    "records": 3855
+  },
+  "files": [
+    {
+      "path": "data/raw/comtrade/hs1701-m-2025__2026-12-09.json",
+      "sha256": "1fb810da747edd38ae71442b0c3c60ffb0c34c88b2be4b65c3aa8fb5c30af169",
+      "bytes": 3465786
+    }
+  ]
+}

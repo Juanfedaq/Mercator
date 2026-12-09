@@ -25,6 +25,11 @@ def cmd_check(_: argparse.Namespace) -> int:
 
 
 def _years(spec: str) -> list[int]:
+    if spec == "recent":  # os 5 últimos anos completos
+        from datetime import date
+
+        y = date.today().year
+        return list(range(y - 5, y))
     if "-" in spec:
         a, b = spec.split("-")
         return list(range(int(a), int(b) + 1))
@@ -74,7 +79,9 @@ def cmd_fetch(args: argparse.Namespace) -> int:
         for p in trade_products():
             for year in _years(args.years):
                 for flow in ("X", "M"):
-                    m = fetch_trade(client, p["hs"], flow, year, refresh=args.refresh)
+                    m = fetch_trade(
+                        client, p["hs"], flow, year, refresh=args.refresh, stale_days=args.stale_days
+                    )
                     print(f"  ✓ {m.dataset_id}  ({m.query.get('records')} registros)")
     return 0
 
@@ -101,8 +108,16 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("check", help="valida registry e manifestos").set_defaults(func=cmd_check)
     f = sub.add_parser("fetch", help="baixa brutos de uma fonte (pula o que já existe)")
     f.add_argument("source")
-    f.add_argument("--years", default="2020-2024", help="ex.: 2020-2024 ou 2022,2023")
+    f.add_argument(
+        "--years", default="2020-2024", help="ex.: 2020-2024, 2022,2023 ou recent (5 últimos anos completos)"
+    )
     f.add_argument("--refresh", action="store_true", help="baixa de novo mesmo se já existir")
+    f.add_argument(
+        "--stale-days",
+        type=int,
+        default=None,
+        help="comtrade: rebaixa os 2 últimos anos se o manifesto tiver mais de N dias (relatórios atrasados)",
+    )
     f.add_argument("--url", help="wb-pinksheet: link da planilha, se a descoberta automática falhar")
     f.set_defaults(func=cmd_fetch)
     sub.add_parser("build", help="normaliza e publica os JSON do site").set_defaults(func=cmd_build)

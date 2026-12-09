@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import time
+from datetime import UTC, datetime
 from urllib.parse import urlencode
 
 import httpx
@@ -92,10 +93,23 @@ def trade_slug(hs: str, flow: str, year: int) -> str:
     return f"hs{hs}-{flow.lower()}-{year}"
 
 
-def fetch_trade(client: httpx.Client, hs: str, flow: str, year: int, refresh: bool = False) -> Manifest:
+def is_stale(m: Manifest, year: int, stale_days: int | None, now: datetime | None = None) -> bool:
+    """Anos recentes ainda recebem relatórios: rebaixa se o manifesto tem mais de `stale_days` dias.
+    Só vale para os 2 últimos anos completos (anos antigos não mudam mais)."""
+    if stale_days is None:
+        return False
+    now = now or datetime.now(UTC)
+    if year < now.year - 2:
+        return False
+    return (now - datetime.fromisoformat(m.retrieved_at)).days > stale_days
+
+
+def fetch_trade(
+    client: httpx.Client, hs: str, flow: str, year: int, refresh: bool = False, stale_days: int | None = None
+) -> Manifest:
     """Todos os reporters × todos os parceiros, para um código HS, fluxo (X/M) e ano."""
     slug = trade_slug(hs, flow, year)
-    if not refresh and (m := _existing(slug)):
+    if not refresh and (m := _existing(slug)) and not is_stale(m, year, stale_days):
         return m
     params = {"cmdCode": hs, "flowCode": flow, "period": str(year), **FIXED}
     content = _get(client, DATA_URL, params)

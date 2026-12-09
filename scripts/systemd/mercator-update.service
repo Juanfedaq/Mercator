@@ -1,0 +1,12 @@
+# Instalação: bash scripts/systemd/install.sh   (ver docs/operations.md)
+[Unit]
+Description=Mercator: atualiza as fontes e publica se houver dado novo
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Projetos/Economy
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/bash scripts/update.sh
+TimeoutStartSec=2h

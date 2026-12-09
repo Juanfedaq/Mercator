@@ -22,6 +22,7 @@ Site: https://juanaquino.com.br/mercator · Repo: github.com/Juanfedaq/Mercator
 - Fichas das fontes (limites, armadilhas, licença): [docs/sources/](docs/sources/)
 - Termos (HS, M49, FOB/CIF, mirror data…): [docs/glossary.md](docs/glossary.md)
 - Fases e próximos passos: [docs/roadmap.md](docs/roadmap.md)
+- Atualização automática, calendário das fontes, CI: [docs/operations.md](docs/operations.md)
 - Convenções específicas: `apps/web/CLAUDE.md` e `pipeline/CLAUDE.md`
 
 ## Como manter a documentação viva
@@ -49,7 +50,8 @@ Pré-requisitos: Node 24 + pnpm (via corepack), uv (Python 3.13), Google Chrome 
 | `pnpm dev` | site em http://localhost:3000/mercator/ |
 | `pnpm typecheck` | checagem de tipos do site |
 | `pnpm build` | gera o site estático em `apps/web/.output/public` |
-| `pnpm deploy` | build + envio via SSH para a Hostinger (pede confirmação do usuário antes) |
+| `pnpm deploy` | build + envio via SSH para a Hostinger |
+| `bash scripts/update.sh [--dry-run]` | baixa todas as fontes e publica só se houver dado novo (roda pelo timer mensal) |
 | `cd pipeline && uv run mercator fetch comtrade --years 2020-2024` | baixa brutos (pula os já baixados; gasta cota da API) |
 | `cd pipeline && uv run mercator fetch wb-pinksheet` | baixa a edição atual do Pink Sheet (mensal) |
 | `cd pipeline && uv run mercator fetch faostat` | baixa o bulk QCL da FAOSTAT (anual; pula se a edição não mudou) |
