@@ -1,6 +1,24 @@
-# Hostinger (Apache): rotas dinâmicas (ex.: /mercator/country/BRA) caem no app SPA.
-RewriteEngine On
-RewriteBase /mercator/
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /mercator/200.html [L]
+# Hostinger (Apache/LiteSpeed) — /mercator
+# As regras de rewrite da raiz não valem dentro desta pasta, então o HTTPS é repetido aqui.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /mercator/
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Rotas dinâmicas (ex.: /mercator/country/BRA) caem no app SPA.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /mercator/200.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/mercator/_nuxt/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <FilesMatch "\.(html|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

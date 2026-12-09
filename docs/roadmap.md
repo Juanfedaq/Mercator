@@ -8,7 +8,7 @@
 - [x] JSON Schema do manifesto (`schema/manifest.schema.json`)
 - [ ] JSON Schema das fatias publicadas (junto com o primeiro conector)
 - [x] Script de deploy (`scripts/deploy.sh`)
-- [ ] Configurar o host SSH da Hostinger e colocar a primeira página no ar
+- [x] Configurar o host SSH da Hostinger e colocar a primeira página no ar (2026-12-09)
 - [ ] CI (GitHub Actions): typecheck, testes, `mercator check`
 
 ## Fase 1: MVP: "5 commodities, 3 camadas"

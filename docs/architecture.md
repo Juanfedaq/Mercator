@@ -63,4 +63,4 @@ app/pages/methodology.vue  painel de metodologia (AppPanel)
 
 ## Deploy
 
-`nuxt generate` → `rsync` via SSH para o host `cantata` (Hostinger). Ver [ADR 0004](decisions/0004-static-hosting-hostinger.md).
+`nuxt generate` → `tar` via SSH (troca atômica) para o host `cantata` (Hostinger). Ver [ADR 0004](decisions/0004-static-hosting-hostinger.md).

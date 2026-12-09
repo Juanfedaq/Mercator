@@ -10,7 +10,7 @@ nesta máquina como host `cantata`.
 ## Decisão
 - O site é **100% estático** (`nuxt generate`) e servido em `https://juanaquino.com.br/mercator`.
 - `app.baseURL = '/mercator/'`.
-- Deploy via `rsync` sobre SSH (host e caminho remoto vêm do `.env`: `DEPLOY_SSH_HOST`, `DEPLOY_REMOTE_PATH`).
+- Deploy via `tar` sobre SSH com troca atômica da pasta (sem depender de rsync) (host e caminho remoto vêm do `.env`: `DEPLOY_SSH_HOST`, `DEPLOY_REMOTE_PATH`).
 
 ## Alternativas consideradas
 - **Servidor Node (SSR/API)**: desnecessário enquanto os dados forem pré-agregados. Pode voltar

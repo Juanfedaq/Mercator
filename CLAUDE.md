@@ -49,7 +49,7 @@ Pré-requisitos: Node 24 + pnpm (via corepack), uv (Python 3.13), Google Chrome 
 | `pnpm dev` | site em http://localhost:3000/mercator/ |
 | `pnpm typecheck` | checagem de tipos do site |
 | `pnpm build` | gera o site estático em `apps/web/.output/public` |
-| `pnpm deploy` | build + rsync para a Hostinger (pede confirmação do usuário antes) |
+| `pnpm deploy` | build + envio via SSH para a Hostinger (pede confirmação do usuário antes) |
 | `cd pipeline && uv run mercator check` | valida registry e manifestos |
 | `cd pipeline && uv run pytest` | testes do pipeline |
 
