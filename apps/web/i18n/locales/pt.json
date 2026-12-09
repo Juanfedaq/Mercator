@@ -51,8 +51,15 @@
     "prices3": "Licença CC BY 4.0. Fonte: World Bank Commodity Price Data (The Pink Sheet).",
     "productionTitle": "Produção (FAOSTAT)",
     "production1": "Produção anual em toneladas, área colhida e produtividade, como a FAO publica a partir do que cada país informa. Quando um país não informa, a FAO estima ou imputa o valor, e o painel do país mostra esse status.",
-    "production2": "O total mundial é o agregado oficial da FAO. A China aparece como China continental; Taiwan, Hong Kong e Macau aparecem separados, como na FAO. Entidades que não existem mais não aparecem no mapa atual.",
-    "production3": "O link “verificar” abre a página do país no FAOSTAT. Licença CC BY 4.0. Citação exigida pela FAO:"
+    "production2": "O total mundial é sempre o agregado oficial da fonte, não a soma dos países. Na FAO, a China aparece como China continental; Taiwan, Hong Kong e Macau aparecem separados. Entidades que não existem mais não aparecem no mapa atual.",
+    "production3": "O link “verificar” abre a página do país no FAOSTAT. Licença CC BY 4.0. Citação exigida pela FAO:",
+    "oilTitle": "Petróleo (EIA)",
+    "oil1": "Produção de petróleo bruto, incluindo condensado de arrendamento, em barris por dia (média anual), da base internacional da EIA (EUA). Não inclui líquidos de gás natural nem biocombustíveis.",
+    "oil2": "O link “verificar” abre a página do país na EIA. Domínio público. Fonte: U.S. Energy Information Administration.",
+    "mineralsTitle": "Minérios e cobre (USGS)",
+    "minerals1": "Do Mineral Commodity Summaries do USGS: minério de ferro em toneladas de minério utilizável; cobre em toneladas de conteúdo de cobre, de mina (para o minério) e de refinaria (para o cobre refinado).",
+    "minerals2": "Cada edição traz só os dois anos mais recentes, e o último é estimado. Só os maiores produtores aparecem por nome; os demais vêm somados em “outros países” e ficam sem cor no mapa. O total mundial é o arredondado da publicação.",
+    "minerals3": "Domínio público (CC0). Citação do data release:"
   },
   "source": {
     "label": "Fonte",
@@ -70,7 +77,7 @@
     "year": "Ano",
     "play": "Animar anos",
     "pause": "Pausar",
-    "soon": "Produção desta commodity chega em breve.",
+    "soon": "Ainda sem dados de produção para este produto.",
     "partial": "Ano parcial: nem todos os países já reportaram"
   },
   "insight": {
@@ -100,19 +107,25 @@
   "production": {
     "label": "Produção mundial",
     "eyebrow": "Produção",
-    "world": "Total mundial da FAO · {n} países produtores",
+    "world": "Total mundial oficial · {n} países produtores",
     "series": "Produção, {from}–{to}",
-    "soon": "Ainda sem dados de produção para esta commodity. Próxima etapa: USGS (minérios e cobre) e EIA (petróleo).",
+    "soon": "Ainda não há dados de produção para este produto.",
     "none": "Sem produção registrada",
     "noneIn": "Sem produção registrada de {product} em {year}.",
     "area": "Área colhida",
     "yield": "Produtividade",
     "flags": {
       "A": "dado oficial",
-      "E": "estimativa da FAO",
+      "E": "estimativa",
       "I": "imputado pela FAO",
       "X": "de organização externa",
       "M": "ausente"
+    },
+    "others": "{value} em “outros países”",
+    "notListed": "Não listado individualmente",
+    "notListedIn": "Não listado individualmente pela fonte em {year}: entra em “outros países”.",
+    "units": {
+      "bbld": "barris/dia"
     }
   }
 }

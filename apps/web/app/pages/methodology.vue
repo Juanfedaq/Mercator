@@ -2,9 +2,10 @@
 const { t } = useI18n()
 useHead({ title: () => t('methodology.title') })
 const { index } = useTrade()
-const faoCitation = computed(
-  () => Object.values(index.value?.datasets ?? {}).find((d) => d.source === 'faostat')?.citation,
-)
+const citation = (source: string) =>
+  Object.values(index.value?.datasets ?? {}).find((d) => d.source === source)?.citation
+const faoCitation = computed(() => citation('faostat'))
+const usgsCitation = computed(() => citation('usgs-mcs'))
 </script>
 
 <template>
@@ -35,6 +36,20 @@ const faoCitation = computed(
     <p class="note">
       {{ t('methodology.production3') }}
       <span v-if="faoCitation" class="cite">{{ faoCitation }}</span>
+    </p>
+    <h2>{{ t('methodology.oilTitle') }}</h2>
+    <ul>
+      <li>{{ t('methodology.oil1') }}</li>
+    </ul>
+    <p class="note">{{ t('methodology.oil2') }}</p>
+    <h2>{{ t('methodology.mineralsTitle') }}</h2>
+    <ul>
+      <li>{{ t('methodology.minerals1') }}</li>
+      <li>{{ t('methodology.minerals2') }}</li>
+    </ul>
+    <p class="note">
+      {{ t('methodology.minerals3') }}
+      <span v-if="usgsCitation" class="cite">{{ usgsCitation }}</span>
     </p>
     <h2>{{ t('methodology.pricesTitle') }}</h2>
     <ul>

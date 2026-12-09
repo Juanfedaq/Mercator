@@ -1,4 +1,4 @@
-"""Bulk QCL (zip) → production/{commodity}.json.
+"""Bulk QCL (zip) → produção (formato comum em ../../production.py).
 
 Licença: CC BY 4.0 (Statistical Database Terms of Use da FAO; ADR 0011).
 Elementos: 5510 Production (t), 5312 Area harvested (ha), 5412 Yield (kg/ha) — todos publicados pela FAO.
@@ -11,21 +11,16 @@ from __future__ import annotations
 import zipfile
 
 import duckdb
-import pycountry
 
 from ... import paths
 from ...manifest import Manifest
+from ...production import START, Series, iso3_from_numeric
 
-ELEMENTS = {"5510": "t", "5312": "ha", "5412": "y"}
-WORLD = "5000"
-CHINA_AGGREGATE = "351"
-START = 2000  # mapa com fronteiras atuais: antes disso há muitas entidades históricas
+ELEMENTS = {"5510": "v", "5312": "ha", "5412": "y"}
+WORLD = 5000
+CHINA_AGGREGATE = 351
 
-
-def m49_to_iso3(code: str) -> str | None:
-    """M49 de país coincide com ISO 3166-1 numérico; entidades históricas não têm ISO3 atual."""
-    c = pycountry.countries.get(numeric=code.lstrip("'").zfill(3))
-    return c.alpha_3 if c else None
+m49_to_iso3 = iso3_from_numeric  # nome antigo, usado nos testes
 
 
 def _csv(manifest: Manifest) -> str:
@@ -58,46 +53,44 @@ def load(con: duckdb.DuckDBPyConnection, manifest: Manifest, items: list[str]) -
     )
 
 
-def build_production(con: duckdb.DuckDBPyConnection, manifest: Manifest, commodity: str, item: str) -> dict:
+def build_production(
+    con: duckdb.DuckDBPyConnection,
+    manifest: Manifest,
+    commodity: str,
+    item: str,
+    series_id: str | None = None,
+) -> dict:
     rows = con.execute(
         """select area, m49, name, element, year, value, flag, item_name from fao_qcl
            where item = ? and value is not null order by year""",
         [item],
     ).fetchall()
-    years = sorted({r[4] for r in rows if str(r[0]) == WORLD and r[3] == "5510"})
-    idx = {y: i for i, y in enumerate(years)}
-    world = [None] * len(years)
-    countries: dict[str, dict] = {}
+    years = sorted({r[4] for r in rows if r[0] == WORLD and r[3] == "5510"})
+    s = Series(
+        id=series_id or commodity,
+        commodity=commodity,
+        source="faostat",
+        dataset_id=manifest.dataset_id,
+        code=f"FAO {item}",
+        name=rows[0][7] if rows else "",
+        unit="t",
+        years=years,
+    )
     skipped: set[str] = set()
     for area, m49, name, element, year, value, flag, _ in rows:
-        if year not in idx:
+        key = ELEMENTS[element]
+        if area == WORLD:
+            if key == "v":
+                s.world[year] = value
             continue
-        if str(area) == WORLD and element == "5510":
-            world[idx[year]] = round(value)
+        if area >= 5000 or area == CHINA_AGGREGATE:
             continue
-        if area >= 5000 or str(area) == CHINA_AGGREGATE:
-            continue
-        iso3 = m49_to_iso3(m49)
+        iso3 = iso3_from_numeric(m49)
         if not iso3:
             skipped.add(name)
             continue
-        c = countries.setdefault(iso3, {"ac": area, "t": [None] * len(years), "f": [""] * len(years)})
-        key = ELEMENTS[element]
-        if key == "t":
-            c["t"][idx[year]] = round(value)
-            c["f"][idx[year]] = flag or ""
-        else:
-            c.setdefault(key, [None] * len(years))[idx[year]] = round(value)
-    for c in countries.values():
-        c["f"] = "".join(f or "-" for f in c["f"])  # um caractere por ano
+        s.extra[iso3] = {"ac": area}
+        s.put(iso3, year, value, key, flag or "")
     if skipped:
         print(f"  · {commodity}: entidades sem ISO3 atual ignoradas: {', '.join(sorted(skipped))}")
-    return {
-        "commodity": commodity,
-        "dataset_id": manifest.dataset_id,
-        "item": {"code": item, "name": rows[0][7] if rows else None},
-        "units": {"t": "t", "ha": "ha", "y": "kg/ha"},
-        "years": years,
-        "world": world,
-        "countries": countries,
-    }
+    return s.to_json()

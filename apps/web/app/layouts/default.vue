@@ -55,12 +55,12 @@ function prodTip(iso3?: string) {
   const d = prod.data.value
   const i = prod.yi.value
   if (!d || i < 0) return undefined
-  const v = iso3 ? d.countries[iso3]?.t[i] : undefined
-  if (!v) return { empty: true as const, label: t('production.none') }
+  const v = iso3 ? d.countries[iso3]?.v[i] : undefined
+  if (!v) return { empty: true as const, label: prod.others.value ? t('production.notListed') : t('production.none') }
   const w = prod.world.value
   return {
     empty: false as const,
-    value: formatT(v, locale.value),
+    value: prod.format(v),
     share: w ? formatShare(v, w, locale.value) : '—',
     rank: rankOf.value.get(iso3!),
   }

@@ -29,17 +29,16 @@ sources:
     layer: production
     kind: primary
     homepage: https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries
-    license: TODO verify (US public domain expected)
+    license: CC0 1.0 (data release do MCS no ScienceBase; ADR 0012)
     doc: docs/sources/usgs-mcs.md
 
   - id: eia
-    name: EIA Open Data
+    name: EIA International Energy Data
     publisher: U.S. Energy Information Administration
     layer: production
     kind: primary
-    homepage: https://www.eia.gov/opendata/
-    license: TODO verify (US public domain expected)
-    auth_env: [EIA_API_KEY]
+    homepage: https://www.eia.gov/international/data/world
+    license: 'Domínio público (EIA Copyrights and Reuse); citar "Source: U.S. Energy Information Administration" (ADR 0012)'
     doc: docs/sources/eia.md
 
   - id: wb-pinksheet

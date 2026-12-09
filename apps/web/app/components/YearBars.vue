@@ -75,6 +75,7 @@ const tipValue = computed(() => {
   height: 100%;
   display: flex;
   align-items: flex-end;
+  justify-content: center;
   padding: 0 1px; /* 2px de respiro entre barras */
   border: 0;
   background: none;
@@ -84,6 +85,7 @@ const tipValue = computed(() => {
 .col:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; border-radius: 2px; }
 .bar {
   width: 100%;
+  max-width: 28px; /* poucos anos (USGS): barras finas, não blocos */
   height: calc(var(--v) * 100%);
   min-height: 1px;
   border-radius: 4px 4px 0 0;

@@ -1,20 +1,25 @@
-// Produção publicada pelo pipeline (data/production/{commodity}.json). Formato: pipeline/.../faostat/publish.py
-// O ano é o mesmo parâmetro da URL (?year=) do comércio; aqui vale a faixa de anos da produção.
+// Produção publicada pelo pipeline (data/production/{id}.json). Formato comum: pipeline/.../production.py
+// Uma série por entrada do registry; a série vale para os produtos de comércio listados em `hs`.
+// O ano é o mesmo parâmetro da URL (?year=) do comércio; aqui vale a faixa de anos da série.
 
 export interface CountryProduction {
-  ac: number // código de área da FAO (link "verificar")
-  t: (number | null)[] // produção (t), alinhada com `years`
-  f: string // flag por ano: A oficial, E estimado, I imputado, X externo, M ausente, - sem dado
-  ha?: (number | null)[] // área colhida
-  y?: (number | null)[] // produtividade (kg/ha)
+  v: (number | null)[] // produção na unidade da série, alinhada com `years`
+  f: string // flag por ano: A oficial, E estimado, I imputado, X externo, M ausente, - sem flag
+  ha?: (number | null)[] // área colhida (FAOSTAT)
+  y?: (number | null)[] // produtividade, kg/ha (FAOSTAT)
+  ac?: number // código de área da FAO (link "verificar")
 }
+export type ProductionUnit = 't' | 'bbl/d'
 export interface ProductionData {
+  id: string
   commodity: string
+  source: string
   dataset_id: string
-  item: { code: string; name: string | null }
-  units: Record<string, string>
+  item: { code: string; name: string }
+  unit: ProductionUnit
   years: number[]
   world: (number | null)[]
+  others?: (number | null)[] // agregado "outros países" da fonte (USGS), fora do mapa
   countries: Record<string, CountryProduction>
 }
 
@@ -24,62 +29,74 @@ export function useProduction() {
   const route = useRoute()
   const { baseURL } = useRuntimeConfig().app
   const { index, product } = useTrade()
-  const { locale } = useI18n()
-  /** Produção é por commodity (o cobre tem dois produtos de comércio e uma só commodity). */
+  const { t, locale } = useI18n()
+  const data = useState<ProductionData | null>('production', () => null)
+
+  const entry = computed(() => index.value?.production?.find((p) => p.hs.includes(product.value?.hs ?? '')))
+  /** Nome da série: o do registry (ex.: "Cobre de mina") ou o da commodity. */
   const commodityName = computed(() => {
     const lang = locale.value === 'en' ? 'en' : 'pt'
     const c = product.value?.commodity
-    return (c && index.value?.commodities?.[c]?.[lang]) ?? product.value?.name[lang] ?? ''
+    return entry.value?.name?.[lang] ?? (c && index.value?.commodities?.[c]?.[lang]) ?? product.value?.name[lang] ?? ''
   })
-  const data = useState<ProductionData | null>('production', () => null)
-
-  const entry = computed(() => index.value?.production?.find((p) => p.commodity === product.value?.commodity))
   const years = computed(() => entry.value?.years ?? [])
   const year = computed(() => {
     const y = Number(route.query.year)
     return years.value.includes(y) ? y : entry.value?.latest
   })
-  /** Só os dados da commodity atual (evita mostrar café enquanto a soja carrega). */
-  const current = computed(() => (data.value && data.value.commodity === entry.value?.commodity ? data.value : null))
+  /** Só os dados da série atual (evita mostrar café enquanto a soja carrega). */
+  const current = computed(() => (data.value && data.value.id === entry.value?.id ? data.value : null))
   const yi = computed(() => (current.value && year.value ? current.value.years.indexOf(year.value) : -1))
   const world = computed(() => (yi.value >= 0 ? (current.value!.world[yi.value] ?? undefined) : undefined))
+  const others = computed(() => (yi.value >= 0 ? (current.value!.others?.[yi.value] ?? undefined) : undefined))
 
   const ranking = computed(() => {
     const d = current.value
     const i = yi.value
     if (!d || i < 0) return []
     return Object.entries(d.countries)
-      .map(([iso3, c]) => ({ iso3, value: c.t[i] ?? 0 }))
+      .map(([iso3, c]) => ({ iso3, value: c.v[i] ?? 0 }))
       .filter((r) => r.value > 0)
       .sort((a, b) => b.value - a.value)
   })
 
-  function load(commodity: string) {
-    if (!cache.has(commodity)) {
-      const p = $fetch<ProductionData>(`${baseURL}data/production/${commodity}.json`)
-      p.catch(() => cache.delete(commodity))
-      cache.set(commodity, p)
-    }
-    return cache.get(commodity)!
+  /** Valor com a unidade da série: "3,4 mi t" · "13,7 mi barris/dia". */
+  function format(v: number) {
+    const unit = current.value?.unit ?? 't'
+    return unit === 't' ? formatT(v, locale.value) : formatQty(v, t('production.units.bbld'), locale.value)
   }
 
-  /** Chamado UMA vez (no layout), e só carrega quando a camada de produção é usada. */
+  function load(id: string) {
+    if (!cache.has(id)) {
+      const p = $fetch<ProductionData>(`${baseURL}data/production/${id}.json`)
+      p.catch(() => cache.delete(id))
+      cache.set(id, p)
+    }
+    return cache.get(id)!
+  }
+
+  /** Chamado UMA vez (no layout), e só carrega quando a produção aparece. */
   function startLoader(active: Ref<boolean>) {
     watch(
-      [() => entry.value?.commodity, active],
-      async ([c, on]) => {
-        if (!c || !on) return
-        const d = await load(c)
-        if (entry.value?.commodity === c) data.value = d
+      [() => entry.value?.id, active],
+      async ([id, on]) => {
+        if (!id || !on) return
+        const d = await load(id)
+        if (entry.value?.id === id) data.value = d
       },
       { immediate: true },
     )
   }
 
-  /** Página do país no FAOSTAT (a FAO não tem link profundo por consulta). */
-  function verifyUrl(areaCode: number) {
-    return `https://www.fao.org/faostat/en/#country/${areaCode}`
+  /** Página do país na fonte, quando existe (o USGS só tem o data release, que é o link padrão). */
+  function verifyUrl(iso3: string) {
+    const d = current.value
+    const c = d?.countries[iso3]
+    if (!d || !c) return undefined
+    if (d.source === 'faostat' && c.ac) return `https://www.fao.org/faostat/en/#country/${c.ac}`
+    if (d.source === 'eia') return `https://www.eia.gov/international/analysis/country/${iso3}`
+    return undefined
   }
 
-  return { commodityName, entry, years, year, data: current, yi, world, ranking, startLoader, verifyUrl }
+  return { commodityName, entry, years, year, data: current, yi, world, others, ranking, format, startLoader, verifyUrl }
 }

@@ -1,17 +1,17 @@
 <script setup lang="ts">
-// Visão mundial da produção: total oficial da FAO, série 2000–hoje, maiores produtores e legenda do mapa.
+// Visão mundial da produção: total oficial da fonte, série anual, maiores produtores e legenda do mapa.
 const props = defineProps<{ breaks: number[] }>()
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 const countryName = useCountryName()
 const { product, set } = useTrade()
-const { commodityName, entry, data, year, world, ranking } = useProduction()
+const { commodityName, entry, data, year, world, others, ranking, format } = useProduction()
 
 const total = useTween(() => world.value ?? 0, 700)
 const top = computed(() => ranking.value.slice(0, 5))
 const max = computed(() => top.value[0]?.value ?? 1)
-const fmt = (v: number) => formatT(v, locale.value)
+const fmt = format
 
 const legend = computed(() => {
   const b = props.breaks
@@ -32,10 +32,14 @@ const legend = computed(() => {
 
     <template v-else-if="data && year">
       <p class="eyebrow">{{ t('production.eyebrow') }} · <span class="num">{{ year }}</span></p>
-      <h1>{{ commodityName }} <span class="mono code">FAO {{ data.item.code }}</span></h1>
+      <h1>{{ commodityName }} <span class="mono code" :title="data.item.name">{{ data.item.code }}</span></h1>
+      <p class="def">{{ data.item.name }}</p>
 
       <p class="total num">{{ fmt(total) }}</p>
-      <p class="caption">{{ t('production.world', { n: ranking.length }) }}</p>
+      <p class="caption">
+        {{ t('production.world', { n: ranking.length }) }}
+        <template v-if="others">· {{ t('production.others', { value: fmt(others) }) }}</template>
+      </p>
 
       <YearBars
         :years="data.years"
@@ -65,7 +69,7 @@ const legend = computed(() => {
         </div>
         <div class="swatch">
           <span class="nodata" />
-          <small>{{ t('production.none') }}</small>
+          <small>{{ others ? t('production.notListed') : t('production.none') }}</small>
         </div>
       </div>
 
@@ -102,7 +106,8 @@ const legend = computed(() => {
   color: var(--text-muted);
 }
 h1 { margin: 0; font-size: 18px; font-weight: 650; display: flex; align-items: baseline; gap: 8px; }
-.code { font-size: 11px; font-weight: 400; color: var(--text-muted); }
+.code { font-size: 11px; font-weight: 400; color: var(--text-muted); white-space: nowrap; }
+.def { margin: 2px 0 0; font-size: 11px; color: var(--text-muted); }
 .total { margin: 12px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
 .caption { margin: 0; font-size: 12px; color: var(--text-muted); }
 .soon { margin: 10px 0 0; font-size: 13px; color: var(--text-secondary); }

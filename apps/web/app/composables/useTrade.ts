@@ -13,7 +13,15 @@ export interface Product {
   defaultYear: number
   coverage: Record<string, number>
 }
-export interface ProductionEntry { commodity: string; source: string; years: number[]; latest: number }
+export interface ProductionEntry {
+  id: string
+  commodity: string
+  hs: string[]
+  name?: Localized
+  source: string
+  years: number[]
+  latest: number
+}
 export interface Dataset { source: string; title: string; retrieved_at: string; public_url: string; citation?: string }
 export interface SourceInfo { name: string; publisher: string; homepage: string }
 export interface TradeIndex {

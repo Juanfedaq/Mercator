@@ -50,5 +50,6 @@ def test_build_production_skips_aggregates_and_uses_official_world():
     assert p["years"] == [2024]
     assert p["world"] == [100]  # agregado oficial, não a soma
     assert set(p["countries"]) == {"BRA", "CHN"}  # sem regiões e sem a "China" agregada
-    assert p["countries"]["CHN"]["t"] == [10] and p["countries"]["CHN"]["f"] == "E"
+    assert p["countries"]["CHN"]["v"] == [10] and p["countries"]["CHN"]["f"] == "E"
+    assert p["unit"] == "t" and p["item"]["code"] == "FAO 656"
     assert p["countries"]["BRA"]["ha"] == [20] and p["countries"]["BRA"]["ac"] == 21

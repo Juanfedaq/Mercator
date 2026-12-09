@@ -44,6 +44,20 @@ def cmd_fetch(args: argparse.Namespace) -> int:
             m = fetch_monthly(client, url=args.url, refresh=args.refresh)
         print(f"  ✓ {m.dataset_id}  ({m.query.get('edition')})")
         return 0
+    if args.source == "eia":
+        from .sources.eia.connector import fetch_intl
+
+        with httpx.Client() as client:
+            m = fetch_intl(client, refresh=args.refresh)
+        print(f"  ✓ {m.dataset_id}  (edição {m.query.get('updated')})")
+        return 0
+    if args.source == "usgs-mcs":
+        from .sources.usgs_mcs.connector import fetch_mcs
+
+        with httpx.Client() as client:
+            m = fetch_mcs(client, refresh=args.refresh)
+        print(f"  ✓ {m.dataset_id}  (MCS{m.query.get('edition')})")
+        return 0
     if args.source == "faostat":
         from .sources.faostat.connector import fetch_qcl
 
@@ -74,7 +88,9 @@ def cmd_build(_: argparse.Namespace) -> int:
             f"  ✓ HS {p['hs']}  anos {p['years'][0]}–{p['years'][-1]}  padrão {p['defaultYear']}  {p['coverage']}"
         )
     for p in index["production"]:
-        print(f"  ✓ produção {p['commodity']}  {p['years'][0]}–{p['latest']}  ({p['source']})")
+        print(
+            f"  ✓ produção {p['id']}  {p['years'][0]}–{p['latest']}  ({p['source']}, HS {','.join(p['hs'])})"
+        )
     print(f"→ {paths.WEB_DATA}")
     return 0
 

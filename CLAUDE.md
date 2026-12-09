@@ -53,6 +53,8 @@ Pré-requisitos: Node 24 + pnpm (via corepack), uv (Python 3.13), Google Chrome 
 | `cd pipeline && uv run mercator fetch comtrade --years 2020-2024` | baixa brutos (pula os já baixados; gasta cota da API) |
 | `cd pipeline && uv run mercator fetch wb-pinksheet` | baixa a edição atual do Pink Sheet (mensal) |
 | `cd pipeline && uv run mercator fetch faostat` | baixa o bulk QCL da FAOSTAT (anual; pula se a edição não mudou) |
+| `cd pipeline && uv run mercator fetch eia` | baixa o bulk INTL da EIA (petróleo; pula se a edição não mudou) |
+| `cd pipeline && uv run mercator fetch usgs-mcs` | baixa o data release do Mineral Commodity Summaries (anual, fevereiro) |
 | `cd pipeline && uv run mercator build` | DuckDB → `apps/web/public/data/` (rode antes do build do site) |
 | `cd pipeline && uv run mercator check` | valida registry e manifestos |
 | `cd pipeline && uv run pytest` | testes do pipeline |

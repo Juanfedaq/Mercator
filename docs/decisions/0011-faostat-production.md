@@ -1,6 +1,6 @@
 # 0011 — Produção: FAOSTAT (bulk QCL, CC BY 4.0)
 
-- **Status:** Aceito
+- **Status:** Aceito (formato de saída generalizado no [ADR 0012](0012-eia-usgs-production.md))
 - **Data:** 2026-12-09
 
 ## Contexto

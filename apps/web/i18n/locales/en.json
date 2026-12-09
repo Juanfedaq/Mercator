@@ -51,8 +51,15 @@
     "prices3": "License CC BY 4.0. Source: World Bank Commodity Price Data (The Pink Sheet).",
     "productionTitle": "Production (FAOSTAT)",
     "production1": "Annual production in tonnes, area harvested and yield, as FAO publishes them from what each country reports. When a country does not report, FAO estimates or imputes the value, and the country panel shows that status.",
-    "production2": "The world total is FAO's official aggregate. China appears as mainland China; Taiwan, Hong Kong and Macao appear separately, as in FAO data. Entities that no longer exist are not shown on today's map.",
-    "production3": "The “verify” link opens the country page on FAOSTAT. Licence CC BY 4.0. Citation required by FAO:"
+    "production2": "The world total is always the source's official aggregate, not the sum of countries. In FAO data, China is mainland China; Taiwan, Hong Kong and Macao appear separately. Entities that no longer exist are not shown on today's map.",
+    "production3": "The “verify” link opens the country page on FAOSTAT. Licence CC BY 4.0. Citation required by FAO:",
+    "oilTitle": "Crude oil (EIA)",
+    "oil1": "Crude oil including lease condensate production, in barrels per day (annual average), from the EIA (US) international database. Excludes natural gas liquids and biofuels.",
+    "oil2": "The “verify” link opens the country page at EIA. Public domain. Source: U.S. Energy Information Administration.",
+    "mineralsTitle": "Ores and copper (USGS)",
+    "minerals1": "From the USGS Mineral Commodity Summaries: iron ore in tonnes of usable ore; copper in tonnes of copper content, mine output (for ore) and refinery output (for refined copper).",
+    "minerals2": "Each edition covers only the two latest years, and the last one is estimated. Only the largest producers are named; the rest are summed as “other countries” and stay uncoloured on the map. The world total is the rounded figure from the publication.",
+    "minerals3": "Public domain (CC0). Data release citation:"
   },
   "source": {
     "label": "Source",
@@ -70,7 +77,7 @@
     "year": "Year",
     "play": "Play years",
     "pause": "Pause",
-    "soon": "Production for this commodity is coming soon.",
+    "soon": "No production data for this product yet.",
     "partial": "Partial year: not all countries have reported yet"
   },
   "insight": {
@@ -100,19 +107,25 @@
   "production": {
     "label": "World production",
     "eyebrow": "Production",
-    "world": "FAO world total · {n} producing countries",
+    "world": "Official world total · {n} producing countries",
     "series": "Production, {from}–{to}",
-    "soon": "No production data for this commodity yet. Next phase: USGS (ores and copper) and EIA (crude oil).",
+    "soon": "No production data for this product yet.",
     "none": "No production recorded",
     "noneIn": "No production of {product} recorded in {year}.",
     "area": "Area harvested",
     "yield": "Yield",
     "flags": {
       "A": "official figure",
-      "E": "FAO estimate",
+      "E": "estimate",
       "I": "imputed by FAO",
       "X": "from an external organization",
       "M": "missing"
+    },
+    "others": "{value} in “other countries”",
+    "notListed": "Not listed individually",
+    "notListedIn": "Not listed individually by the source in {year}: included in “other countries”.",
+    "units": {
+      "bbld": "bbl/d"
     }
   }
 }

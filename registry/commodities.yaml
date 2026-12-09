@@ -2,8 +2,10 @@
 # Comércio é organizado POR CÓDIGO HS: cada código é um "produto" próprio no site.
 # A descrição oficial (inglês) de cada código vem da referência HS do UN Comtrade no publish.
 # Preços: nomes EXATOS das colunas da aba "Monthly Prices" do Pink Sheet (conferidos em 2026-12-09).
-# Produção FAOSTAT: "Item Code" do domínio QCL (conferido no ItemCodes.csv do bulk em 2026-12-09).
-# Produção USGS/EIA: "TODO" até os conectores dessas fontes existirem.
+# Produção: lista de séries. Cada série vale para todos os produtos de comércio da commodity, salvo `hs`.
+#   faostat: "Item Code" do domínio QCL (conferido no ItemCodes.csv do bulk em 2026-12-09)
+#   eia: geoset_id do bulk INTL (conferido em 2026-12-09)
+#   usgs-mcs: colunas Commodity e Statistics_detail do MCS*_Commodities_Data.csv (conferidas no MCS2026)
 
 commodities:
   - id: coffee
@@ -11,7 +13,8 @@ commodities:
     trade:
       - hs: "0901"
         name: { pt: Café, en: Coffee }
-    production: { faostat: { item: "656", name: "Coffee, green" } }
+    production:
+      - { id: coffee, faostat: { item: "656" } }
     prices: { wb-pinksheet: ["Coffee, Arabica", "Coffee, Robusta"] }
 
   - id: soybeans
@@ -19,7 +22,8 @@ commodities:
     trade:
       - hs: "1201"
         name: { pt: Soja em grão, en: Soya beans }
-    production: { faostat: { item: "236", name: "Soya beans" } }
+    production:
+      - { id: soybeans, faostat: { item: "236" } }
     prices: { wb-pinksheet: ["Soybeans"] }
 
   - id: crude-oil
@@ -27,7 +31,8 @@ commodities:
     trade:
       - hs: "2709"
         name: { pt: Petróleo bruto, en: Crude petroleum }
-    production: { eia_series: TODO }
+    production:
+      - { id: crude-oil, eia: { geoset: "INTL.57-1-TBPD.A" } }
     prices: { wb-pinksheet: ["Crude oil, Brent", "Crude oil, WTI"] }
 
   - id: iron-ore
@@ -35,7 +40,8 @@ commodities:
     trade:
       - hs: "2601"
         name: { pt: Minério de ferro, en: Iron ore }
-    production: { usgs_mcs: TODO }
+    production:
+      - { id: iron-ore, usgs-mcs: { commodity: Iron Ore, detail: "Mine production: Usable ore" } }
     prices: { wb-pinksheet: ["Iron ore, cfr spot"] }
 
   - id: copper
@@ -45,5 +51,13 @@ commodities:
         name: { pt: Minério de cobre, en: Copper ore }
       - hs: "7403"
         name: { pt: Cobre refinado, en: Refined copper }
-    production: { usgs_mcs: TODO }
+    production:
+      - id: copper-mine
+        hs: ["2603"]
+        name: { pt: Cobre de mina, en: Mine copper }
+        usgs-mcs: { commodity: Copper, detail: "Mine production" }
+      - id: copper-refinery
+        hs: ["7403"]
+        name: { pt: Cobre refinado, en: Refined copper }
+        usgs-mcs: { commodity: Copper, detail: "Refinery production" }
     prices: { wb-pinksheet: ["Copper"] }

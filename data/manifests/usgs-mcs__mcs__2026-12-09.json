@@ -1,0 +1,22 @@
+{
+  "dataset_id": "usgs-mcs:mcs:2026-12-09",
+  "source_id": "usgs-mcs",
+  "title": "USGS Mineral Commodity Summaries 2026 Data Release",
+  "public_url": "https://doi.org/10.5066/P1WKQ63T",
+  "retrieved_at": "2026-12-09T16:47:11+00:00",
+  "query": {
+    "edition": 2026,
+    "item": "696a75d5d4be0228872d3bf8",
+    "file": "MCS2026_Commodities_Data.csv",
+    "file_url": "https://www.sciencebase.gov/catalog/file/get/696a75d5d4be0228872d3bf8?f=__disk__eb%2F4d%2Fd1%2Feb4dd129d4f08cfba010a8b11cbbd2d88bbefdcb",
+    "citation": "National Minerals Information Center, 2026, U.S. Geological Survey Mineral Commodity Summaries 2026 Data Release: U.S. Geological Survey data release, https://doi.org/10.5066/P1WKQ63T.",
+    "rights": "This work is marked with the Creative Commons Zero v1.0 Universal (CC0-1.0) public domain dedication; https://creativecommons.org/publicdomain/zero/1.0/.\n"
+  },
+  "files": [
+    {
+      "path": "data/raw/usgs-mcs/mcs__2026-12-09.csv",
+      "sha256": "582a0aa231aea53d8a97dc8d1cd3dfa5f885cf3760353e3d029d7f0ae4fbaaf5",
+      "bytes": 3189010
+    }
+  ]
+}

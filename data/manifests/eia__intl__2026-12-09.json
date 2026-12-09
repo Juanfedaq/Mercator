@@ -1,0 +1,20 @@
+{
+  "dataset_id": "eia:intl:2026-12-09",
+  "source_id": "eia",
+  "title": "EIA: International Energy Data",
+  "public_url": "https://www.eia.gov/international/data/world",
+  "retrieved_at": "2026-12-09T16:47:08+00:00",
+  "query": {
+    "dataset": "INTL",
+    "file": "https://www.eia.gov/opendata/bulk/INTL.zip",
+    "updated": "2026-11-19T14:18:37-05:00",
+    "manifest": "https://www.eia.gov/opendata/bulk/manifest.txt"
+  },
+  "files": [
+    {
+      "path": "data/raw/eia/intl__2026-12-09.zip",
+      "sha256": "2a79be689b8d93787745b129630b1a5a97365ecb4528381d02da490264628857",
+      "bytes": 24714575
+    }
+  ]
+}

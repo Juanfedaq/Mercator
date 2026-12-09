@@ -13,7 +13,9 @@ from .manifest import Manifest
 from .registry import load_sources
 from .sources.comtrade import normalize as ct_norm
 from .sources.comtrade import publish as ct_pub
+from .sources.eia import publish as eia_pub
 from .sources.faostat import publish as fao_pub
+from .sources.usgs_mcs import publish as usgs_pub
 from .sources.wb_pinksheet import publish as wb_pub
 
 
@@ -27,13 +29,71 @@ def latest_manifests(source_id: str) -> dict[str, Manifest]:
     return out
 
 
+def reg_commodities() -> list[dict]:
+    return yaml.safe_load((paths.REGISTRY / "commodities.yaml").read_text())["commodities"]
+
+
+def build_production(
+    con: duckdb.DuckDBPyConnection, reg: list[dict], used: dict[str, Manifest]
+) -> list[dict]:
+    """Uma série de produção por entrada do registry (commodities[].production[]), qualquer fonte."""
+    series = [
+        {**p, "commodity": c["id"], "hs": p.get("hs") or [t["hs"] for t in c.get("trade", [])]}
+        for c in reg
+        for p in c.get("production", [])
+    ]
+    manifests = {
+        "faostat": latest_manifests("faostat").get("qcl"),
+        "eia": latest_manifests("eia").get("intl"),
+        "usgs-mcs": latest_manifests("usgs-mcs").get("mcs"),
+    }
+    fao_items = [str(p["faostat"]["item"]) for p in series if "faostat" in p]
+    if fao_items and manifests["faostat"]:
+        fao_pub.load(con, manifests["faostat"], fao_items)
+    usgs_rows = usgs_pub.read_rows(manifests["usgs-mcs"]) if manifests["usgs-mcs"] else []
+
+    out = []
+    for p in series:
+        source = next(k for k in ("faostat", "eia", "usgs-mcs") if k in p)
+        m = manifests[source]
+        if not m:
+            print(f"  ! sem manifesto de {source}: rode `mercator fetch {source}` ({p['id']})")
+            continue
+        if source == "faostat":
+            data = fao_pub.build_production(con, m, p["commodity"], str(p["faostat"]["item"]), p["id"])
+        elif source == "eia":
+            data = eia_pub.build_production(m, p["commodity"], p["eia"]["geoset"], p["id"])
+        else:
+            data = usgs_pub.build_production(usgs_rows, m, p["commodity"], p["usgs-mcs"], p["id"])
+        if not data["years"]:
+            print(f"  ! {source} sem dados para {p['id']}")
+            continue
+        _write(f"production/{p['id']}.json", data)
+        used[m.dataset_id] = m
+        entry = {
+            "id": p["id"],
+            "commodity": p["commodity"],
+            "hs": p["hs"],
+            "source": source,
+            "years": data["years"],
+            "latest": data["years"][-1],
+        }
+        if "name" in p:
+            entry["name"] = p["name"]
+        out.append(entry)
+    return out
+
+
 def trade_products() -> list[dict]:
-    reg = yaml.safe_load((paths.REGISTRY / "commodities.yaml").read_text())["commodities"]
-    return [{"commodity": c["id"], **p} for c in reg for p in c.get("trade", [])]
+    return [{"commodity": c["id"], **p} for c in reg_commodities() for p in c.get("trade", [])]
 
 
 def citation(m: Manifest) -> str | None:
     """Citação no formato exigido pela fonte, quando ela define um (FAO: Database Terms of Use, §3)."""
+    if m.source_id == "eia":
+        return f"Source: U.S. Energy Information Administration ({datetime.fromisoformat(m.query['updated']):%b %Y})."
+    if m.source_id == "usgs-mcs" and m.query.get("citation"):
+        return str(m.query["citation"])
     if m.source_id == "faostat":
         updated = m.query.get("updated", m.retrieved_at)[:4]
         accessed = datetime.fromisoformat(m.retrieved_at).strftime("%d %B %Y")
@@ -96,26 +156,7 @@ def build() -> dict:
         print("  ! sem manifesto do Pink Sheet: rode `mercator fetch wb-pinksheet`")
 
     # ---- produção (FAOSTAT) ----
-    production = []
-    fao = latest_manifests("faostat").get("qcl")
-    reg = yaml.safe_load((paths.REGISTRY / "commodities.yaml").read_text())["commodities"]
-    items = {
-        c["id"]: str(c["production"]["faostat"]["item"]) for c in reg if "faostat" in c.get("production", {})
-    }
-    if fao and items:
-        fao_pub.load(con, fao, list(items.values()))
-        for commodity, item in items.items():
-            p = fao_pub.build_production(con, fao, commodity, item)
-            if not p["years"]:
-                print(f"  ! FAOSTAT sem dados para {commodity} (item {item})")
-                continue
-            _write(f"production/{commodity}.json", p)
-            production.append(
-                {"commodity": commodity, "source": "faostat", "years": p["years"], "latest": p["years"][-1]}
-            )
-        used[fao.dataset_id] = fao
-    elif items:
-        print("  ! sem manifesto do FAOSTAT: rode `mercator fetch faostat`")
+    production = build_production(con, reg_commodities(), used)
 
     index = {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -124,7 +165,7 @@ def build() -> dict:
         "partialThreshold": ct_pub.PARTIAL,
         "products": products,
         "production": production,
-        "commodities": {c["id"]: c["name"] for c in reg},
+        "commodities": {c["id"]: c["name"] for c in reg_commodities()},
         "sources": {
             s.id: {"name": s.name, "publisher": s.publisher, "homepage": s.homepage}
             for s in sources.values()

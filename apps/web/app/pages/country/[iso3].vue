@@ -23,15 +23,15 @@ useHead({ title: name })
 
 const data = computed(() => slice.value?.countries[iso3.value])
 
-// ---- produção (FAOSTAT) ----
+// ---- produção (FAOSTAT, EIA, USGS) ----
 const { set } = useTrade()
 const prod = useProduction()
 const pc = computed(() => prod.data.value?.countries[iso3.value])
 const prodNow = computed(() => {
   const c = pc.value
   const i = prod.yi.value
-  if (!c || i < 0 || !c.t[i]) return undefined
-  const v = c.t[i]!
+  if (!c || i < 0 || !c.v[i]) return undefined
+  const v = c.v[i]!
   const w = prod.world.value
   const rank = prod.ranking.value.findIndex((r) => r.iso3 === iso3.value) + 1
   return {
@@ -149,10 +149,10 @@ function partnerName(code: string) {
       <p v-if="!prod.entry.value" class="empty">{{ t('production.soon') }}</p>
       <template v-else-if="prod.data.value">
         <template v-if="prodNow">
-          <p class="big num">{{ formatT(prodValue, locale) }}</p>
+          <p class="big num">{{ prod.format(prodValue) }}</p>
           <p class="meta num">
             <template v-if="prodNow.rank && prodNow.share">{{ t('country.rankShare', { rank: prodNow.rank, share: prodNow.share }) }}</template>
-            <span v-if="prodNow.flag && prodNow.flag !== 'A'" class="flag" :title="t(`production.flags.${prodNow.flag}`)">
+            <span v-if="'EIXM'.includes(prodNow.flag) && prodNow.flag" class="flag" :title="t(`production.flags.${prodNow.flag}`)">
               · {{ t(`production.flags.${prodNow.flag}`) }}
             </span>
           </p>
@@ -167,18 +167,19 @@ function partnerName(code: string) {
             </div>
           </dl>
         </template>
+        <p v-else-if="prod.others.value" class="empty">{{ t('production.notListedIn', { year: prod.year.value }) }}</p>
         <p v-else class="empty">{{ t('production.noneIn', { product: prod.commodityName.value, year: prod.year.value }) }}</p>
         <YearBars
           v-if="pc"
           :years="prod.data.value.years"
-          :values="pc.t"
+          :values="pc.v"
           :selected="prod.year.value"
-          :format="(v: number) => formatT(v, locale)"
+          :format="prod.format"
           :label="t('production.series', { from: prod.data.value.years[0], to: prod.data.value.years.at(-1) })"
           :height="56"
           @select="(y: number) => set({ year: y })"
         />
-        <SourceLink :dataset-id="prod.data.value.dataset_id" :verify-url="pc ? prod.verifyUrl(pc.ac) : undefined" />
+        <SourceLink :dataset-id="prod.data.value.dataset_id" :verify-url="prod.verifyUrl(iso3)" />
       </template>
       <div v-else class="sk" />
     </section>
