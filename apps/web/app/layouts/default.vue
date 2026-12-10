@@ -84,7 +84,14 @@ onMounted(() => {
   mq.addEventListener('change', (e) => (isMobile.value = e.matches))
 })
 
+// Preço de referência é mundial: ao entrar em Preços com um país aberto, volta para a visão mundial.
+// (Os preços continuam no painel do país, acessível pelas outras camadas.)
+watch(layer, (l) => {
+  if (l === 'prices' && routeBaseName(route) === 'country-iso3') navigateTo(localePath({ name: 'index', query: route.query }))
+})
+
 function onSelect(iso3: string) {
+  if (layer.value === 'prices') return
   navigateTo(localePath({ name: 'country-iso3', params: { iso3 }, query: route.query }))
 }
 </script>
@@ -98,6 +105,7 @@ function onSelect(iso3: string) {
       :fills="fills"
       :choropleth="layer !== 'prices'"
       :arcs="arcs"
+      :backdrop="layer === 'prices'"
       @select="onSelect"
     >
       <template #tooltip="{ iso3 }">
@@ -115,7 +123,8 @@ function onSelect(iso3: string) {
     </WorldMap>
     <TopBar />
     <slot />
-    <DataDock v-show="!panelOpen || !isMobile" />
+    <!-- Preços: o painel tem os próprios controles (grupo, período) e ocupa a área do mapa -->
+    <DataDock v-show="layer !== 'prices' && (!panelOpen || !isMobile)" />
     <SearchPalette />
   </div>
 </template>

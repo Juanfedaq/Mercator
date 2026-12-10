@@ -119,7 +119,17 @@
     "yoy": "over 12 months",
     "yearAvg": "{year} average",
     "definition": "Official series definition",
-    "none": "No price series for this product yet."
+    "none": "No price series for this product yet.",
+    "dashboard": "Price dashboard",
+    "groupLabel": "Group",
+    "rangeLabel": "Period",
+    "allGroups": "All",
+    "range": {
+      "1y": "1 year",
+      "5y": "5 years",
+      "all": "All"
+    },
+    "more": "+{n} series | +{n} series"
   },
   "production": {
     "label": "World production",

@@ -41,3 +41,9 @@ atômica da pasta no servidor. Ver [ADR 0004](decisions/0004-static-hosting-host
 ## CI (GitHub Actions)
 `.github/workflows/ci.yml` roda a cada push e PR: ruff, pytest e `mercator check` no pipeline; `pnpm typecheck` no site.
 Não usa segredos nem dados brutos (só os manifestos commitados).
+
+## Capítulos HS2 (carga inicial, dez/2026)
+`uv run mercator fetch comtrade --chapters --years 2020-2025 --max-calls 450` baixa os 96 capítulos (01–97, menos 77)
+em lotes que respeitam a cota (500/dia), pulando o que já existe. Carga inicial em 3 dias: 10/12 manual; 11 e 12/12
+por timers transitórios do systemd (`systemctl --user list-timers | grep chapters`; somem num reboot: se isso
+acontecer, rode o comando à mão). Brutos novos do Comtrade são gravados compactados (`.json.gz`).

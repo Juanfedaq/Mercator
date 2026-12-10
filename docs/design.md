@@ -145,3 +145,13 @@ O que pesava e as regras que ficaram:
 - Linha do tempo (▶) com país aberto: cada arco tem chave própria (origem>destino). Parceiro que continua só muda
   de espessura (transição `--dur-slow`); parceiro novo se desenha; o que sai some. A câmera só se move se algum
   ponto ficar fora do enquadramento de DESTINO (não do atual, que pode estar no meio da animação).
+
+## Camada Preços = painel (2026-12-10)
+O preço de referência é mundial (Pink Sheet): escolher um país no mapa não muda nada. Por isso, na camada Preços:
+- o mapa vira fundo (sem hover, clique nem tooltip; países a 55%) e o `PricesDashboard` cobre a área do mapa;
+- destaque à esquerda (commodity do `?hs`, gráfico com até 3 séries, último valor, 12 meses, média do último ano
+  completo) e grade com todas as commodities com preço (valor, variação, minigráfico); clicar numa ficha a destaca;
+- filtros na URL: `?group=` (agricultura/energia/metais) e `?range=` (1y, 5y padrão, all);
+- o dock sai de cena (o painel tem os próprios controles); entrar em Preços com um país aberto volta à visão
+  mundial. Os preços seguem no painel do país, pelas outras camadas.
+- Minigráficos são resumo dentro de um botão (o número está em texto ao lado); o gráfico de destaque tem hover.

@@ -6,6 +6,7 @@ Todo registro publicado carrega o dataset_id, que aponta para esse manifesto.
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import re
@@ -78,12 +79,17 @@ def store_raw(
     content: bytes,
     extension: str,
     retrieved: datetime | None = None,
+    compress: bool = False,
     raw_dir: Path = paths.RAW,
     manifest_dir: Path = paths.MANIFESTS,
 ) -> Manifest:
     """Grava um bruto e seu manifesto. Use isto em todo `fetch` de conector."""
     retrieved = retrieved or datetime.now(UTC)
     dataset_id = make_dataset_id(source_id, slug, retrieved)
+    # compress: grava .gz (o DuckDB lê direto). sha256/bytes do manifesto = do arquivo gravado.
+    if compress:
+        content = gzip.compress(content, mtime=0)
+        extension += ".gz"
     target = raw_dir / source_id / f"{slug}__{retrieved.date().isoformat()}.{extension}"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(content)

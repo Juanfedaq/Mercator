@@ -119,7 +119,17 @@
     "yoy": "em 12 meses",
     "yearAvg": "Média de {year}",
     "definition": "Definição oficial da série",
-    "none": "Ainda não há série de preço para este produto."
+    "none": "Ainda não há série de preço para este produto.",
+    "dashboard": "Painel de preços",
+    "groupLabel": "Grupo",
+    "rangeLabel": "Período",
+    "allGroups": "Todos",
+    "range": {
+      "1y": "1 ano",
+      "5y": "5 anos",
+      "all": "Tudo"
+    },
+    "more": "+{n} série | +{n} séries"
   },
   "production": {
     "label": "Produção mundial",

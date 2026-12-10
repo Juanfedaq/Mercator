@@ -33,7 +33,7 @@ Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yam
 
 ## Dívidas conhecidas
 - Minérios com 6 anos (MCS2022–2026, ADR 0013). Séries longas: Minerals Yearbook ou BGS (licença a verificar).
-- Na camada Preços o mapa fica neutro. Ideia: destacar os mercados de referência (LME, Nova York…).
+- Camada Preços virou painel sobre o mapa (design.md). Ideia futura: marcar no mapa de fundo os mercados de referência (LME, Nova York…).
 - Países não são focáveis pelo teclado no mapa; a busca (`/`) é o caminho acessível até eles.
 - Escrever a comtrade@un.org descrevendo o uso (ADR 0009: página da licença estava fora do ar).
 - Nomes de países: CLDR (`Intl.DisplayNames`, pt-BR/en) com exceções em `countryNames` no i18n. O `i18n-iso-countries`

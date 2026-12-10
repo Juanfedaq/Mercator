@@ -19,6 +19,8 @@ const props = defineProps<{
   choropleth?: boolean
   /** arcos de fluxo (comércio): origem → destino em ISO3; w = valor relativo ao maior (0–1) */
   arcs?: { from: string; to: string; w: number }[]
+  /** mapa só de fundo (camada Preços, com o painel por cima): sem hover, clique nem tooltip */
+  backdrop?: boolean
 }>()
 const emit = defineEmits<{ select: [iso3: string] }>()
 
@@ -92,7 +94,7 @@ function insets() {
   return {
     top: bar / size.h,
     bottom: 84 / size.h,
-    left: props.sideCard && !props.panelOpen ? (16 + 360 + 8) / size.w : 0, // largura de InsightCard/PriceCard
+    left: props.sideCard && !props.panelOpen ? (16 + 360 + 8) / size.w : 0, // largura de InsightCard/ProductionCard
     right: props.panelOpen ? (Math.min(440, size.w * 0.92) + 32) / size.w : 0,
   }
 }
@@ -230,7 +232,7 @@ function onClick(e: MouseEvent) {
 </script>
 
 <template>
-  <div ref="container" class="map" :class="{ ready, focused: !!selected, choropleth }" @pointerleave="hovered = undefined">
+  <div ref="container" class="map" :class="{ ready, focused: !!selected, choropleth, backdrop }" @pointerleave="hovered = undefined">
     <svg :viewBox="viewBox.join(' ')" preserveAspectRatio="xMidYMid meet" role="img" :aria-label="$t('app.tagline')">
       <defs>
         <radialGradient id="ocean" cx="50%" cy="42%" r="70%">
@@ -278,7 +280,7 @@ function onClick(e: MouseEvent) {
       </g>
     </svg>
 
-    <MapTooltip :shape="hovered" :x="pointer.x" :y="pointer.y">
+    <MapTooltip v-if="!backdrop" :shape="hovered" :x="pointer.x" :y="pointer.y">
       <template #default="{ iso3 }">
         <slot name="tooltip" :iso3="iso3" />
       </template>
@@ -292,6 +294,8 @@ function onClick(e: MouseEvent) {
   inset: 0;
   background: var(--bg);
 }
+.backdrop svg { pointer-events: none; }
+.backdrop .countries { opacity: 0.55; }
 .overlay {
   position: absolute;
   inset: 0;

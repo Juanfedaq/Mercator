@@ -43,6 +43,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
 
     from .build import trade_products
     from .sources.comtrade import fetch_reference, fetch_trade
+    from .sources.comtrade.connector import chapters, needs_fetch
 
     if args.source == "wb-pinksheet":
         from .sources.wb_pinksheet.connector import fetch_monthly
@@ -93,13 +94,21 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     with httpx.Client() as client:
         for m in fetch_reference(client, refresh=args.refresh):
             print(f"  ✓ {m.dataset_id}")
-        for p in trade_products():
+        codes = chapters() if args.chapters else [p["hs"] for p in trade_products()]
+        calls = 0
+        for hs in codes:
             for year in _years(args.years):
                 for flow in ("X", "M"):
-                    m = fetch_trade(
-                        client, p["hs"], flow, year, refresh=args.refresh, stale_days=args.stale_days
-                    )
+                    if needs_fetch(hs, flow, year, args.refresh, args.stale_days):
+                        if args.max_calls is not None and calls >= args.max_calls:
+                            print(
+                                f"  … parou em {calls} chamadas (--max-calls); rode de novo amanhã para continuar"
+                            )
+                            return 0
+                        calls += 1
+                    m = fetch_trade(client, hs, flow, year, refresh=args.refresh, stale_days=args.stale_days)
                     print(f"  ✓ {m.dataset_id}  ({m.query.get('records')} registros)")
+        print(f"  {calls} chamadas à API nesta execução")
     return 0
 
 
@@ -129,6 +138,10 @@ def main(argv: list[str] | None = None) -> int:
         "--years", default="2020-2024", help="ex.: 2020-2024, 2022,2023 ou recent (5 últimos anos completos)"
     )
     f.add_argument("--refresh", action="store_true", help="baixa de novo mesmo se já existir")
+    f.add_argument(
+        "--chapters", action="store_true", help="comtrade: todos os capítulos HS2 (não só o registry)"
+    )
+    f.add_argument("--max-calls", type=int, help="comtrade: para após N chamadas à API (cota: 500/dia)")
     f.add_argument(
         "--stale-days",
         type=int,

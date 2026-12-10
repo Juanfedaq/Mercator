@@ -104,13 +104,32 @@ def is_stale(m: Manifest, year: int, stale_days: int | None, now: datetime | Non
     return (now - datetime.fromisoformat(m.retrieved_at)).days > stale_days
 
 
+# Capítulos HS2 publicados: 01–97, menos 77 (reservado no HS) e 98/99 (usos nacionais / não especificado).
+EXCLUDED_CHAPTERS = {"77", "98", "99"}
+
+
+def chapters() -> list[str]:
+    """Capítulos HS2 a partir da referência HS do próprio Comtrade (fonte única: o manifesto ref-hs)."""
+    m = _existing("ref-hs")
+    if not m:
+        raise RuntimeError("sem referência HS: rode `mercator fetch comtrade` (baixa as referências)")
+    rows = json.loads((paths.ROOT / m.files[0].path).read_text())["results"]
+    return sorted(r["id"] for r in rows if len(str(r["id"])) == 2 and r["id"] not in EXCLUDED_CHAPTERS)
+
+
+def needs_fetch(hs: str, flow: str, year: int, refresh: bool = False, stale_days: int | None = None) -> bool:
+    """True se fetch_trade vai gastar uma chamada (para respeitar a cota diária)."""
+    m = _existing(trade_slug(hs, flow, year))
+    return refresh or m is None or is_stale(m, year, stale_days)
+
+
 def fetch_trade(
     client: httpx.Client, hs: str, flow: str, year: int, refresh: bool = False, stale_days: int | None = None
 ) -> Manifest:
     """Todos os reporters × todos os parceiros, para um código HS, fluxo (X/M) e ano."""
     slug = trade_slug(hs, flow, year)
-    if not refresh and (m := _existing(slug)) and not is_stale(m, year, stale_days):
-        return m
+    if not needs_fetch(hs, flow, year, refresh, stale_days):
+        return _existing(slug)  # type: ignore[return-value]
     params = {"cmdCode": hs, "flowCode": flow, "period": str(year), **FIXED}
     content = _get(client, DATA_URL, params)
     body = json.loads(content)
@@ -130,6 +149,7 @@ def fetch_trade(
         query={"endpoint": DATA_URL, "params": params, "records": body.get("count")},
         content=content,
         extension="json",
+        compress=True,  # ~10× menor; read_json do DuckDB lê .json.gz
     )
     time.sleep(PAUSE_S)
     return m
