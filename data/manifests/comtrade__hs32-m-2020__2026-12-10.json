@@ -1,0 +1,26 @@
+{
+  "dataset_id": "comtrade:hs32-m-2020:2026-12-10",
+  "source_id": "comtrade",
+  "title": "UN Comtrade: HS 32, imports, 2020 (all reporters × partners)",
+  "public_url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?cmdCode=32&flowCode=M&period=2020&partner2Code=0&customsCode=C00&motCode=0&partnerCode=0",
+  "retrieved_at": "2026-12-10T13:13:17+00:00",
+  "query": {
+    "endpoint": "https://comtradeapi.un.org/data/v1/get/C/A/HS",
+    "params": {
+      "cmdCode": "32",
+      "flowCode": "M",
+      "period": "2020",
+      "partner2Code": "0",
+      "customsCode": "C00",
+      "motCode": "0"
+    },
+    "records": 9295
+  },
+  "files": [
+    {
+      "path": "data/raw/comtrade/hs32-m-2020__2026-12-10.json.gz",
+      "sha256": "64fca0c2c06056c203cc7ad51d9594e4a5b1abb60648952b0f0345e69693db25",
+      "bytes": 183021
+    }
+  ]
+}

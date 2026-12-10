@@ -150,7 +150,8 @@ def build() -> dict:
             s = ct_pub.build_slice(con, hs, year)
             _write(f"trade/{hs}/{year}.json", s)
             for f in s["flows"].values():
-                used[f["dataset_id"]] = next(m for m in trade if m.dataset_id == f["dataset_id"])
+                for ds in [f["dataset_id"], *f.get("mirror", {}).get("dataset_ids", [])]:
+                    used[ds] = next(m for m in trade if m.dataset_id == ds)
         desc = con.execute("select description from hs_codes where code = ?", [hs]).fetchone()
         products.append(
             {

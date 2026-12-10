@@ -42,7 +42,7 @@
     "map": "Equal Earth projection, which preserves area. Borders: Natural Earth (public domain), via world-atlas. Borders shown do not imply a position on disputed territories.",
     "tradeTitle": "Trade (UN Comtrade)",
     "trade1": "Values declared by each country to the UN, in current US dollars. Exports are FOB and imports generally CIF (including freight and insurance), so world export and import totals do not match.",
-    "trade2": "We show what each country reported. We do not estimate non-reporting countries (mirror data). A country without color did not report that product in that year.",
+    "trade2": "We show what each country reported. A country without color has no data for that product and year: neither reported by itself nor estimated from its partners.",
     "trade3": "Some areas follow Comtrade conventions: “USA” includes Puerto Rico and the US Virgin Islands; “France” includes Monaco; Taiwan appears as “Other Asia, nes”.",
     "trade4": "The “verify” link opens the public Comtrade API query that returns exactly that number.",
     "license": "Source: UN Comtrade. We publish only aggregates and derived indicators (totals, rankings, shares), in line with the UN’s data use policy.",
@@ -73,7 +73,12 @@
       "attribution": "free use with source citation",
       "unverified": "licence to be verified"
     },
-    "trade5": "When a country is open in the trade layer, arcs link it to its 5 largest partners in the chosen flow (the line is drawn from origin to destination; its width follows the value). These are the partners reported by that country."
+    "trade5": "When a country is open in the trade layer, arcs link it to its 5 largest partners in the chosen flow (the line is drawn from origin to destination; its width follows the value). These are the partners reported by that country.",
+    "mirrorTitle": "Countries that did not report (mirror data)",
+    "mirror1": "Some large countries do not report to Comtrade (Russia, for example, since 2022) or have not yet reported the latest year. Instead of leaving them blank, we estimate their trade from what their partners reported: estimated exports are the sum of what other countries reported importing from it; estimated imports, the sum of what they reported exporting to it.",
+    "mirror2": "We only estimate countries that reported nothing to Comtrade in that year. A value reported by the country itself is never replaced.",
+    "mirror3": "These values are labeled \"derived\": hatched on the map, with \"≈\" in the ranking and with the number of partners used. They are approximations: imports are recorded including freight and insurance (CIF), which pushes estimated exports slightly up; partners that did not report either are left out, which pushes them down. In the latest year, with fewer partners reporting, the estimate tends to be low.",
+    "mirror4": "The \"verify\" link of an estimated value opens, on Comtrade, the partner records that have that country as partner."
   },
   "source": {
     "label": "Source",
@@ -100,7 +105,9 @@
     "sumOf": "Sum of what {n} countries reported",
     "legend": "Map legend",
     "noData": "No reported data",
-    "partial": "Partial year: not all countries have reported yet. Totals and rankings may change."
+    "partial": "Partial year: not all countries have reported yet. Totals and rankings may change.",
+    "mirrorOf": "+ {value} estimated for {n} non-reporting country (derived) | + {value} estimated for {n} non-reporting countries (derived)",
+    "legendMirror": "Estimated (derived)"
   },
   "tip": {
     "share": "{share} of world"
@@ -191,5 +198,14 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "reset": "Reset view"
+  },
+  "mirror": {
+    "tip": "Estimated from partners · derived",
+    "badge": "Derived",
+    "how": "How we estimate",
+    "explain": {
+      "x": "{country} did not report to Comtrade for {year}. We estimate it by adding up what {n} partner reported importing from it. | {country} did not report to Comtrade for {year}. We estimate it by adding up what {n} partners reported importing from it.",
+      "m": "{country} did not report to Comtrade for {year}. We estimate it by adding up what {n} partner reported exporting to it. | {country} did not report to Comtrade for {year}. We estimate it by adding up what {n} partners reported exporting to it."
+    }
   }
 }

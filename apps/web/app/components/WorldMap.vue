@@ -21,6 +21,8 @@ const props = defineProps<{
   arcs?: { from: string; to: string; w: number }[]
   /** mapa só de fundo (camada Preços, com o painel por cima): sem hover, clique nem tooltip */
   backdrop?: boolean
+  /** ISO3 com valor ESTIMADO (dados espelho, ADR 0014): ganham hachura sobre a cor */
+  hatched?: string[]
 }>()
 const emit = defineEmits<{ select: [iso3: string] }>()
 
@@ -219,6 +221,10 @@ watch(arcKey, () => {
 // ---------- hover / tooltip ----------
 const hovered = ref<Shape>()
 const pointer = reactive({ x: 0, y: 0 })
+const hatchedShapes = computed(() => {
+  const set = new Set(props.hatched ?? [])
+  return set.size ? shapes.value.filter((sh) => sh.iso3 && set.has(sh.iso3)) : []
+})
 const selectedShape = computed(() => shapes.value.find((s) => s.iso3 && s.iso3 === props.selected))
 
 function shapeFrom(e: Event) {
@@ -362,6 +368,12 @@ defineExpose({ zoomButton, resetView })
           <stop offset="0%" stop-color="#121826" />
           <stop offset="100%" stop-color="#0b0f17" />
         </radialGradient>
+        <!-- hachura dos valores estimados: espessura e espaçamento em pixels de tela (acompanham o zoom) -->
+        <!-- duas linhas (escura + clara): legível tanto sobre o tom mais claro quanto sobre o mais forte -->
+        <pattern id="hatch" patternUnits="userSpaceOnUse" :width="6 * unit" :height="6 * unit" patternTransform="rotate(45)">
+          <line class="hatch-dark" :x1="1 * unit" y1="0" :x2="1 * unit" :y2="6 * unit" :style="{ strokeWidth: 1.4 * unit }" />
+          <line class="hatch-light" :x1="2.4 * unit" y1="0" :x2="2.4 * unit" :y2="6 * unit" :style="{ strokeWidth: 1.2 * unit }" />
+        </pattern>
       </defs>
 
       <path class="sphere" :d="spherePath" fill="url(#ocean)" />
@@ -377,6 +389,9 @@ defineExpose({ zoomButton, resetView })
           :class="{ 'is-selected': s === selectedShape, 'no-data': !s.iso3, antarctica: s.iso3 === 'ATA', 'is-partner': !!s.iso3 && partners.has(s.iso3) }"
           :style="s.iso3 && fills?.[s.iso3] ? { fill: fills[s.iso3] } : undefined"
         />
+      </g>
+      <g v-if="hatchedShapes.length" class="hatches" aria-hidden="true">
+        <path v-for="s in hatchedShapes" :key="s.key" :d="s.d" fill="url(#hatch)" />
       </g>
     </svg>
 
@@ -504,6 +519,10 @@ svg {
 .choropleth .country.antarctica { fill: var(--land); } /* nunca tem dado: branca, viraria uma faixa enorme */
 .country.no-data { cursor: default; }
 .focused .country:not(.is-selected):not(.is-partner) { fill-opacity: 0.45; }
+.hatches { pointer-events: none; }
+.hatch-dark { stroke: var(--hatch-dark); }
+.hatch-light { stroke: var(--hatch-light); }
+.focused .hatches { opacity: 0.6; }
 /* fill-opacity, não opacity: opacity em 240 <path> cria uma camada de composição por país (hover travava) */
 
 .outline {

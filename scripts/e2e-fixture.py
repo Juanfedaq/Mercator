@@ -32,7 +32,8 @@ def main() -> int:
             dest = OUT / "trade" / hs / f.name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(f, dest)
-            cited |= {fl["dataset_id"] for fl in json.loads(f.read_text())["flows"].values()}
+            for fl in json.loads(f.read_text())["flows"].values():
+                cited |= {fl["dataset_id"], *fl.get("mirror", {}).get("dataset_ids", [])}
     for pid in PRODUCTION:
         f = SRC / "production" / f"{pid}.json"
         shutil.copy(f, OUT / "production" / f.name)

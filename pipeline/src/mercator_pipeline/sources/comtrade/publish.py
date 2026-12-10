@@ -2,6 +2,10 @@
 
 Licença (ADR 0009): publicamos só AGREGADOS e derivados (total por país, 5 maiores
 parceiros, participação), nunca os registros brutos.
+
+Dados espelho (ADR 0014): país que não reportou NADA ao Comtrade no ano ganha uma estimativa a partir do que os
+parceiros reportaram (exportação = importações dos parceiros vindas dele; importação = exportações dos parceiros
+para ele). Valor reportado nunca é substituído. O site marca como "derivado".
 """
 
 from __future__ import annotations
@@ -11,6 +15,7 @@ import duckdb
 from .normalize import GROUP_ALLOWLIST
 
 TOP_PARTNERS = 5
+MIRROR_OF = {"X": "M", "M": "X"}  # fluxo estimado ← fluxo reportado pelos parceiros
 
 
 def _reporter_filter() -> str:
@@ -63,6 +68,8 @@ def build_slice(con: duckdb.DuckDBPyConnection, hs: str, year: int) -> dict:
                 labels[key] = p_name
             countries[rep].setdefault(f"{k}p", []).append([key, round(value)])
 
+        _add_mirror(con, hs, year, flow, flows, countries, labels)
+
     for iso3, name in con.execute(
         f"select a.iso3, a.name from areas a where a.is_group and a.code in "
         f"({','.join(str(c) for c in GROUP_ALLOWLIST)})"
@@ -70,6 +77,62 @@ def build_slice(con: duckdb.DuckDBPyConnection, hs: str, year: int) -> dict:
         labels[iso3] = name
 
     return {"hs": hs, "year": year, "flows": flows, "countries": countries, "labels": labels}
+
+
+def _add_mirror(con, hs, year, flow, flows, countries, labels) -> None:
+    """Estimativa espelho do fluxo `flow` para os países sem nenhum dado reportado no ano (ver ADR 0014)."""
+    k = flow.lower()
+    # quem reportou QUALQUER coisa no ano (país × ano); calculado uma vez por build
+    con.execute(
+        """create temp table if not exists reporters_by_year as
+           select distinct t.year, a.iso3 from trade_flows t join areas a on a.code = t.reporter_code
+           where a.iso3 is not null"""
+    )
+    rows = con.execute(
+        f"""with reporters as (select iso3 from reporters_by_year where year = ?),
+            m as (
+                select pa.iso3 as country, pa.code as pcode, ra.iso3 as partner, ra.name as pname, ra.code as rcode,
+                       t.value_usd as v, t.net_weight_kg as kg, t.dataset_id
+                from trade_flows t
+                join areas pa on pa.code = t.partner_code
+                join areas ra on ra.code = t.reporter_code
+                where t.hs_code = ? and t.year = ? and t.flow = ? and t.value_usd > 0
+                  and not pa.is_group and regexp_matches(pa.iso3, '^[A-Z]{{3}}$')
+                  and {_reporter_filter().replace("a.", "ra.")}
+                  and pa.iso3 not in (select iso3 from reporters))
+            select country, partner, pname, rcode, sum(v), sum(kg), count(kg), count(*), list(distinct dataset_id),
+                   min(pcode)
+            from m group by country, partner, pname, rcode order by country, sum(v) desc""",
+        [year, hs, year, MIRROR_OF[flow]],
+    ).fetchall()
+    if not rows:
+        return
+    datasets: set[str] = set()
+    by_country: dict[str, list] = {}
+    pcode: dict[str, int] = {}
+    for country, partner, pname, rcode, v, kg, n_kg, n, ds, pc in rows:
+        by_country.setdefault(country, []).append((partner, pname, rcode, v, kg if n_kg == n else None))
+        datasets.update(ds)
+        pcode[country] = min(pc, pcode.get(country, pc))
+    total = 0.0
+    for country, parts in by_country.items():
+        value = sum(p[3] for p in parts)
+        kg = None if any(p[4] is None for p in parts) else sum(p[4] for p in parts)
+        total += value
+        c = countries.setdefault(country, {})
+        c["pc"] = pcode[
+            country
+        ]  # M49 como PARCEIRO: o link "verificar" filtra os dados dos parceiros por ele
+        c[k] = [round(value), round(kg) if kg else None]
+        c[f"{k}n"] = len(parts)  # nº de parceiros que compõem a estimativa (marca o fluxo como espelho)
+        top = []
+        for partner, pname, rcode, v, _ in parts[:TOP_PARTNERS]:
+            key = partner or f"M{rcode}"
+            if len(key) != 3 or not key.isalpha() or not key.isupper():
+                labels[key] = pname
+            top.append([key, round(v)])
+        c[f"{k}p"] = top
+    flows[k]["mirror"] = {"dataset_ids": sorted(datasets), "total": total, "countries": len(by_country)}
 
 
 def coverage(con: duckdb.DuckDBPyConnection, hs: str) -> dict[int, int]:

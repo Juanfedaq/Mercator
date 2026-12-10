@@ -9,7 +9,7 @@
 | **Reporter / Partner** | País que reportou o dado / país do outro lado do fluxo. |
 | **FOB** | *Free on Board*: valor da mercadoria no porto de saída. Padrão de exportações. |
 | **CIF** | *Cost, Insurance and Freight*: inclui frete e seguro. Padrão de importações. Por isso importações ≥ exportações espelhadas. |
-| **Mirror data** | Usar o que o parceiro reportou para estimar o fluxo de um país que não reportou. |
+| **Mirror data** | Usar o que o parceiro reportou para estimar o fluxo de um país que não reportou. No site: "derivado", hachurado ([ADR 0014](decisions/0014-mirror-data.md)). |
 | **Reexportação** | Mercadoria importada e reexportada sem transformação relevante (ex.: Holanda, Singapura). |
 | **Commodity** | Bem primário padronizado (grãos, minérios, energia). No Mercator, um `commodity_id` do registry. |
 | **Pink Sheet** | Publicação mensal de preços de commodities do Banco Mundial. |

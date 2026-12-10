@@ -44,6 +44,7 @@ Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yam
 - [x] Arcos de fluxo (SVG, sem deck.gl: 5 arcos não justificam WebGL) — 2026-12-09
 - [x] Linha do tempo animada dos arcos (▶ com país aberto: espessuras em transição, câmera estável) — 2026-12-10
 - [ ] Busca de produto pela árvore HS
+- [x] Dados espelho para quem não reportou (Rússia, Catar…), rotulados "derivado" — 2026-12-10 ([ADR 0014](decisions/0014-mirror-data.md))
 
 ## Fase 3: Análises
 - [ ] Concentração de mercado, dependência de importação, choques de preço

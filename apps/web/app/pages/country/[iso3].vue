@@ -5,7 +5,7 @@ const { t, locale } = useI18n()
 const route = useRoute()
 const localePath = useLocalePath()
 const countryName = useCountryName()
-const { index, slice, product, year, verifyUrl } = useTrade()
+const { index, slice, product, year, verifyUrl, verifyMirrorUrl } = useTrade()
 const layer = useLayer()
 // a seção da camada ativa vem primeiro
 const order = (l: string) => (l === layer.value ? 0 : l === 'trade' ? 1 : l === 'prices' ? 2 : 3)
@@ -55,19 +55,26 @@ function rankIn(flow: 'x' | 'm') {
 
 const flows = computed(() =>
   (['x', 'm'] as const).map((f) => {
-    const v = data.value?.[f]
+    const d = data.value
+    const v = d?.[f]
     const info = slice.value?.flows[f]
-    const partners = data.value?.[`${f}p`] ?? []
+    const partners = d?.[`${f}p`] ?? []
+    // estimativa espelho (ADR 0014): a fonte é o que os parceiros reportaram
+    const mirror = d?.[`${f}n`]
+    const datasetId = mirror ? info?.mirror?.dataset_ids[0] : info?.dataset_id
     return {
       key: f,
       value: v?.[0],
       kg: v?.[1],
-      share: v && info ? formatShare(v[0], info.total, locale.value) : undefined,
+      share: v && info ? formatShare(v[0], worldTotal(info), locale.value) : undefined,
       rank: rankIn(f),
       partners,
       max: partners[0]?.[1] ?? 1,
-      datasetId: info?.dataset_id,
-      verify: data.value ? verifyUrl(info?.dataset_id, data.value.rc) : undefined,
+      mirror,
+      datasetId,
+      verify: mirror
+        ? d?.pc !== undefined ? verifyMirrorUrl(datasetId, d.pc) : undefined
+        : d?.rc !== undefined ? verifyUrl(datasetId, d.rc) : undefined,
     }
   }),
 )
@@ -94,7 +101,10 @@ function partnerName(code: string) {
 
       <template v-if="slice">
         <div v-for="f in flows" :key="f.key" class="flow">
-          <p class="label">{{ t(`flow.${f.key}`) }}</p>
+          <p class="label">
+            {{ t(`flow.${f.key}`) }}
+            <span v-if="f.value && f.mirror" class="derived">{{ t('mirror.badge') }}</span>
+          </p>
           <template v-if="f.value">
             <p class="big num">{{ formatUSD(tweened[f.key].value, locale) }}</p>
             <p class="meta num">
@@ -102,6 +112,10 @@ function partnerName(code: string) {
               <template v-if="f.kg"> · {{ formatTonnes(f.kg, locale) }}</template>
             </p>
 
+            <p v-if="f.mirror" class="mirror-note">
+              {{ t(`mirror.explain.${f.key}`, { country: name, year, n: f.mirror }, f.mirror) }}
+              <NuxtLink :to="localePath({ name: 'methodology', hash: '#mirror', query: route.query })">{{ t('mirror.how') }}</NuxtLink>
+            </p>
             <p v-if="f.partners.length" class="sub">{{ t(`country.partners.${f.key}`) }}</p>
             <ol class="partners">
               <li v-for="[code, v] in f.partners" :key="code">
@@ -235,6 +249,17 @@ a.pname:hover { color: var(--accent); }
 .facts dd { margin: 0; font-size: 14px; font-weight: 600; }
 .price-row { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0; font-size: 13px; }
 .price-row .label { font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--text-secondary); }
+.derived {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: var(--radius-s);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.mirror-note { margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: var(--text-secondary); }
+.mirror-note a { color: var(--accent); }
 .empty { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
 .sk {
   height: 120px;

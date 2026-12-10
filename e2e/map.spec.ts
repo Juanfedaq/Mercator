@@ -133,3 +133,13 @@ test.describe('navegador em inglês', () => {
     await expect(page).not.toHaveURL(/\/en/)
   })
 })
+
+test('país que não reportou aparece estimado (derivado), hachurado e com fonte dos parceiros', async ({ page }) => {
+  await page.goto('./country/RUS?hs=0901&year=2023')
+  await expect(page.locator('.hatches path')).not.toHaveCount(0)
+  const panel = page.locator('aside.panel')
+  await expect(panel.getByText('Derivado').first()).toBeVisible()
+  await expect(panel.getByText(/Rússia não reportou ao Comtrade em 2023/).first()).toBeVisible()
+  // "verificar" do valor estimado filtra os dados dos parceiros pelo país como parceiro (M49 643)
+  await expect(panel.locator('a.verify').first()).toHaveAttribute('href', /partnerCode=643/)
+})

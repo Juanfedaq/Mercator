@@ -9,7 +9,12 @@ const { slice, product, year, flow, ranking, isPartial } = useTrade()
 const lang = computed(() => (locale.value === 'en' ? 'en' : 'pt'))
 
 const info = computed(() => slice.value?.flows[flow.value])
-const total = useTween(() => info.value?.total ?? 0, 700)
+// total mundial = reportado + estimado (dados espelho, ADR 0014); a legenda abaixo separa os dois
+const total = useTween(() => worldTotal(info.value), 700)
+const mirror = computed(() => info.value?.mirror)
+const hatchSwatch = computed(
+  () => `repeating-linear-gradient(45deg, var(--hatch-dark) 0 1.4px, var(--hatch-light) 1.4px 2.6px, transparent 2.6px 5px), ${SEQ_TRADE[4]}`,
+)
 const top = computed(() => ranking.value.slice(0, 5))
 const max = computed(() => top.value[0]?.value ?? 1)
 
@@ -29,7 +34,12 @@ const legend = computed(() => {
       <h1>{{ product.name[lang] }} <span class="mono hs">HS {{ product.hs }}</span></h1>
 
       <p class="total num">{{ formatUSD(total, locale) }}</p>
-      <p class="caption">{{ t('insight.sumOf', { n: info.reporters }) }}</p>
+      <p class="caption">
+        {{ t('insight.sumOf', { n: info.reporters }) }}
+        <template v-if="mirror">
+          <br>{{ t('insight.mirrorOf', { n: mirror.countries, value: formatUSD(mirror.total, locale) }, mirror.countries) }}
+        </template>
+      </p>
       <p v-if="year && isPartial(year)" class="partial" role="note">
         <span aria-hidden="true">⚠</span> {{ t('insight.partial') }}
       </p>
@@ -39,7 +49,7 @@ const legend = computed(() => {
           <NuxtLink :to="localePath({ name: 'country-iso3', params: { iso3: r.iso3 }, query: route.query })">
             <span class="rank num">{{ i + 1 }}</span>
             <span class="name">{{ countryName(r.iso3, slice.labels[r.iso3] ?? r.iso3) }}</span>
-            <span class="value num">{{ formatShare(r.value, info.total, locale) }}</span>
+            <span class="value num"><span v-if="r.mirror" :title="t('mirror.tip')">≈ </span>{{ formatShare(r.value, worldTotal(info), locale) }}</span>
             <span class="bar" :style="{ '--w': r.value / max }" aria-hidden="true" />
           </NuxtLink>
         </li>
@@ -49,6 +59,10 @@ const legend = computed(() => {
         <div v-for="l in legend" :key="l.color" class="swatch">
           <span :style="{ background: l.color }" />
           <small class="num">{{ l.label }}</small>
+        </div>
+        <div v-if="mirror" class="swatch">
+          <span :style="{ background: hatchSwatch }" />
+          <small>{{ t('insight.legendMirror') }}</small>
         </div>
         <div class="swatch">
           <span class="nodata" />

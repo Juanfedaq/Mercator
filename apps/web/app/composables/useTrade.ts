@@ -45,16 +45,34 @@ export interface TradeIndex {
   datasets: Record<string, Dataset>
 }
 export interface CountryTrade {
-  rc: number
+  /** M49 do país como parceiro (só em estimativa espelho) */
+  pc?: number
+  /** M49 do reporter; ausente quando o país só tem estimativa espelho */
+  rc?: number
+  /** fluxo ESTIMADO por dados espelho (ADR 0014): nº de parceiros que reportaram */
+  xn?: number
+  mn?: number
   x?: [number, number | null]
   m?: [number, number | null]
   xp?: [string, number][]
   mp?: [string, number][]
 }
+export interface FlowInfo {
+  dataset_id: string
+  /** soma do que os países reportaram */
+  total: number
+  reporters: number
+  /** estimativa espelho dos países que não reportaram nada no ano (ADR 0014) */
+  mirror?: { dataset_ids: string[]; total: number; countries: number }
+}
+/** total mundial usado nas participações: reportado + estimado */
+export function worldTotal(info?: FlowInfo) {
+  return (info?.total ?? 0) + (info?.mirror?.total ?? 0)
+}
 export interface TradeSlice {
   hs: string
   year: number
-  flows: Partial<Record<Flow, { dataset_id: string; total: number; reporters: number }>>
+  flows: Partial<Record<Flow, FlowInfo>>
   countries: Record<string, CountryTrade>
   labels: Record<string, string>
 }
@@ -124,7 +142,7 @@ export function useTrade() {
     const f = flow.value
     return Object.entries(s.countries)
       .filter(([, c]) => c[f])
-      .map(([iso3, c]) => ({ iso3, value: c[f]![0], kg: c[f]![1] }))
+      .map(([iso3, c]) => ({ iso3, value: c[f]![0], kg: c[f]![1], mirror: c[`${f}n`] }))
       .sort((a, b) => b.value - a.value)
   })
 
@@ -152,5 +170,14 @@ export function useTrade() {
     return d ? `${d.public_url}&reporterCode=${reporterCode}` : undefined
   }
 
-  return { index, slice, product, year, flow, set, ranking, dataset, verifyUrl, isPartial, startLoader }
+  /** estimativa espelho: os registros dos PARCEIROS que têm este país como parceiro */
+  function verifyMirrorUrl(datasetId: string | undefined, partnerCode: number) {
+    const d = dataset(datasetId)
+    if (!d) return undefined
+    const u = new URL(d.public_url)
+    u.searchParams.set('partnerCode', String(partnerCode))
+    return u.toString()
+  }
+
+  return { index, slice, product, year, flow, set, ranking, dataset, verifyUrl, verifyMirrorUrl, isPartial, startLoader }
 }

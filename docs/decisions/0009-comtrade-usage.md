@@ -1,6 +1,6 @@
 # 0009 — Uso do UN Comtrade: só agregados, link de verificação por número
 
-- **Status:** Aceito
+- **Status:** Aceito; item 4 substituído pela [ADR 0014](0014-mirror-data.md) (dados espelho)
 - **Data:** 2026-12-09
 
 ## Contexto
@@ -22,7 +22,8 @@ visualization system can present actual figures of UN Comtrade"; transformaçõe
 3. Cada número tem um link **"verificar"**: a consulta da API pública de *preview* do Comtrade
    (sem chave), que retorna exatamente aquele valor. O link é montado a partir do `public_url` do
    manifesto + `reporterCode`.
-4. Valores **como reportados pelo país** (sem dados espelho). Países que não reportaram ficam sem cor.
+4. ~~Valores **como reportados pelo país** (sem dados espelho). Países que não reportaram ficam sem cor.~~
+   Substituído pela ADR 0014: quem não reportou nada no ano ganha estimativa espelho rotulada "derivado".
 5. Comércio organizado **por código HS4** (um produto por código). A commodity só agrupa os códigos.
 6. Anos com cobertura abaixo de 90% do melhor ano são marcados como **parciais**. O ano padrão do site
    é o mais recente sem ano parcial em nenhum produto.

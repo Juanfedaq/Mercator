@@ -42,6 +42,9 @@ retorna o número exato de um país.
 - Campos `*Desc` e `*ISO` vêm `null` na API de dados: usar as tabelas de referência.
 - `netWgt` pode ser 0/nulo (tratado como sem peso).
 - Revisões do HS mudam códigos ao longo do tempo: guardamos `hs_rev` (ex.: H6).
+- **Dados espelho** (ADR 0014): o mesmo país tem códigos diferentes como reporter e como parceiro (Suíça 757/756,
+  EUA 842/841, Índia 699/356, França 251/250). Comparar "quem reportou" sempre por **ISO3**, nunca pelo código.
+  Rússia não reporta desde 2022; o ano mais recente tem ~40 reporters a menos, então a estimativa ali fica baixa.
 
 ## Histórico
 - 2026-12-09: ficha criada; acesso, limites e licença conferidos; conector implementado.

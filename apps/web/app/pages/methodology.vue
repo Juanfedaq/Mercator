@@ -29,6 +29,14 @@ const usgsCitation = computed(() => citation('usgs-mcs'))
       <li>{{ t('methodology.trade5') }}</li>
     </ul>
     <p class="note">{{ t('methodology.license') }}</p>
+    <h2 id="mirror">{{ t('methodology.mirrorTitle') }}</h2>
+    <p>{{ t('methodology.mirror1') }}</p>
+    <ul>
+      <li>{{ t('methodology.mirror2') }}</li>
+      <li>{{ t('methodology.mirror3') }}</li>
+      <li>{{ t('methodology.mirror4') }}</li>
+    </ul>
+
     <h2>{{ t('methodology.productionTitle') }}</h2>
     <ul>
       <li>{{ t('methodology.production1') }}</li>

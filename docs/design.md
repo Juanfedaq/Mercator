@@ -50,6 +50,10 @@ valores de comércio são muito assimétricos. Mapa e legenda usam os mesmos lim
 - **Divergente** (ex.: saldo comercial): azul ↔ vermelho, com ponto médio cinza `#383838`.
 - **Status** (reservado, sempre com ícone e rótulo): good `#0aac23` · warning `#fbb315` · serious `#f18a59` · critical `#dc3c3d`.
 - **Acento de UI** (seleção, foco, controles ativos): `#f0c674` dourado. Nunca usado como cor de dado.
+- **Valor estimado (dados espelho, ADR 0014)**: hachura a 45° sobre a cor do dado, com duas linhas (escura
+  `--hatch-dark` + clara `--hatch-light`), porque uma só some num dos extremos da rampa. É codificação secundária
+  (textura), não cor nova: a classe do país continua pela cor. Espessura e espaçamento em pixels de tela (multiplicados
+  por `unit`), como os arcos. No ranking: "≈"; no painel: selo "Derivado" e nº de parceiros.
 
 ## Gráficos de linha (`PriceChart.vue`)
 - Linhas de 2px, grade horizontal recessiva (`--border`), eixo Y a partir de zero, um único eixo.

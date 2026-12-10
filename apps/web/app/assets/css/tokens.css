@@ -8,6 +8,9 @@
   --surface-glass: rgb(15 19 27 / 0.72);
   --land: #1f2737;
   --land-empty: #eef1f5; /* país sem dado/zero nas camadas com coroplético */
+  /* hachura sobre a cor do dado = valor estimado (dados espelho, ADR 0014) */
+  --hatch-dark: rgb(10 13 19 / 0.55);
+  --hatch-light: rgb(255 255 255 / 0.55);
   --land-hover: #2f3a50;
   --land-selected: #2b3448;
   --border: #252c3a;

@@ -35,6 +35,10 @@ const fills = computed<Record<string, string>>(() => {
   for (const r of rk) out[r.iso3] = colors[classify(r.value, breaks.value)]!
   return out
 })
+// países com valor estimado (dados espelho, ADR 0014) no fluxo atual: hachura no mapa
+const hatched = computed(() =>
+  layer.value === 'trade' ? ranking.value.filter((r) => r.mirror).map((r) => r.iso3) : [],
+)
 const rankOf = computed(() => new Map(active.value.ranking.map((r, i) => [r.iso3, i + 1])))
 
 // arcos: país selecionado ↔ 5 maiores parceiros do fluxo atual (exportação: sai do país; importação: chega)
@@ -56,8 +60,9 @@ function tip(iso3?: string) {
   return {
     empty: false as const,
     value: formatUSD(c[0], locale.value),
-    share: formatShare(c[0], info.total, locale.value),
+    share: formatShare(c[0], worldTotal(info), locale.value),
     rank: rankOf.value.get(iso3!),
+    mirror: !!s.countries[iso3!]?.[`${flow.value}n`],
   }
 }
 
@@ -73,6 +78,7 @@ function prodTip(iso3?: string) {
     value: prod.format(v),
     share: w ? formatShare(v, w, locale.value) : '—',
     rank: rankOf.value.get(iso3!),
+    mirror: false,
   }
 }
 
@@ -106,6 +112,7 @@ function onSelect(iso3: string) {
       :choropleth="layer !== 'prices'"
       :arcs="arcs"
       :backdrop="layer === 'prices'"
+      :hatched="hatched"
       @select="onSelect"
     >
       <template #tooltip="{ iso3 }">
@@ -116,6 +123,7 @@ function onSelect(iso3: string) {
             <p v-else class="tip-row num">
               <strong>{{ tp.value }}</strong>
               <span>{{ t('tip.share', { share: tp.share }) }} · #{{ tp.rank }}</span>
+              <span v-if="tp.mirror" class="tip-mirror">{{ t('mirror.tip') }}</span>
             </p>
           </template>
         </template>
@@ -133,5 +141,6 @@ function onSelect(iso3: string) {
 .shell { position: fixed; inset: 0; }
 .tip-row { display: flex; flex-direction: column; margin: 4px 0 0; font-size: 12px; color: var(--text-secondary); }
 .tip-row strong { font-size: 15px; color: var(--text-primary); }
+.tip-mirror { margin-top: 2px; color: var(--text-muted); }
 .tip-empty { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); }
 </style>

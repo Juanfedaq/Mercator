@@ -66,7 +66,8 @@ def validate_published(root: Path = paths.WEB_DATA) -> list[str]:
         rel = f.relative_to(root).as_posix()
         out += _errors(v, d, rel)
         for fl in d.get("flows", {}).values():
-            cited.setdefault(fl.get("dataset_id", ""), rel)
+            for ds in [fl.get("dataset_id", ""), *fl.get("mirror", {}).get("dataset_ids", [])]:
+                cited.setdefault(ds, rel)
 
     v = validator("production.schema.json")
     for f in sorted((root / "production").glob("*.json")):
