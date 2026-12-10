@@ -154,3 +154,13 @@ test('perfil do país: total, capítulos, parceiros; o fluxo muda pela URL', asy
   await prof.getByRole('radio', { name: 'Importações' }).click()
   await expect(page).toHaveURL(/flow=m/)
 })
+
+test('sem perfil publicado (404 ou HTML no lugar do JSON), a seção não aparece', async ({ page }) => {
+  await page.route('**/data/profile/**', (r) =>
+    r.fulfill({ status: 200, contentType: 'text/html', body: '<!DOCTYPE html><html></html>' }),
+  )
+  await page.goto('./country/BRA?hs=0901&year=2023')
+  await expect(page.locator('aside.panel')).toBeVisible()
+  await expect(page.getByText('Exportações').first()).toBeVisible()
+  await expect(page.locator('section.profile')).toHaveCount(0)
+})

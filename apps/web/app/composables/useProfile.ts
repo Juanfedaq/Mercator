@@ -39,15 +39,23 @@ export function useProfile() {
   const pindex = useState<ProfileIndex | null>('profile-index', () => null)
 
   async function loadIndex() {
-    // 404 = perfil ainda não publicado (capítulos incompletos): a seção simplesmente não aparece
-    indexPromise ??= $fetch<ProfileIndex>(`${baseURL}data/profile/index.json`).catch(() => null)
+    // 404 = perfil ainda não publicado (capítulos incompletos): a seção simplesmente não aparece.
+    // Confere o formato: um servidor com fallback de SPA devolve o HTML do app com status 200.
+    indexPromise ??= $fetch<ProfileIndex>(`${baseURL}data/profile/index.json`)
+      .then((d) => (d && typeof d === 'object' && Array.isArray(d.years) && d.years.length ? d : null))
+      .catch(() => null)
     pindex.value = await indexPromise
     return pindex.value
   }
 
   function load(iso3: string) {
     if (!cache.has(iso3)) {
-      cache.set(iso3, $fetch<ProfileData>(`${baseURL}data/profile/${iso3}.json`).catch(() => null))
+      cache.set(
+        iso3,
+        $fetch<ProfileData>(`${baseURL}data/profile/${iso3}.json`)
+          .then((d) => (d && typeof d === 'object' && d.iso3 === iso3 ? d : null))
+          .catch(() => null),
+      )
     }
     return cache.get(iso3)!
   }
