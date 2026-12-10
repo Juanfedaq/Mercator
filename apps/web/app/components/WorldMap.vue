@@ -132,8 +132,11 @@ function target(): VB {
 }
 
 let raf = 0
+/** enquadramento de destino da última animação (a câmera pode estar no meio do caminho) */
+let goal: VB = [0, 0, W, H]
 function animateTo(to: VB, duration = 900) {
   cancelAnimationFrame(raf)
+  goal = to
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   if (reduce || duration === 0) {
     viewBox.value = to
@@ -192,7 +195,18 @@ const partners = computed(() => new Set((props.arcs ?? []).flatMap((a) => [a.fro
 // em px de tela e o arco sai picotado no zoom. A espessura em px vira unidades do mapa aqui.
 const unit = computed(() => viewBox.value[2] / Math.max(1, size.w))
 
-watch([() => props.selected, () => props.panelOpen, () => props.sideCard, shapes, arcKey], () => animateTo(target()))
+watch([() => props.selected, () => props.panelOpen, () => props.sideCard, shapes], () => animateTo(target()))
+// Parceiros mudaram (outro ano, fluxo ou produto) com o mesmo país: só move a câmera se algum ponto sair da tela.
+// Assim o ▶ não fica "pulando" de enquadramento a cada ano.
+watch(arcKey, () => {
+  const [x, y, w, h] = goal
+  const { top, right, bottom, left } = insets()
+  const box = [x + w * left, y + h * top, x + w * (1 - right), y + h * (1 - bottom)]
+  const out = arcGeoms.value.some(({ p1, p0 }) =>
+    [p0, p1].some(([px, py]) => px < box[0]! || px > box[2]! || py < box[1]! || py > box[3]!),
+  )
+  if (out) animateTo(target())
+})
 
 // ---------- hover / tooltip ----------
 const hovered = ref<Shape>()
@@ -253,7 +267,9 @@ function onClick(e: MouseEvent) {
         <path class="outline outline-selected" :d="selectedShape.d" />
       </template>
 
-      <g v-if="arcGeoms.length" :key="arcKey" class="arcs" aria-hidden="true">
+      <!-- cada arco tem chave própria (origem>destino): ao trocar de ano (▶), o parceiro que continua só muda de
+           espessura (transição); o que entra se desenha; o que sai some -->
+      <g v-if="arcGeoms.length" class="arcs" aria-hidden="true">
         <path v-for="a in arcGeoms" :key="`h${a.key}`" class="arc-halo" :d="a.d" :style="{ strokeWidth: (a.width + 3) * unit }" pathLength="1" />
         <path v-for="a in arcGeoms" :key="a.key" class="arc" :d="a.d" :style="{ strokeWidth: a.width * unit }" pathLength="1" />
         <!-- ponto no destino: traço de comprimento zero com ponta redonda = círculo em px de tela, em qualquer zoom -->
@@ -351,6 +367,7 @@ svg {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: arc-draw 900ms var(--ease-out) forwards;
+  transition: stroke-width var(--dur-slow) var(--ease-out);
 }
 .arc { stroke: var(--text-primary); }
 .arc-halo { stroke: var(--bg); stroke-opacity: 0.7; }

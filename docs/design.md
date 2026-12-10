@@ -142,3 +142,6 @@ O que pesava e as regras que ficaram:
 - O desenho anima da origem ao destino (a direção do fluxo é o próprio traço). Sem `vector-effect` nos arcos:
   com `non-scaling-stroke` o Chrome picota o tracejado da animação no zoom; a espessura em px é convertida
   para unidades do mapa. `prefers-reduced-motion`: arcos aparecem prontos.
+- Linha do tempo (▶) com país aberto: cada arco tem chave própria (origem>destino). Parceiro que continua só muda
+  de espessura (transição `--dur-slow`); parceiro novo se desenha; o que sai some. A câmera só se move se algum
+  ponto ficar fora do enquadramento de DESTINO (não do atual, que pode estar no meio da animação).

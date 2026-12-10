@@ -42,7 +42,7 @@ Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yam
 ## Fase 2: Amplitude
 - [ ] Todos os capítulos HS2, depois HS4
 - [x] Arcos de fluxo (SVG, sem deck.gl: 5 arcos não justificam WebGL) — 2026-12-09
-- [ ] Linha do tempo animada dos arcos (ver o fluxo mudar ano a ano com ▶)
+- [x] Linha do tempo animada dos arcos (▶ com país aberto: espessuras em transição, câmera estável) — 2026-12-10
 - [ ] Busca de produto pela árvore HS
 
 ## Fase 3: Análises
