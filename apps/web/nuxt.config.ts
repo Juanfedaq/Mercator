@@ -18,6 +18,19 @@ export default defineNuxtConfig({
         { name: 'color-scheme', content: 'dark' },
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/mercator/favicon.svg' }],
+      // Idioma na raiz ANTES da hidratação. O HTML da raiz é o pré-renderizado em pt; se o i18n trocar para
+      // en durante a hidratação, o Vue acusa divergência e o texto pisca. Mesma regra do detectBrowserLanguage
+      // abaixo: cookie da escolha do usuário, senão o primeiro idioma do navegador que o site tem.
+      script: [
+        {
+          tagPriority: 'critical',
+          innerHTML:
+            "(function(){var p=location.pathname;if(p!=='/mercator/'&&p!=='/mercator/index.html')return;" +
+            "var m=document.cookie.match(/(?:^|; )mercator_lang=(pt|en)/),l=m&&m[1];" +
+            "if(!l){var ls=navigator.languages||[navigator.language];for(var i=0;i<ls.length;i++){var c=String(ls[i]).slice(0,2).toLowerCase();if(c==='pt'||c==='en'){l=c;break}}}" +
+            "if(l==='en')location.replace('/mercator/en'+location.search+location.hash)})()",
+        },
+      ],
     },
   },
 

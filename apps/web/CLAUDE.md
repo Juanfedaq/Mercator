@@ -20,3 +20,5 @@ Base: [ADR 0008](../../docs/decisions/0008-app-shell-motion-dark-design.md) e [d
   (componente único `<SourceLink>`, a criar na Fase 1).
 - Estado da visualização fica na URL (query params), nunca só em memória.
 - `public/data/` e `public/geo/` são gerados. Não editar à mão.
+- Testes de interface ficam em `/e2e` (raiz do repo) e rodam sobre o build: seletores por papel/rótulo acessível
+  (`getByRole`) ou pelos atributos estáveis do mapa (`path.country[data-key="<M49>"]`). Ver docs/operations.md.

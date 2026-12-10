@@ -6,6 +6,10 @@
     "dev": "pnpm --filter web dev",
     "build": "pnpm --filter web generate",
     "typecheck": "pnpm --filter web typecheck",
-    "deploy": "bash scripts/deploy.sh"
+    "deploy": "bash scripts/deploy.sh",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
   }
 }

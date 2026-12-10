@@ -19,6 +19,9 @@ echo "→ dados (pipeline)"
 echo "→ build estático"
 pnpm --filter web generate
 
+echo "→ testes de interface (e2e)"
+pnpm e2e --reporter=line
+
 echo "→ enviando para $DEPLOY_SSH_HOST:$REMOTE (troca atômica)"
 # tar via ssh (sem depender de rsync): extrai numa pasta temporária e só então troca pela atual.
 tar -C apps/web/.output/public -czf - . | ssh "$DEPLOY_SSH_HOST" "set -e

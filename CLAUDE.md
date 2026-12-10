@@ -49,6 +49,7 @@ Pré-requisitos: Node 24 + pnpm (via corepack), uv (Python 3.13), Google Chrome 
 | `pnpm install` | instala o site (copia as fronteiras para `apps/web/public/geo/`) |
 | `pnpm dev` | site em http://localhost:3000/mercator/ |
 | `pnpm typecheck` | checagem de tipos do site |
+| `pnpm e2e` | testes de interface (Playwright, desktop + celular) sobre o build e o recorte fixo de `e2e/fixtures/data` |
 | `pnpm build` | gera o site estático em `apps/web/.output/public` |
 | `pnpm deploy` | build + envio via SSH para a Hostinger |
 | `bash scripts/update.sh [--dry-run]` | baixa todas as fontes e publica só se houver dado novo (roda pelo timer mensal) |
@@ -63,4 +64,4 @@ Pré-requisitos: Node 24 + pnpm (via corepack), uv (Python 3.13), Google Chrome 
 
 **Verificação visual**: depois de mudar a UI, gere o build, sirva-o e rode
 `scripts/screenshot.py` (instruções no próprio arquivo). Olhe as imagens antes de dizer que está pronto.
-Teste desktop (1440×860) e celular (390×844).
+Teste desktop (1440×860) e celular (390×844). Comportamento novo na UI ganha teste em `e2e/` (`pnpm e2e`).

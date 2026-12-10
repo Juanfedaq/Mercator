@@ -35,12 +35,25 @@ Cota do Comtrade: uma atualização mensal usa ~72 chamadas (18 produtos × 2 an
 Quando um ano novo entra na janela "recent", são mais 36.
 
 ## Publicação manual
-`pnpm deploy` (= `scripts/deploy.sh`): `mercator check` + `mercator build` + `nuxt generate` + envio por SSH com troca
+`pnpm deploy` (= `scripts/deploy.sh`): `mercator check` + `mercator build` + `nuxt generate` + `pnpm e2e` + envio por SSH com troca
 atômica da pasta no servidor. Ver [ADR 0004](decisions/0004-static-hosting-hostinger.md).
 
 ## CI (GitHub Actions)
-`.github/workflows/ci.yml` roda a cada push e PR: ruff, pytest e `mercator check` no pipeline; `pnpm typecheck` no site.
-Não usa segredos nem dados brutos (só os manifestos commitados).
+`.github/workflows/ci.yml` roda a cada push e PR: ruff, pytest e `mercator check` no pipeline; `pnpm typecheck` no site;
+testes de interface no job `e2e`. Não usa segredos nem dados brutos (só os manifestos commitados).
+
+## Testes de interface (e2e)
+Playwright, em `e2e/`, nos tamanhos de referência: desktop 1440×860 e celular 390×844 (toque). Cobrem o carregamento
+do mapa sem erros (inclusive de hidratação), seleção de país com arcos, arrastar/zoom, camadas, painel de preços e
+filtros na URL, busca, idioma (redirecionamento da raiz por navegador e cookie) e o layout do celular.
+
+- Rodar: `pnpm build && pnpm e2e` (localmente usa o Google Chrome instalado; no CI, o Chromium do Playwright).
+- Dados: `e2e/serve.mjs` serve o build em `/mercator/`, mas `data/` vem de `e2e/fixtures/data`, um recorte fixo e
+  versionado (café no comércio; café e minério de ferro na produção; preços inteiros). Assim o CI testa sem brutos nem
+  chaves e o resultado não muda quando os dados mudam.
+- Mudou o formato dos dados publicados? Regenere o recorte depois do `mercator build`:
+  `cd pipeline && uv run python ../scripts/e2e-fixture.py` (ele valida o recorte contra `schema/`).
+- Falhou no CI: o job publica os traces (`e2e-traces`); abra com `pnpm exec playwright show-trace <trace.zip>`.
 
 ## Capítulos HS2 (carga inicial, dez/2026)
 `uv run mercator fetch comtrade --chapters --years 2020-2025 --max-calls 450` baixa os 96 capítulos (01–97, menos 77)
