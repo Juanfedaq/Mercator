@@ -101,11 +101,18 @@ test('celular: dock e barra cabem na tela', async ({ page, isMobile }) => {
   await page.goto('./')
   await expect(page.locator('.map.ready')).toBeVisible()
   const vw = page.viewportSize()!.width
-  for (const sel of ['.dock', 'header.bar', '.dock .years button', 'header.bar .langs']) {
+  for (const sel of ['.dock', 'header.bar', '.dock .years button']) {
     const b = (await page.locator(sel).last().boundingBox())!
     expect(b.x, sel).toBeGreaterThanOrEqual(0)
     expect(b.x + b.width, sel).toBeLessThanOrEqual(vw + 0.5)
   }
+  // o conteúdo da barra cabe dentro dela (não só dentro da tela)
+  const bar = (await page.locator('header.bar').boundingBox())!
+  for (const sel of ['header.bar .langs', 'header.bar .layers']) {
+    const b = (await page.locator(sel).boundingBox())!
+    expect(b.x + b.width, sel).toBeLessThanOrEqual(bar.x + bar.width + 0.5)
+  }
+  await expect(page.locator('header.bar .langs a:visible')).toHaveText(['EN'])
 })
 
 test.describe('navegador em inglês', () => {

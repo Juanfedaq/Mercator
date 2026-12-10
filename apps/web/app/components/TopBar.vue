@@ -184,6 +184,8 @@ const { show } = usePalette()
   .brand-text, .link { display: none; }
   .layers button { padding: 6px 9px; font-size: 12px; }
   .actions { gap: 0; }
+  /* no celular só aparece o idioma para o qual dá para trocar: os dois juntos não cabiam na barra */
+  .langs a.active { display: none; }
 }
 /* Android pequeno (360px): o "EN" saía da tela */
 @media (max-width: 380px) {
