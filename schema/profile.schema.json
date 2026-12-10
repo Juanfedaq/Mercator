@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://juanaquino.com.br/mercator/schema/profile.schema.json",
+  "title": "Perfil de comércio do país: data/profile/<ISO3>.json (comtrade/profile.py)",
+  "description": "Tudo o que o país exporta (x) e importa (m), por capítulo HS2. A proveniência de cada capítulo × fluxo × ano está em profile/index.json (ds).",
+  "type": "object",
+  "required": [
+    "iso3",
+    "x",
+    "m"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "iso3": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]{2}$"
+    },
+    "x": {
+      "$ref": "#/$defs/flow"
+    },
+    "m": {
+      "$ref": "#/$defs/flow"
+    },
+    "rc": {
+      "type": "integer",
+      "description": "M49 como reporter (link verificar do dado próprio)"
+    },
+    "pc": {
+      "type": "integer",
+      "description": "M49 como parceiro (link verificar da estimativa espelho)"
+    }
+  },
+  "$defs": {
+    "flow": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(19|20)\\d{2}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/year"
+      }
+    },
+    "year": {
+      "type": "object",
+      "required": [
+        "t",
+        "c",
+        "p",
+        "r"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "t": {
+          "type": "number",
+          "minimum": 0,
+          "description": "total (soma dos capítulos), USD"
+        },
+        "c": {
+          "type": "array",
+          "description": "capítulos em ordem de valor: [capítulo, USD]",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "pattern": "^\\d{2}$"
+              },
+              {
+                "type": "number",
+                "minimum": 0
+              }
+            ],
+            "items": false,
+            "minItems": 2
+          }
+        },
+        "p": {
+          "type": "array",
+          "maxItems": 10,
+          "description": "10 maiores parceiros somando todos os capítulos: [ISO3 ou código não-ISO, USD]",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number",
+                "minimum": 0
+              }
+            ],
+            "items": false,
+            "minItems": 2
+          }
+        },
+        "r": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "posição no mundo pelo total (reportados + estimados)"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "ESTIMATIVA ESPELHO (ADR 0014): nº de parceiros que a compõem"
+        }
+      }
+    }
+  }
+}

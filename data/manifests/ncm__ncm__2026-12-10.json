@@ -1,0 +1,19 @@
+{
+  "dataset_id": "ncm:ncm:2026-12-10",
+  "source_id": "ncm",
+  "title": "Nomenclatura Comum do Mercosul (NCM), Resolução Gecex nº 926/2026",
+  "public_url": "https://portalunico.siscomex.gov.br/classif/#/sumario?perfil=publico",
+  "retrieved_at": "2026-12-10T17:30:29+00:00",
+  "query": {
+    "ato": "Resolução Gecex nº 926/2026",
+    "vigencia": "Vigente em 10/12/2026",
+    "url": "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO"
+  },
+  "files": [
+    {
+      "path": "data/raw/ncm/ncm__2026-12-10.json.gz",
+      "sha256": "ac83250d6fb3d1096cc86cecb0ec99fe29536a251bca46f15c3817f4f8277e9d",
+      "bytes": 244128
+    }
+  ]
+}

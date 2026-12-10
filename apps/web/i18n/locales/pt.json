@@ -207,5 +207,21 @@
       "x": "{country} não reportou ao Comtrade em {year}. Estimamos somando o que {n} parceiro declarou ter importado dele. | {country} não reportou ao Comtrade em {year}. Estimamos somando o que {n} parceiros declararam ter importado dele.",
       "m": "{country} não reportou ao Comtrade em {year}. Estimamos somando o que {n} parceiro declarou ter exportado para ele. | {country} não reportou ao Comtrade em {year}. Estimamos somando o que {n} parceiros declararam ter exportado para ele."
     }
+  },
+  "profile": {
+    "title": "Comércio total",
+    "allGoods": "todos os produtos",
+    "rank": "{rank}º no mundo",
+    "series": "Total por ano",
+    "chapters": "Principais capítulos do Sistema Harmonizado",
+    "others": "+ {n} capítulo · {value} | + {n} capítulos · {value}",
+    "partners": {
+      "x": "Principais destinos (todos os produtos)",
+      "m": "Principais origens (todos os produtos)"
+    },
+    "fallback": "Perfil por capítulo disponível para {from}–{to}: mostrando o ano mais recente.",
+    "partial": "Pré-visualização: nem todos os capítulos foram baixados. Totais incompletos.",
+    "none": "Sem dado reportado nem estimado em {year}.",
+    "names": "Nomes dos capítulos: Nomenclatura Comum do Mercosul (NCM)."
   }
 }

@@ -207,5 +207,21 @@
       "x": "{country} did not report to Comtrade for {year}. We estimate it by adding up what {n} partner reported importing from it. | {country} did not report to Comtrade for {year}. We estimate it by adding up what {n} partners reported importing from it.",
       "m": "{country} did not report to Comtrade for {year}. We estimate it by adding up what {n} partner reported exporting to it. | {country} did not report to Comtrade for {year}. We estimate it by adding up what {n} partners reported exporting to it."
     }
+  },
+  "profile": {
+    "title": "Total trade",
+    "allGoods": "all goods",
+    "rank": "#{rank} in the world",
+    "series": "Total by year",
+    "chapters": "Top Harmonized System chapters",
+    "others": "+ {n} chapter · {value} | + {n} chapters · {value}",
+    "partners": {
+      "x": "Top destinations (all goods)",
+      "m": "Top origins (all goods)"
+    },
+    "fallback": "Chapter profile available for {from}–{to}: showing the latest year.",
+    "partial": "Preview: not all chapters have been downloaded. Totals are incomplete.",
+    "none": "No reported or estimated data in {year}.",
+    "names": "Chapter names: UN Comtrade HS reference."
   }
 }

@@ -137,6 +137,14 @@ function partnerName(code: string) {
       <div v-else class="sk" />
     </section>
 
+    <!-- tudo o que o país exporta/importa (capítulos HS2), logo depois do produto -->
+    <CountryProfile
+      :iso3="iso3"
+      :name="name"
+      class="card"
+      :style="{ '--i': order('trade'), order: order('trade') }"
+    />
+
     <section class="card" :style="{ '--dot': 'var(--series-3)', '--i': order('prices'), order: order('prices') }">
       <h2>
         <span class="dot" aria-hidden="true" />{{ t('country.prices') }}

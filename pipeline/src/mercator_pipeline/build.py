@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
 from datetime import UTC, datetime
 
 import duckdb
@@ -12,6 +14,7 @@ from . import paths
 from .manifest import Manifest
 from .registry import load_sources
 from .sources.comtrade import normalize as ct_norm
+from .sources.comtrade import profile as ct_prof
 from .sources.comtrade import publish as ct_pub
 from .sources.eia import publish as eia_pub
 from .sources.faostat import publish as fao_pub
@@ -122,6 +125,65 @@ def citation(m: Manifest) -> str | None:
     return None
 
 
+def dataset_entry(m: Manifest) -> dict:
+    return {
+        "source": m.source_id,
+        "title": m.title,
+        "retrieved_at": m.retrieved_at,
+        "public_url": m.public_url,
+        **({"citation": c} if (c := citation(m)) else {}),
+    }
+
+
+def build_profile(con: duckdb.DuckDBPyConnection, ms: dict[str, Manifest]) -> set[str]:
+    """Perfil do país por capítulo HS2 (data/profile/). Só anos com todos os capítulos, salvo
+    MERCATOR_PARTIAL_PROFILE=1 (pré-visualização local; nunca publicar assim). Devolve as fontes citadas."""
+    from .sources.comtrade.connector import chapters
+    from .sources.ncm.connector import chapter_names
+
+    out = paths.WEB_DATA / "profile"
+    shutil.rmtree(out, ignore_errors=True)
+    chs = chapters()
+    years = sorted({int(slug.rsplit("-", 1)[1]) for slug in ms if slug.split("-")[0][2:] in chs})
+    complete = ct_prof.complete_years(chs, set(ms), years)
+    partial = os.environ.get("MERCATOR_PARTIAL_PROFILE") == "1"
+    pub_years = years if partial else complete
+    ncm = latest_manifests("ncm").get("ncm")
+    if not pub_years or not ncm:
+        print(f"  · perfil: nenhum ano com os {len(chs)} capítulos completos (ou sem NCM); não publicado")
+        return set()
+    profiles, labels = ct_prof.build_profiles(con, pub_years)
+    pt = chapter_names(ncm)
+    en = dict(con.execute("select code, description from hs_codes where length(code) = 2").fetchall())
+    ds: dict[str, dict[str, dict[str, str]]] = {"x": {}, "m": {}}
+    used = {ncm.dataset_id: ncm}
+    for y in pub_years:
+        for f in ("x", "m"):
+            for c in chs:
+                if m := ms.get(f"hs{c}-{f}-{y}"):
+                    ds[f].setdefault(str(y), {})[c] = m.dataset_id
+                    used[m.dataset_id] = m
+    for iso3, prof in profiles.items():
+        _write(f"profile/{iso3}.json", {"iso3": iso3, **prof})
+    _write(
+        "profile/index.json",
+        {
+            "years": pub_years,
+            "partial": partial and pub_years != complete,
+            "names_dataset_id": ncm.dataset_id,
+            "chapters": {
+                c: {"pt": pt.get(c, ""), "en": en.get(c, "").split(" - ", 1)[-1].strip()} for c in chs
+            },
+            "labels": labels,
+            "ds": ds,
+            "datasets": {m.dataset_id: dataset_entry(m) for m in used.values()},
+        },
+    )
+    flag = " (PARCIAL: pré-visualização)" if partial and pub_years != complete else ""
+    print(f"  ✓ perfil: {len(profiles)} países, anos {pub_years}{flag}")
+    return {m.source_id for m in used.values()}
+
+
 def _write(rel: str, data: object) -> None:
     out = paths.WEB_DATA / rel
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -204,17 +266,19 @@ def build() -> dict:
             for s in sources.values()
             if s.id in {m.source_id for m in used.values()}
         },
-        "datasets": {
-            m.dataset_id: {
-                "source": m.source_id,
-                "title": m.title,
-                "retrieved_at": m.retrieved_at,
-                "public_url": m.public_url,
-                **({"citation": c} if (c := citation(m)) else {}),
-            }
-            for m in used.values()
-        },
+        "datasets": {m.dataset_id: dataset_entry(m) for m in used.values()},
     }
+    # fontes citadas só pelo perfil (ex.: NCM) também entram na lista de fontes do site
+    for sid in build_profile(con, ms) - set(index["sources"]):
+        src = sources[sid]
+        index["sources"][sid] = {
+            "name": src.name,
+            "publisher": src.publisher,
+            "homepage": src.homepage,
+            "layer": src.layer,
+            "kind": src.kind,
+            "terms": src.terms,
+        }
     _write("index.json", index)
     con.close()
     from .validate import validate_published

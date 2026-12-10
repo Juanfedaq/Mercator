@@ -81,6 +81,13 @@ def cmd_fetch(args: argparse.Namespace) -> int:
                         f"  {'✓' if lm else '·'} MCS{edition} {ch}  {lm.dataset_id if lm else '(não encontrado)'}"
                     )
         return 0
+    if args.source == "ncm":
+        from .sources.ncm.connector import fetch_ncm
+
+        with httpx.Client() as client:
+            m = fetch_ncm(client, refresh=args.refresh)
+        print(f"  ✓ {m.dataset_id}  ({m.query.get('ato')})")
+        return 0
     if args.source == "faostat":
         from .sources.faostat.connector import fetch_qcl
 

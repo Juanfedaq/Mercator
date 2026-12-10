@@ -28,6 +28,7 @@ before=$(ls data/manifests | sort | md5sum)
   uv run mercator fetch eia
   uv run mercator fetch faostat
   uv run mercator fetch usgs-mcs
+  uv run mercator fetch ncm
   # 5 últimos anos completos; os 2 mais recentes são rebaixados a cada 30 dias (relatórios atrasados)
   uv run mercator fetch comtrade --years recent --stale-days 30
 )

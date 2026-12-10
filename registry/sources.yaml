@@ -15,6 +15,17 @@ sources:
     terms: attribution  # código de licença p/ o site (rótulo traduzido no i18n: terms.*)
     doc: docs/sources/comtrade.md
 
+  - id: ncm
+    name: Nomenclatura Comum do Mercosul (NCM)
+    publisher: Receita Federal do Brasil / Portal Único Siscomex
+    layer: trade
+    kind: primary
+    homepage: https://portalunico.siscomex.gov.br/classif/
+    api: https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO
+    license: 'Ato oficial (Resolução Gecex): domínio público, Lei 9.610/98 art. 8º, IV. Só os nomes dos capítulos HS em português.'
+    terms: public-domain  # código de licença p/ o site (rótulo traduzido no i18n: terms.*)
+    doc: docs/sources/ncm.md
+
   - id: faostat
     name: FAOSTAT
     publisher: Food and Agriculture Organization of the United Nations

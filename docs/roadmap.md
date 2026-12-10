@@ -40,7 +40,9 @@ Café, soja, petróleo, minério de ferro e cobre (ver `registry/commodities.yam
   ficou só para códigos (ele trocava os dois Congos em PT). A UNSD não publica nomes em português.
 
 ## Fase 2: Amplitude
-- [ ] Todos os capítulos HS2, depois HS4
+- [ ] Todos os capítulos HS2, depois HS4 (carga dos capítulos em 10–12/12/2026)
+- [x] Perfil do país por capítulo HS2 (total, capítulos, parceiros, evolução; nomes PT da NCM) — código pronto em 2026-12-10, publica quando os capítulos completarem
+- [ ] Capítulos como produtos do mapa (coroplético por capítulo)
 - [x] Arcos de fluxo (SVG, sem deck.gl: 5 arcos não justificam WebGL) — 2026-12-09
 - [x] Linha do tempo animada dos arcos (▶ com país aberto: espessuras em transição, câmera estável) — 2026-12-10
 - [ ] Busca de produto pela árvore HS

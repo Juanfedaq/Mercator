@@ -150,6 +150,18 @@ O que pesava e as regras que ficaram:
   de espessura (transição `--dur-slow`); parceiro novo se desenha; o que sai some. A câmera só se move se algum
   ponto ficar fora do enquadramento de DESTINO (não do atual, que pode estar no meio da animação).
 
+## Perfil do país (`CountryProfile.vue`, 2026-12-10)
+É um cartão no painel do país, logo abaixo do comércio do produto: **tudo** o que o país exporta ou importa no ano da URL.
+
+- Fluxo próprio (segmentado Exportações/Importações), que escreve `?flow` na URL, como o dock.
+- Total com a posição no mundo e barras anuais (`YearBars` com `--bar-color: var(--series-1)`, azul do comércio;
+  clicar escolhe o ano).
+- Os 8 maiores capítulos: código em mono, nome oficial cortado com reticências (o nome completo fica no `title`) e
+  participação no total. Depois, "+ N capítulos · valor".
+- Os 5 maiores parceiros, somando todos os capítulos.
+- Estimativa espelho: selo "Derivado" e nota com o nº de parceiros (ADR 0014).
+- Fonte: o link "verificar" abre o maior capítulo; em PT, uma segunda linha cita a NCM (nomes).
+
 ## Camada Preços = painel (2026-12-10)
 O preço de referência é mundial (Pink Sheet): escolher um país no mapa não muda nada. Por isso, na camada Preços:
 - o mapa vira fundo (sem hover, clique nem tooltip; países a 55%) e o `PricesDashboard` cobre a área do mapa;

@@ -89,7 +89,7 @@ const tipValue = computed(() => {
   height: calc(var(--v) * 100%);
   min-height: 1px;
   border-radius: 4px 4px 0 0;
-  background: var(--series-2);
+  background: var(--bar-color, var(--series-2)); /* produção = série 2; comércio passa --bar-color: var(--series-1) */
   opacity: 0.45;
   transform-origin: bottom;
   animation: grow var(--dur-slow) var(--ease-out) both;

@@ -58,7 +58,8 @@ Pré-requisitos: Node 24 + pnpm (via corepack), uv (Python 3.13), Google Chrome 
 | `cd pipeline && uv run mercator fetch faostat` | baixa o bulk QCL da FAOSTAT (anual; pula se a edição não mudou) |
 | `cd pipeline && uv run mercator fetch eia` | baixa o bulk INTL da EIA (petróleo; pula se a edição não mudou) |
 | `cd pipeline && uv run mercator fetch usgs-mcs` | baixa o data release do Mineral Commodity Summaries (anual, fevereiro) |
-| `cd pipeline && uv run mercator build` | DuckDB → `apps/web/public/data/` (rode antes do build do site) |
+| `cd pipeline && uv run mercator fetch ncm` | baixa a NCM vigente (nomes PT dos capítulos HS; pula se o ato não mudou) |
+| `cd pipeline && uv run mercator build` | DuckDB → `apps/web/public/data/` (rode antes do build do site). Perfil só com capítulos completos; `MERCATOR_PARTIAL_PROFILE=1` = prévia local |
 | `cd pipeline && uv run mercator check` | valida registry e manifestos |
 | `cd pipeline && uv run pytest` | testes do pipeline |
 

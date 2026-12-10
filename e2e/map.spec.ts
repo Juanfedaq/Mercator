@@ -143,3 +143,14 @@ test('país que não reportou aparece estimado (derivado), hachurado e com fonte
   // "verificar" do valor estimado filtra os dados dos parceiros pelo país como parceiro (M49 643)
   await expect(panel.locator('a.verify').first()).toHaveAttribute('href', /partnerCode=643/)
 })
+
+test('perfil do país: total, capítulos, parceiros; o fluxo muda pela URL', async ({ page }) => {
+  await page.goto('./country/BRA?hs=0901&year=2023')
+  const prof = page.getByRole('region', { name: 'Comércio total' })
+  await expect(prof).toBeVisible()
+  await expect(prof.locator('.rows').first().locator('li')).not.toHaveCount(0)
+  await expect(prof.getByText('Combustíveis minerais', { exact: false }).first()).toBeAttached()
+  await expect(prof.locator('a.verify').first()).toHaveAttribute('href', /reporterCode=76/)
+  await prof.getByRole('radio', { name: 'Importações' }).click()
+  await expect(page).toHaveURL(/flow=m/)
+})

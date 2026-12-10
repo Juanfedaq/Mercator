@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://juanaquino.com.br/mercator/schema/profile-index.schema.json",
+  "title": "Índice do perfil por capítulo: data/profile/index.json (build.py, build_profile)",
+  "type": "object",
+  "required": ["years", "partial", "names_dataset_id", "chapters", "labels", "ds", "datasets"],
+  "additionalProperties": false,
+  "properties": {
+    "years": { "type": "array", "items": { "type": "integer", "minimum": 1990 }, "minItems": 1 },
+    "partial": { "type": "boolean", "description": "true = pré-visualização com capítulos faltando (nunca publicar)" },
+    "names_dataset_id": { "$ref": "manifest.schema.json#/properties/dataset_id" },
+    "chapters": {
+      "type": "object",
+      "propertyNames": { "pattern": "^\\d{2}$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["pt", "en"],
+        "additionalProperties": false,
+        "properties": { "pt": { "type": "string" }, "en": { "type": "string" } }
+      }
+    },
+    "labels": { "type": "object", "additionalProperties": { "type": "string" } },
+    "ds": {
+      "type": "object",
+      "propertyNames": { "enum": ["x", "m"] },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": { "pattern": "^(19|20)\\d{2}$" },
+        "additionalProperties": {
+          "type": "object",
+          "propertyNames": { "pattern": "^\\d{2}$" },
+          "additionalProperties": { "$ref": "manifest.schema.json#/properties/dataset_id" }
+        }
+      }
+    },
+    "datasets": { "$ref": "index.schema.json#/properties/datasets" }
+  }
+}

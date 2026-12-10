@@ -3,6 +3,8 @@
 - Manifestos: schema/manifest.schema.json.
 - Publicado (apps/web/public/data): index, fatias de comércio, produção e preços, cada um com seu schema.
 - Proveniência (ADR 0003): todo dataset_id citado num arquivo publicado precisa existir em index.datasets.
+- Perfil (profile/): cada capítulo × fluxo × ano de um país precisa ter dataset em profile/index.json (ds), e cada
+  um desses datasets, metadados em profile/index.json (datasets).
 """
 
 from __future__ import annotations
@@ -85,4 +87,34 @@ def validate_published(root: Path = paths.WEB_DATA) -> list[str]:
     for ds, rel in cited.items():
         if ds not in known:
             out.append(f"{rel}: dataset_id {ds!r} sem entrada em index.datasets (proveniência)")
+    return out + _validate_profile(root)
+
+
+def _validate_profile(root: Path) -> list[str]:
+    pidx = root / "profile" / "index.json"
+    if not pidx.is_file():
+        return []
+    out: list[str] = []
+    idx = json.loads(pidx.read_text())
+    out += _errors(validator("profile-index.schema.json"), idx, "profile/index.json")
+    known = set(idx.get("datasets", {}))
+    ds = idx.get("ds", {})
+    for d in [idx.get("names_dataset_id", "")] + [
+        i for f in ds.values() for y in f.values() for i in y.values()
+    ]:
+        if d not in known:
+            out.append(f"profile/index.json: dataset_id {d!r} sem metadados (proveniência)")
+    v = validator("profile.schema.json")
+    for f in sorted((root / "profile").glob("*.json")):
+        if f.name == "index.json":
+            continue
+        d = json.loads(f.read_text())
+        out += _errors(v, d, f"profile/{f.name}")
+        for flow in ("x", "m"):
+            for y, row in d.get(flow, {}).items():
+                missing = [c for c, _ in row.get("c", []) if c not in ds.get(flow, {}).get(y, {})]
+                if missing:
+                    out.append(
+                        f"profile/{f.name}: {flow} {y} capítulos sem dataset: {missing[:5]} (proveniência)"
+                    )
     return out

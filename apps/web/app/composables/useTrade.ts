@@ -160,8 +160,10 @@ export function useTrade() {
     return y > bestYear && (p.coverage[String(y)] ?? 0) < thr * best
   }
 
+  // datasets dos capítulos HS2 ficam no índice do perfil (data/profile/index.json), não no index.json
+  const profileIndex = useState<{ datasets: Record<string, Dataset> } | null>('profile-index', () => null)
   function dataset(id?: string) {
-    return id ? index.value?.datasets[id] : undefined
+    return id ? (index.value?.datasets[id] ?? profileIndex.value?.datasets[id]) : undefined
   }
 
   /** Link público (sem chave) que retorna exatamente o número de um país. */

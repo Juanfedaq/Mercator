@@ -60,3 +60,15 @@ filtros na URL, busca, idioma (redirecionamento da raiz por navegador e cookie) 
 em lotes que respeitam a cota (500/dia), pulando o que já existe. Carga inicial em 3 dias: 10/12 manual; 11 e 12/12
 por timers transitórios do systemd (`systemctl --user list-timers | grep chapters`; somem num reboot: se isso
 acontecer, rode o comando à mão). Brutos novos do Comtrade são gravados compactados (`.json.gz`).
+
+### Perfil do país (`data/profile/`)
+O `mercator build` publica o perfil por capítulo (tudo o que o país exporta/importa) **só para anos com os 96
+capítulos baixados nos dois fluxos**. Com capítulos faltando, ele avisa "perfil: nenhum ano … completo" e o site
+simplesmente não mostra a seção.
+
+- Pré-visualização local com capítulos faltando: `MERCATOR_PARTIAL_PROFILE=1 uv run mercator build`. O site mostra
+  um aviso "Pré-visualização". **Nunca publique assim**: rode o build normal antes do deploy.
+- Nomes dos capítulos: em PT, da NCM (`uv run mercator fetch ncm`, no `update.sh`); em EN, da referência HS do Comtrade.
+- Atualização: o `update.sh` mensal só renova os produtos do mapa. Os capítulos (1.152 chamadas, ~3 dias de cota)
+  são renovados à mão, uma vez por ano ou quando o ano mais recente amadurecer:
+  `uv run mercator fetch comtrade --chapters --years <ano> --stale-days 30 --max-calls 450`.
