@@ -185,4 +185,9 @@ const { show } = usePalette()
   .layers button { padding: 6px 9px; font-size: 12px; }
   .actions { gap: 0; }
 }
+/* Android pequeno (360px): o "EN" saía da tela */
+@media (max-width: 380px) {
+  .bar { left: 8px; right: 8px; gap: 6px; padding: 0 4px 0 8px; }
+  .layers button { padding: 6px 7px; }
+}
 </style>

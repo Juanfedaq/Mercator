@@ -278,5 +278,9 @@ onBeforeUnmount(stop)
   .divider { display: none; }
   .picker { width: 100%; }
   .scrub-track { width: min(240px, 60vw); }
+  /* anos: ocupam a linha toda e encolhem (6 anos + ▶ não cabiam em 390px) */
+  .timeline { width: 100%; }
+  .years { flex: 1; min-width: 0; }
+  .years button { padding: 5px 0; min-width: 0; }
 }
 </style>

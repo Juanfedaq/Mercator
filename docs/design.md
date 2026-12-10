@@ -155,3 +155,12 @@ O preço de referência é mundial (Pink Sheet): escolher um país no mapa não 
 - o dock sai de cena (o painel tem os próprios controles); entrar em Preços com um país aberto volta à visão
   mundial. Os preços seguem no painel do país, pelas outras camadas.
 - Minigráficos são resumo dentro de um botão (o número está em texto ao lado); o gráfico de destaque tem hover.
+
+## Câmera manual (2026-12-10)
+- Roda do mouse/trackpad = zoom no ponto do cursor; arrastar = mover; celular: pinça e arrasto com um dedo.
+  Botões + / − / ⟲ no canto (só ≥ 1100px; no celular e tablet disputariam espaço com o dock).
+- Zoom máximo: `W/40` (~25 unidades de largura: Cingapura, Malta, Caribe ficam clicáveis). O centro não sai do mundo.
+- Arrasto com mais de 5 px não vira clique. Selecionar país, abrir painel ou mudar arcos volta ao enquadramento
+  automático; depois de mexer à mão, redimensionar (barra do navegador no celular) não rouba a câmera.
+- Enquadramento do mundo corta abaixo de 60°S (Antártida nunca tem dado): mapa maior.
+- Celular revisado em 390×844 e 360×740: anos do dock encolhem para caber; abaixo de 380 px a barra do topo aperta.

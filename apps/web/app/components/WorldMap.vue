@@ -116,8 +116,11 @@ function frame(b: Bounds, pad: number, minSpan = 0): VB {
   return [cx - w / 2 - left * totalW, cy - h / 2 - top * totalH, totalW, totalH]
 }
 
+// Enquadramento do mundo sem a Antártida (abaixo de 60°S nunca há dado): mapa maior, sobretudo no celular.
+const SOUTH = projection([0, -60])![1]
+
 function target(): VB {
-  const world: Bounds = [[0, 0], [W, H]]
+  const world: Bounds = [[0, 0], [W, SOUTH]]
   const s = props.selected ? shapes.value.find((x) => x.iso3 === props.selected) : undefined
   if (!s) return frame(world, 1.04)
   // Países que cruzam o antimeridiano (ex.: Fiji) têm caixa gigante: limita ao mundo.
@@ -163,7 +166,7 @@ onMounted(() => {
     if (!entry) return
     size.w = entry.contentRect.width
     size.h = entry.contentRect.height
-    animateTo(target(), 0)
+    if (!userMoved) animateTo(target(), 0)
   })
   if (container.value) ro.observe(container.value)
 })
@@ -197,7 +200,10 @@ const partners = computed(() => new Set((props.arcs ?? []).flatMap((a) => [a.fro
 // em px de tela e o arco sai picotado no zoom. A espessura em px vira unidades do mapa aqui.
 const unit = computed(() => viewBox.value[2] / Math.max(1, size.w))
 
-watch([() => props.selected, () => props.panelOpen, () => props.sideCard, shapes], () => animateTo(target()))
+watch([() => props.selected, () => props.panelOpen, () => props.sideCard, shapes], () => {
+  userMoved = false
+  animateTo(target())
+})
 // Parceiros mudaram (outro ano, fluxo ou produto) com o mesmo país: só move a câmera se algum ponto sair da tela.
 // Assim o ▶ não fica "pulando" de enquadramento a cada ano.
 watch(arcKey, () => {
@@ -226,13 +232,130 @@ function onMove(e: PointerEvent) {
   if (s !== hovered.value) hovered.value = s
 }
 function onClick(e: MouseEvent) {
+  if (dragged) return // fim de um arrasto não é clique
   const s = shapeFrom(e)
   if (s?.iso3) emit('select', s.iso3)
 }
+
+// ---------- câmera manual: roda/pinça = zoom, arrastar = mover ----------
+// O usuário mexe direto no viewBox. Seleção, painel e arcos continuam enquadrando sozinhos (animateTo);
+// depois de mexer à mão, redimensionar a janela não "rouba" a câmera (userMoved).
+const MIN_W = W / 40 // zoom máximo: ~25 unidades na largura (Cingapura, Malta, Caribe)
+const MAX_W = W * 1.4
+let userMoved = false
+
+/** unidades do mapa por px de tela (preserveAspectRatio "meet") */
+function scaleNow() {
+  const [, , w, h] = viewBox.value
+  return Math.max(w / Math.max(1, size.w), h / Math.max(1, size.h))
+}
+/** ponto do mapa sob (cx, cy) em px do container */
+function toMap(cx: number, cy: number): [number, number] {
+  const [x, y, w, h] = viewBox.value
+  const s = scaleNow()
+  return [x + w / 2 + (cx - size.w / 2) * s, y + h / 2 + (cy - size.h / 2) * s]
+}
+function clampVB(vb: VB): VB {
+  let [x, y, w, h] = vb
+  const k = Math.min(Math.max(w, MIN_W), MAX_W) / w
+  w *= k
+  h *= k
+  // o centro não sai do mundo
+  const cx = Math.min(Math.max(x + w / 2, 0), W)
+  const cy = Math.min(Math.max(y + h / 2, 0), H)
+  return [cx - w / 2, cy - h / 2, w, h]
+}
+function setManual(vb: VB) {
+  cancelAnimationFrame(raf)
+  userMoved = true
+  viewBox.value = clampVB(vb)
+  goal = viewBox.value
+}
+/** zoom por fator k (>1 aproxima) mantendo fixo o ponto sob (cx, cy) */
+function zoomAt(k: number, cx: number, cy: number) {
+  const [x, y, w, h] = viewBox.value
+  const nw = Math.min(Math.max(w / k, MIN_W), MAX_W)
+  const kk = w / nw
+  const [mx, my] = toMap(cx, cy)
+  setManual([mx - (mx - x) / kk, my - (my - y) / kk, w / kk, h / kk])
+}
+function onWheel(e: WheelEvent) {
+  if (props.backdrop) return
+  e.preventDefault()
+  const r = container.value!.getBoundingClientRect()
+  // deltaMode 1 = linhas (Firefox); trackpad manda deltas pequenos e contínuos
+  const d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
+  zoomAt(Math.exp(-d * 0.0015), e.clientX - r.left, e.clientY - r.top)
+}
+
+const pts = new Map<number, { x: number; y: number }>()
+let dragged = false
+let downAt = { x: 0, y: 0 }
+let pinchDist = 0
+function onDown(e: PointerEvent) {
+  if (props.backdrop) return
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY })
+  if (pts.size === 1) {
+    dragged = false
+    downAt = { x: e.clientX, y: e.clientY }
+  }
+  if (pts.size === 2) {
+    const [a, b] = [...pts.values()]
+    pinchDist = Math.hypot(a!.x - b!.x, a!.y - b!.y)
+  }
+}
+function onPointerMove(e: PointerEvent) {
+  const prev = pts.get(e.pointerId)
+  if (!prev) return
+  const cur = { x: e.clientX, y: e.clientY }
+  if (pts.size === 1) {
+    if (!dragged && Math.hypot(cur.x - downAt.x, cur.y - downAt.y) < 5) return // tolerância de clique
+    if (!dragged) container.value?.setPointerCapture(e.pointerId)
+    dragged = true
+    hovered.value = undefined
+    const s = scaleNow()
+    const [x, y, w, h] = viewBox.value
+    setManual([x - (cur.x - prev.x) * s, y - (cur.y - prev.y) * s, w, h])
+  } else if (pts.size === 2) {
+    dragged = true
+    pts.set(e.pointerId, cur)
+    const [a, b] = [...pts.values()]
+    const dist = Math.hypot(a!.x - b!.x, a!.y - b!.y)
+    const r = container.value!.getBoundingClientRect()
+    if (pinchDist > 0) zoomAt(dist / pinchDist, (a!.x + b!.x) / 2 - r.left, (a!.y + b!.y) / 2 - r.top)
+    pinchDist = dist
+    return
+  }
+  pts.set(e.pointerId, cur)
+}
+function onUp(e: PointerEvent) {
+  pts.delete(e.pointerId)
+  pinchDist = 0
+  // o clique dispara depois do pointerup: zera o "arrastou" só no próximo ciclo
+  if (pts.size === 0 && dragged) setTimeout(() => (dragged = false), 0)
+}
+
+/** botões + / − / ⟲ (acessíveis por teclado) */
+function zoomButton(k: number) {
+  zoomAt(k, size.w / 2, size.h / 2)
+}
+function resetView() {
+  userMoved = false
+  animateTo(target())
+}
+defineExpose({ zoomButton, resetView })
 </script>
 
 <template>
-  <div ref="container" class="map" :class="{ ready, focused: !!selected, choropleth, backdrop }" @pointerleave="hovered = undefined">
+  <div ref="container" class="map"
+    :class="{ ready, focused: !!selected, choropleth, backdrop }"
+    @pointerleave="hovered = undefined"
+    @wheel="onWheel"
+    @pointerdown="onDown"
+    @pointermove="onPointerMove"
+    @pointerup="onUp"
+    @pointercancel="onUp"
+  >
     <svg :viewBox="viewBox.join(' ')" preserveAspectRatio="xMidYMid meet" role="img" :aria-label="$t('app.tagline')">
       <defs>
         <radialGradient id="ocean" cx="50%" cy="42%" r="70%">
@@ -280,6 +403,12 @@ function onClick(e: MouseEvent) {
       </g>
     </svg>
 
+    <div v-if="!backdrop" class="zoom glass" role="group" :aria-label="$t('map.zoom')">
+      <button type="button" :aria-label="$t('map.zoomIn')" :title="$t('map.zoomIn')" @click="zoomButton(1.6)">+</button>
+      <button type="button" :aria-label="$t('map.zoomOut')" :title="$t('map.zoomOut')" @click="zoomButton(1 / 1.6)">−</button>
+      <button type="button" :aria-label="$t('map.reset')" :title="$t('map.reset')" @click="resetView">⟲</button>
+    </div>
+
     <MapTooltip v-if="!backdrop" :shape="hovered" :x="pointer.x" :y="pointer.y">
       <template #default="{ iso3 }">
         <slot name="tooltip" :iso3="iso3" />
@@ -294,6 +423,34 @@ function onClick(e: MouseEvent) {
   inset: 0;
   background: var(--bg);
 }
+.map { touch-action: none; cursor: grab; }
+.zoom {
+  position: fixed;
+  z-index: 9;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  gap: 2px;
+  border-radius: var(--radius-m);
+}
+.zoom button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.zoom button:hover { background: var(--surface-3); color: var(--text-primary); }
+/* celular/tablet: pinça e arrasto; os botões disputariam espaço com o dock */
+@media (max-width: 1099px) { .zoom { display: none; } }
+.backdrop { touch-action: auto; cursor: default; }
 .backdrop svg { pointer-events: none; }
 .backdrop .countries { opacity: 0.55; }
 .overlay {

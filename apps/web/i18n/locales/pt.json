@@ -185,5 +185,11 @@
     "countries": "Países",
     "empty": "Nada encontrado.",
     "hint": "↑↓ navegar · Enter abrir · Esc fechar · / ou Ctrl+K abre de qualquer lugar"
+  },
+  "map": {
+    "zoom": "Zoom do mapa",
+    "zoomIn": "Aproximar",
+    "zoomOut": "Afastar",
+    "reset": "Voltar ao enquadramento"
   }
 }

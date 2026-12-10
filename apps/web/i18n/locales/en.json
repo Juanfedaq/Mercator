@@ -185,5 +185,11 @@
     "countries": "Countries",
     "empty": "Nothing found.",
     "hint": "↑↓ navigate · Enter open · Esc close · / or Ctrl+K opens from anywhere"
+  },
+  "map": {
+    "zoom": "Map zoom",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Reset view"
   }
 }

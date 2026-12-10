@@ -1,0 +1,26 @@
+{
+  "dataset_id": "comtrade:hs07-x-2023:2026-12-10",
+  "source_id": "comtrade",
+  "title": "UN Comtrade: HS 07, exports, 2023 (all reporters × partners)",
+  "public_url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?cmdCode=07&flowCode=X&period=2023&partner2Code=0&customsCode=C00&motCode=0&partnerCode=0",
+  "retrieved_at": "2026-12-10T12:34:11+00:00",
+  "query": {
+    "endpoint": "https://comtradeapi.un.org/data/v1/get/C/A/HS",
+    "params": {
+      "cmdCode": "07",
+      "flowCode": "X",
+      "period": "2023",
+      "partner2Code": "0",
+      "customsCode": "C00",
+      "motCode": "0"
+    },
+    "records": 6615
+  },
+  "files": [
+    {
+      "path": "data/raw/comtrade/hs07-x-2023__2026-12-10.json.gz",
+      "sha256": "15725e55723cccdd7d9f41d157f76da2773193e2b209a9f71c05537e95da2550",
+      "bytes": 122301
+    }
+  ]
+}
